@@ -1,0 +1,76 @@
+import React, { useState } from 'react';
+import { Send, ShieldAlert } from 'lucide-react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { callApi } from '../../api/client';
+import { useAuth } from '../../context/AuthContext';
+import { toast } from 'sonner';
+
+interface MessageComposerProps {
+  conversationId: number;
+}
+
+export const MessageComposer: React.FC<MessageComposerProps> = ({ conversationId }) => {
+  const { token } = useAuth();
+  const queryClient = useQueryClient();
+  const [newMessageBody, setNewMessageBody] = useState('');
+  const [isBlockedState, setIsBlockedState] = useState(false);
+
+  const sendMsgMut = useMutation({
+    mutationFn: async () => {
+      if (!token || !conversationId || !newMessageBody.trim()) throw new Error('Missing data');
+      const res = await callApi('POST', `/conversations/${conversationId}/messages`, {
+        token,
+        body: { body: newMessageBody },
+      });
+      if (res.status === 403) {
+        setIsBlockedState(true);
+        throw new Error(res.message || "You can't send messages to this user because messaging is blocked.");
+      }
+      if (res.status === 429) throw new Error('You are sending messages too quickly. Please wait a moment.');
+      if (res.error) throw new Error(res.error);
+      return res;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['conversation-messages', conversationId] });
+      setNewMessageBody('');
+      setIsBlockedState(false);
+    },
+    onError: (err: Error) => {
+      toast.error(err.message);
+    },
+  });
+
+  const handleSendMessage = (e: React.FormEvent) => {
+    e.preventDefault();
+    sendMsgMut.mutate();
+  };
+
+  if (isBlockedState) {
+    return (
+      <div className="p-4 border-t border-slate-100 dark:border-border text-center text-xs font-medium text-red-600 dark:text-red-400 bg-red-50/50 dark:bg-red-950/20 rounded-b-2xl flex items-center justify-center gap-2">
+        <ShieldAlert className="w-4 h-4" /> Messaging between these users is blocked.
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSendMessage} className="p-4 border-t border-slate-100 dark:border-border flex gap-2">
+      <input
+        type="text"
+        required
+        value={newMessageBody}
+        onChange={e => setNewMessageBody(e.target.value)}
+        placeholder="Type an academic message..."
+        aria-label="Message text input"
+        className="flex-1 p-2.5 border border-slate-300 dark:border-border rounded-xl text-xs text-text bg-surface-active focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+      />
+      <button
+        type="submit"
+        disabled={sendMsgMut.isPending || !newMessageBody.trim()}
+        className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50 transition"
+      >
+        <Send className="w-3.5 h-3.5" /> Send
+      </button>
+    </form>
+  );
+};
