@@ -1,0 +1,89 @@
+import React, { useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { callApi } from '../../api/client';
+import { useAuth } from '../../context/AuthContext';
+import { toast } from 'sonner';
+
+interface GradeCategoryDialogProps {
+  courseId: string;
+  onClose: () => void;
+}
+
+export const GradeCategoryDialog: React.FC<GradeCategoryDialogProps> = ({ courseId, onClose }) => {
+  const { token } = useAuth();
+  const queryClient = useQueryClient();
+
+  const [categoryTitle, setCategoryTitle] = useState('');
+  const [categoryWeight, setCategoryWeight] = useState('20');
+
+  const createCategoryMutation = useMutation({
+    mutationFn: async () => {
+      if (!courseId || !token || !categoryTitle.trim()) throw new Error('Missing data');
+      const res = await callApi('POST', `/courses/${courseId}/grade-categories`, {
+        token,
+        body: {
+          title: categoryTitle,
+          weight: parseFloat(categoryWeight),
+        },
+      });
+      if (res.error) throw new Error(res.error);
+      return res;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['gradebook', courseId] });
+      onClose();
+    },
+    onError: (err: Error) => toast.error(err.message),
+  });
+
+  const handleCreateCategory = () => {
+    createCategoryMutation.mutate();
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div className="bg-surface-elevated border border-border rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+        <h3 className="text-lg font-bold text-text">Add Grade Category</h3>
+
+        <div className="space-y-3">
+          <div>
+            <label className="text-xs font-semibold text-secondary block mb-1">Category Name</label>
+            <input
+              type="text"
+              value={categoryTitle}
+              onChange={e => setCategoryTitle(e.target.value)}
+              placeholder="e.g. Midterm Exams, Quizzes"
+              className="w-full p-2.5 bg-slate-50 dark:bg-surface-elevated border border-border rounded-lg text-sm text-text"
+            />
+          </div>
+
+          <div>
+            <label className="text-xs font-semibold text-secondary block mb-1">Weight Percentage (%)</label>
+            <input
+              type="number"
+              value={categoryWeight}
+              onChange={e => setCategoryWeight(e.target.value)}
+              className="w-full p-2.5 bg-slate-50 dark:bg-surface-elevated border border-border rounded-lg text-sm text-text"
+            />
+          </div>
+        </div>
+
+        <div className="flex justify-end gap-3 pt-3 border-t border-slate-100 dark:border-border">
+          <button
+            onClick={onClose}
+            className="px-4 py-2 border border-border text-slate-600 dark:text-slate-300 rounded-lg text-xs font-medium hover:bg-slate-100 dark:hover:bg-surface-elevated"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={handleCreateCategory}
+            disabled={createCategoryMutation.isPending || !categoryTitle.trim()}
+            className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-medium hover:bg-indigo-700 disabled:opacity-50"
+          >
+            {createCategoryMutation.isPending ? 'Creating...' : 'Create Category'}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};

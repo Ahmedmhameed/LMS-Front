@@ -1,0 +1,182 @@
+import { useQuery } from '@tanstack/react-query';
+import { callApi } from '../../api/client';
+import { useAuth } from '../../context/AuthContext';
+import { Loader2, AlertCircle, AlertTriangle, CheckCircle2 } from 'lucide-react';
+import { teacherAnalyticsKey } from '../../api/queryKeys';
+import { Panel } from '../../components/ui/Panel';
+
+interface TeacherAnalyticsProps {
+  courseId: number;
+}
+
+interface AtRiskStudent {
+  student_id: number;
+  student_name: string;
+  student_email: string;
+  risk_level: string;
+  reasons: string[];
+  progress_percent: number;
+  overall_percent: number;
+  days_inactive: number;
+}
+
+interface AssessmentItem {
+  id: number;
+  title: string;
+  type: string;
+  submission_count: number;
+  completion_rate: number;
+  avg_score: number;
+  min_score: number;
+  max_score: number;
+  late_count: number;
+}
+
+interface CourseAnalyticsOverview {
+  active_students?: number;
+  submission_rate?: number;
+  avg_final_score?: number;
+  at_risk_students?: AtRiskStudent[];
+  assessment_analytics?: {
+    assignments: AssessmentItem[];
+    quizzes: AssessmentItem[];
+  };
+}
+
+export function TeacherAnalytics({ courseId }: TeacherAnalyticsProps) {
+  const { token } = useAuth();
+
+  const { data, isLoading, error } = useQuery({
+    queryKey: teacherAnalyticsKey(courseId),
+    queryFn: () => callApi('GET', `/courses/${courseId}/analytics`, { token }),
+  });
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center py-8">
+        <Loader2 className="w-6 h-6 animate-spin text-primary" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <Panel variant="bordered" className="p-4 bg-rose-500/10 border-rose-500/20 text-rose-400 font-mono text-xs">
+        <AlertCircle className="w-4 h-4 inline-block me-2" />
+        Failed to load analytics data.
+      </Panel>
+    );
+  }
+
+  const analyticsData = (data?.data ?? {}) as CourseAnalyticsOverview;
+  const atRiskStudents = analyticsData.at_risk_students ?? [];
+  const assessmentAnalytics = analyticsData.assessment_analytics ?? { assignments: [], quizzes: [] };
+
+  const allAssessments = [...(assessmentAnalytics.assignments || []), ...(assessmentAnalytics.quizzes || [])];
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h3 className="text-base font-semibold text-text">Course Analytics & At-Risk Monitoring</h3>
+        <p className="text-xs text-muted mt-0.5">Academic telemetry, explainable risk indicators, and assessment statistics</p>
+      </div>
+
+      {/* Top Stat Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <Panel variant="bordered" className="p-4 bg-surface-elevated">
+          <p className="text-xs font-mono uppercase tracking-wider text-muted">Active Students</p>
+          <p className="text-2xl font-mono font-bold text-accent-teal mt-2">{analyticsData.active_students ?? 0}</p>
+        </Panel>
+        <Panel variant="bordered" className="p-4 bg-surface-elevated">
+          <p className="text-xs font-mono uppercase tracking-wider text-muted">Submission Rate</p>
+          <p className="text-2xl font-mono font-bold text-secondary mt-2">{analyticsData.submission_rate ?? 0}%</p>
+        </Panel>
+        <Panel variant="bordered" className="p-4 bg-surface-elevated">
+          <p className="text-xs font-mono uppercase tracking-wider text-muted">Avg Score</p>
+          <p className="text-2xl font-mono font-bold text-primary mt-2">{analyticsData.avg_final_score ?? 0}</p>
+        </Panel>
+        <Panel variant="bordered" className="p-4 bg-surface-elevated">
+          <p className="text-xs font-mono uppercase tracking-wider text-muted">At-Risk Students</p>
+          <p className={`text-2xl font-mono font-bold ${atRiskStudents.length > 0 ? 'text-amber-400' : 'text-emerald-400'} mt-2`}>
+            {atRiskStudents.length}
+          </p>
+        </Panel>
+      </div>
+
+      {/* At-Risk Students Widget */}
+      <Panel variant="bordered" className="p-5 bg-surface-elevated">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <AlertTriangle className="w-5 h-5 text-amber-400" />
+            <h4 className="text-sm font-semibold text-text">At-Risk Academic Alerts</h4>
+          </div>
+          <span className="text-xs font-mono text-muted">{atRiskStudents.length} Students Flagged</span>
+        </div>
+
+        {atRiskStudents.length === 0 ? (
+          <div className="py-6 text-center text-xs text-muted flex items-center justify-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            No students currently meet at-risk thresholds.
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {atRiskStudents.map((s) => (
+              <div key={s.student_id} className="p-3 bg-surface-deep rounded border border-amber-500/20 text-xs space-y-1">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold text-text">{s.student_name} ({s.student_email})</span>
+                  <span className={`px-2 py-0.5 rounded text-[10px] uppercase font-mono font-bold ${s.risk_level === 'high' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}`}>
+                    {s.risk_level} risk
+                  </span>
+                </div>
+                <div className="flex flex-wrap gap-1.5 mt-1.5">
+                  {s.reasons.map((r, i) => (
+                    <span key={i} className="px-2 py-0.5 bg-surface text-muted rounded text-[11px] font-mono border border-white/5">
+                      • {r}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </Panel>
+
+      {/* Assessment Performance Breakdown */}
+      <Panel variant="bordered" className="p-5 bg-surface-elevated">
+        <h4 className="text-sm font-semibold text-text mb-3">Assessment Performance Breakdown</h4>
+        {allAssessments.length === 0 ? (
+          <p className="text-xs text-muted py-4 text-center">No published assessments found for this course.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-start text-xs font-mono">
+              <thead>
+                <tr className="border-b border-border-alt bg-surface-active text-muted">
+                  <th className="py-2 px-3">Title</th>
+                  <th className="py-2 px-3">Type</th>
+                  <th className="py-2 px-3 text-end">Submissions</th>
+                  <th className="py-2 px-3 text-end">Completion %</th>
+                  <th className="py-2 px-3 text-end">Avg Score</th>
+                  <th className="py-2 px-3 text-end">Min / Max</th>
+                  <th className="py-2 px-3 text-end">Late</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border-alt text-text-secondary">
+                {allAssessments.map((a) => (
+                  <tr key={`${a.type}-${a.id}`}>
+                    <td className="py-2.5 px-3 font-semibold text-text">{a.title}</td>
+                    <td className="py-2.5 px-3 capitalize">{a.type}</td>
+                    <td className="py-2.5 px-3 text-end">{a.submission_count}</td>
+                    <td className="py-2.5 px-3 text-end">{a.completion_rate}%</td>
+                    <td className="py-2.5 px-3 text-end text-primary font-bold">{a.avg_score}</td>
+                    <td className="py-2.5 px-3 text-end">{a.min_score} / {a.max_score}</td>
+                    <td className="py-2.5 px-3 text-end text-amber-400">{a.late_count}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </Panel>
+    </div>
+  );
+}

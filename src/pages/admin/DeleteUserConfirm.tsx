@@ -1,0 +1,92 @@
+import { useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { callApi } from '../../api/client';
+import { useAuth } from '../../context/AuthContext';
+import { adminUsersKey } from '../../api/queryKeys';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  roles: string[];
+  status: string;
+  email_verified_at: string | null;
+  created_at: string;
+}
+
+interface DeleteUserConfirmProps {
+  user: User;
+  currentPage: number;
+  onClose: () => void;
+  onDeleted: () => void;
+}
+
+export function DeleteUserConfirm({ user, currentPage, onClose, onDeleted }: DeleteUserConfirmProps) {
+  const { token } = useAuth();
+  const queryClient = useQueryClient();
+  const [confirmText, setConfirmText] = useState('');
+  const [error, setError] = useState('');
+  const [deleting, setDeleting] = useState(false);
+
+  const deleteMutation = useMutation({
+    mutationFn: () => callApi('DELETE', `/admin/users/${user.id}`, { token }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: adminUsersKey(currentPage) });
+      onDeleted();
+    },
+    onError: (err: Error) => {
+      setError(err.message);
+      setDeleting(false);
+    },
+  });
+
+  const handleDelete = async () => {
+    if (confirmText !== user.email) {
+      setError('Please type the user email to confirm.');
+      return;
+    }
+    setDeleting(true);
+    setError('');
+    await deleteMutation.mutateAsync();
+  };
+
+  return (
+    <ConfirmDialog
+      isOpen={true}
+      title="Delete User Account"
+      confirmLabel="Delete User"
+      cancelLabel="Cancel"
+      isDestructive
+      isLoading={deleting}
+      onConfirm={handleDelete}
+      onCancel={onClose}
+    >
+      <p className="text-xs text-muted leading-relaxed">
+        Are you sure you want to permanently delete <span className="text-text font-medium">{user.name}</span> ({user.email})?
+        This action will revoke all permissions immediately.
+      </p>
+      <div className="bg-amber-500/10 border border-amber-500/20 rounded-md p-3 text-xs font-mono text-amber-300">
+        <strong>Warning:</strong> Deleting accounts may cause orphaned course enrollments or historical grading records.
+      </div>
+      {error && (
+        <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-4 py-3 rounded-md text-xs font-mono">
+          {error}
+        </div>
+      )}
+      <div>
+        <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
+          Type <span className="text-text bg-surface px-1.5 py-0.5 rounded border border-border font-mono">{user.email}</span> to confirm:
+        </label>
+        <input
+          type="text"
+          value={confirmText}
+          onChange={e => setConfirmText(e.target.value)}
+          placeholder={user.email}
+          className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-xs text-text font-mono focus:outline-none focus:border-rose-400 transition-colors"
+        />
+      </div>
+    </ConfirmDialog>
+  );
+}
+

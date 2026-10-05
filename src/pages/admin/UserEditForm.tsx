@@ -1,0 +1,122 @@
+import { useState } from 'react';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { callApi } from '../../api/client';
+import { useAuth } from '../../context/AuthContext';
+import { X, AlertCircle } from 'lucide-react';
+import { adminUsersKey } from '../../api/queryKeys';
+import { Panel } from '../../components/ui/Panel';
+import { Button } from '../../components/ui/Button';
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  roles: string[];
+  status: string;
+  email_verified_at: string | null;
+  created_at: string;
+}
+
+interface UserEditFormProps {
+  user: User;
+  currentPage: number;
+  onClose: () => void;
+  onSaved: () => void;
+}
+
+export function UserEditForm({ user, currentPage, onClose, onSaved }: UserEditFormProps) {
+  const { token } = useAuth();
+  const queryClient = useQueryClient();
+  const [name, setName] = useState(user.name);
+  const [email, setEmail] = useState(user.email);
+  const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
+
+  const updateMutation = useMutation({
+    mutationFn: (body: Record<string, unknown>) =>
+      callApi('PUT', `/admin/users/${user.id}`, { token, body }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: adminUsersKey(currentPage) });
+      onSaved();
+    },
+  });
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    setError('');
+    const result = await updateMutation.mutateAsync({ name, email });
+    if (result.error) {
+      setError(result.error);
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="fixed inset-0 bg-black/60 backdrop-blur-xs flex items-center justify-center z-50 p-4">
+      <Panel variant="bordered" className="bg-surface-elevated p-6 w-full max-w-lg space-y-4 border-border">
+        <div className="flex items-center justify-between">
+          <div>
+            <h3 className="text-base font-semibold text-text">Edit User Account</h3>
+            <p className="text-xs font-mono text-muted">User ID #{user.id}</p>
+          </div>
+          <button onClick={onClose} className="text-muted hover:text-text transition-colors p-1 rounded-md hover:bg-surface-raised">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+        {error && (
+          <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-4 py-3 rounded-md text-xs font-mono">
+            {error}
+          </div>
+        )}
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">Full Name</label>
+            <input
+              type="text"
+              value={name}
+              onChange={e => setName(e.target.value)}
+              required
+              className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-sm text-text focus:outline-none focus:border-primary transition-colors"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">Email Address</label>
+            <input
+              type="email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              required
+              className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-sm text-text focus:outline-none focus:border-primary transition-colors font-mono"
+            />
+          </div>
+          <div className="bg-amber-500/10 border border-amber-500/20 rounded-md p-3 text-xs font-mono text-amber-300 flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <span>
+              Role modification is managed through administrative policy assignment tools.
+            </span>
+          </div>
+          <div className="flex items-center justify-end gap-3 pt-2">
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              onClick={onClose}
+            >
+              Cancel
+            </Button>
+            <Button
+              type="submit"
+              variant="primary"
+              size="sm"
+              disabled={saving}
+            >
+              {saving ? 'Saving...' : 'Save Changes'}
+            </Button>
+          </div>
+        </form>
+      </Panel>
+    </div>
+  );
+}
+
