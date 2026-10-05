@@ -1,0 +1,110 @@
+import React, { useRef } from 'react';
+import { Upload, X, FileText } from 'lucide-react';
+import { toast } from 'sonner';
+
+interface AssignmentFileUploaderProps {
+  files: File[];
+  onChange: (files: File[]) => void;
+  maxFiles?: number;
+  maxSizeMb?: number;
+  allowedTypes?: string[];
+}
+
+export const AssignmentFileUploader: React.FC<AssignmentFileUploaderProps> = ({
+  files,
+  onChange,
+  maxFiles = 5,
+  maxSizeMb = 20,
+  allowedTypes = [],
+}) => {
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleFileAdd = (incoming: FileList | null) => {
+    if (!incoming) return;
+    const added: File[] = [];
+
+    for (let i = 0; i < incoming.length; i++) {
+      const f = incoming.item(i);
+      if (!f) continue;
+
+      if (files.length + added.length >= maxFiles) {
+        toast.error(`Maximum allowed files limit of ${maxFiles} reached.`);
+        break;
+      }
+
+      if (f.size > maxSizeMb * 1024 * 1024) {
+        toast.error(`File "${f.name}" exceeds the maximum allowed size of ${maxSizeMb}MB.`);
+        continue;
+      }
+
+      if (allowedTypes.length > 0) {
+        const mime = f.type;
+        const ext = `.${f.name.split('.').pop()?.toLowerCase()}`;
+        const isAllowed = allowedTypes.includes(mime) || allowedTypes.includes(ext);
+        if (!isAllowed) {
+          toast.error(`File type for "${f.name}" is not in the allowed list.`);
+          continue;
+        }
+      }
+
+      added.push(f);
+    }
+
+    onChange([...files, ...added]);
+  };
+
+  const handleRemove = (index: number) => {
+    const updated = files.filter((_, i) => i !== index);
+    onChange(updated);
+  };
+
+  return (
+    <div className="space-y-3">
+      <div
+        onClick={() => fileInputRef.current?.click()}
+        className="border-2 border-dashed border-border-strong hover:border-indigo-500 rounded-xl p-6 text-center cursor-pointer transition bg-slate-50/50 dark:bg-slate-900/50"
+      >
+        <Upload className="w-8 h-8 text-indigo-600 dark:text-indigo-400 mx-auto mb-2" />
+        <p className="text-sm font-semibold text-text">
+          Click or drag & drop files here
+        </p>
+        <p className="text-xs text-muted mt-1">
+          Max {maxFiles} files, up to {maxSizeMb}MB each.
+        </p>
+        <input
+          ref={fileInputRef}
+          type="file"
+          multiple
+          className="hidden"
+          onChange={e => handleFileAdd(e.target.files)}
+        />
+      </div>
+
+      {files.length > 0 && (
+        <div className="space-y-2">
+          {files.map((file, idx) => (
+            <div
+              key={idx}
+              className="flex justify-between items-center p-3 bg-surface rounded-lg border border-border text-xs shadow-sm"
+            >
+              <div className="flex items-center gap-2 truncate">
+                <FileText className="w-4 h-4 text-indigo-600 shrink-0" />
+                <span className="font-semibold text-text truncate">{file.name}</span>
+                <span className="text-slate-400 text-[10px]">
+                  ({(file.size / (1024 * 1024)).toFixed(2)} MB)
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => handleRemove(idx)}
+                className="p-1 text-slate-400 hover:text-red-600 rounded transition"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
