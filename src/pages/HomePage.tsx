@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import {
   Check,
@@ -16,6 +17,7 @@ import { HomeCTA } from "../components/home/HomeCTA";
 import { HomeFooter } from "../components/home/HomeFooter";
 
 export function HomePage() {
+  const { t } = useTranslation();
   const location = useLocation();
   const showLogin = location.pathname === "/login";
   const showRegister = location.pathname === "/register";
@@ -38,37 +40,31 @@ export function HomePage() {
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <h2 className="text-3xl font-bold mb-12 text-center">
-            Up and running in three steps
-          </h2>
+            {t("ui.upAndRunningInThreeSteps")}</h2>
           <ol className="grid md:grid-cols-3 gap-10">
             <li>
               <div className="w-10 h-10 rounded-full bg-lp-surface-2 border border-lp-border flex items-center justify-center font-mono font-bold text-lp-muted mb-4">
                 1
               </div>
-              <h3 className="text-xl font-bold mb-2">Join or create</h3>
+              <h3 className="text-xl font-bold mb-2">{t("ui.joinOrCreate")}</h3>
               <p className="text-lp-muted leading-relaxed">
-                Students find and join courses; teachers create and manage their
-                own.
-              </p>
+                {t("ui.studentsFindAndJoinCoursesTeachersCreate")}</p>
             </li>
             <li>
               <div className="w-10 h-10 rounded-full bg-lp-surface-2 border border-lp-border flex items-center justify-center font-mono font-bold text-lp-muted mb-4">
                 2
               </div>
-              <h3 className="text-xl font-bold mb-2">Learn and participate</h3>
+              <h3 className="text-xl font-bold mb-2">{t("ui.learnAndParticipate")}</h3>
               <p className="text-lp-muted leading-relaxed">
-                Open structured lessons, complete assignments and talk with
-                classmates.
-              </p>
+                {t("ui.openStructuredLessonsCompleteAssignmentsAndTalk")}</p>
             </li>
             <li>
               <div className="w-10 h-10 rounded-full bg-lp-surface-2 border border-lp-border flex items-center justify-center font-mono font-bold text-lp-muted mb-4">
                 3
               </div>
-              <h3 className="text-xl font-bold mb-2">Track progress</h3>
+              <h3 className="text-xl font-bold mb-2">{t("ui.trackProgress")}</h3>
               <p className="text-lp-muted leading-relaxed">
-                Use grades, analytics and activity to see how learning is going.
-              </p>
+                {t("ui.useGradesAnalyticsAndActivityToSee")}</p>
             </li>
           </ol>
         </div>
@@ -80,8 +76,7 @@ export function HomePage() {
         className="py-16 md:py-24 max-w-7xl mx-auto px-5 sm:px-8 scroll-mt-16"
       >
         <h2 className="text-3xl font-bold mb-12 text-center">
-          One platform, three workspaces
-        </h2>
+          {t("ui.onePlatformThreeWorkspaces")}</h2>
         <div className="grid md:grid-cols-3 md:divide-x divide-lp-border gap-y-12">
           <div
             id="students"
@@ -91,30 +86,27 @@ export function HomePage() {
               size={32}
               className="text-lp-primary mb-4"
             />
-            <h3 className="text-2xl font-bold mb-2">Students</h3>
-            <p className="text-lp-muted mb-6">Learn and track progress.</p>
+            <h3 className="text-2xl font-bold mb-2">{t("ui.students")}</h3>
+            <p className="text-lp-muted mb-6">{t("ui.learnAndTrackProgress")}</p>
             <ul className="space-y-2 text-sm text-lp-text">
               <li className="flex items-center gap-2">
                 <Check
                   size={16}
                   className="text-lp-border-strong"
                 />{" "}
-                Access all lessons
-              </li>
+                {t("ui.accessAllLessons")}</li>
               <li className="flex items-center gap-2">
                 <Check
                   size={16}
                   className="text-lp-border-strong"
                 />{" "}
-                Submit assignments
-              </li>
+                {t("ui.submitAssignments")}</li>
               <li className="flex items-center gap-2">
                 <Check
                   size={16}
                   className="text-lp-border-strong"
                 />{" "}
-                Monitor academic standing
-              </li>
+                {t("ui.monitorAcademicStanding")}</li>
             </ul>
           </div>
           <div
@@ -125,32 +117,28 @@ export function HomePage() {
               size={32}
               className="text-lp-primary mb-4"
             />
-            <h3 className="text-2xl font-bold mb-2">Teachers</h3>
+            <h3 className="text-2xl font-bold mb-2">{t("ui.teachers")}</h3>
             <p className="text-lp-muted mb-6">
-              Create, teach, grade, and analyze.
-            </p>
+              {t("ui.createTeachGradeAndAnalyze")}</p>
             <ul className="space-y-2 text-sm text-lp-text">
               <li className="flex items-center gap-2">
                 <Check
                   size={16}
                   className="text-lp-border-strong"
                 />{" "}
-                Design course structure
-              </li>
+                {t("ui.designCourseStructure")}</li>
               <li className="flex items-center gap-2">
                 <Check
                   size={16}
                   className="text-lp-border-strong"
                 />{" "}
-                Grade with AI assistance
-              </li>
+                {t("ui.gradeWithAiAssistance")}</li>
               <li className="flex items-center gap-2">
                 <Check
                   size={16}
                   className="text-lp-border-strong"
                 />{" "}
-                Review student engagement
-              </li>
+                {t("ui.reviewStudentEngagement")}</li>
             </ul>
           </div>
           <div
@@ -161,32 +149,28 @@ export function HomePage() {
               size={32}
               className="text-lp-primary mb-4"
             />
-            <h3 className="text-2xl font-bold mb-2">Administrators</h3>
+            <h3 className="text-2xl font-bold mb-2">{t("ui.administrators")}</h3>
             <p className="text-lp-muted mb-6">
-              Manage the learning environment.
-            </p>
+              {t("ui.manageTheLearningEnvironment")}</p>
             <ul className="space-y-2 text-sm text-lp-text">
               <li className="flex items-center gap-2">
                 <Check
                   size={16}
                   className="text-lp-border-strong"
                 />{" "}
-                Comprehensive oversight
-              </li>
+                {t("ui.comprehensiveOversight")}</li>
               <li className="flex items-center gap-2">
                 <Check
                   size={16}
                   className="text-lp-border-strong"
                 />{" "}
-                Configure platform settings
-              </li>
+                {t("ui.configurePlatformSettings")}</li>
               <li className="flex items-center gap-2">
                 <Check
                   size={16}
                   className="text-lp-border-strong"
                 />{" "}
-                System-wide analytics
-              </li>
+                {t("ui.systemWideAnalytics")}</li>
             </ul>
           </div>
         </div>
@@ -197,20 +181,16 @@ export function HomePage() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <div>
             <h2 className="text-3xl font-bold mb-4">
-              Lessons in a clear order
-            </h2>
+              {t("ui.lessonsInAClearOrder")}</h2>
             <p className="text-lg text-lp-muted mb-6 leading-relaxed">
-              Navigate through modules and lessons with a clear hierarchy. Track
-              your progress automatically as you complete readings, videos, and
-              assignments.
-            </p>
+              {t("ui.navigateThroughModulesAndLessonsWithA")}</p>
             <ul className="space-y-3">
               <li className="flex items-start gap-3">
                 <Check
                   size={20}
                   className="text-lp-primary shrink-0 mt-0.5"
                 />
-                <span className="text-lp-text">Clear progression path</span>
+                <span className="text-lp-text">{t("ui.clearProgressionPath")}</span>
               </li>
               <li className="flex items-start gap-3">
                 <Check
@@ -218,8 +198,7 @@ export function HomePage() {
                   className="text-lp-primary shrink-0 mt-0.5"
                 />
                 <span className="text-lp-text">
-                  Video and reading in one place
-                </span>
+                  {t("ui.videoAndReadingInOnePlace")}</span>
               </li>
               <li className="flex items-start gap-3">
                 <Check
@@ -227,8 +206,7 @@ export function HomePage() {
                   className="text-lp-primary shrink-0 mt-0.5"
                 />
                 <span className="text-lp-text">
-                  Instant access to related assignments
-                </span>
+                  {t("ui.instantAccessToRelatedAssignments")}</span>
               </li>
             </ul>
           </div>
@@ -238,8 +216,7 @@ export function HomePage() {
             aria-hidden="true"
           >
             <div className="p-4 border-b border-lp-border bg-lp-surface-2 font-bold text-sm">
-              Module 3: React fundamentals
-            </div>
+              {t("ui.module3ReactFundamentals")}</div>
             <div className="p-3 space-y-2 bg-lp-canvas">
               <div className="p-3 flex items-center justify-between bg-lp-surface border border-lp-border rounded-lg">
                 <div className="flex items-center gap-3">
@@ -248,12 +225,10 @@ export function HomePage() {
                     className="text-lp-muted"
                   />
                   <span className="text-sm font-medium text-lp-text">
-                    Introduction to Hooks
-                  </span>
+                    {t("ui.introductionToHooks")}</span>
                 </div>
                 <span className="text-xs font-bold px-2 py-1 rounded bg-lp-success-soft text-lp-success">
-                  Done
-                </span>
+                  {t("ui.done")}</span>
               </div>
               <div className="p-3 flex items-center justify-between bg-lp-surface-2 border border-lp-border-strong rounded-lg">
                 <div className="flex items-center gap-3">
@@ -262,12 +237,10 @@ export function HomePage() {
                     className="text-lp-primary"
                   />
                   <span className="text-sm font-medium text-lp-text">
-                    State management reading
-                  </span>
+                    {t("ui.stateManagementReading")}</span>
                 </div>
                 <span className="text-xs font-bold px-2 py-1 rounded bg-lp-primary/10 text-lp-primary">
-                  Active
-                </span>
+                  {t("ui.active")}</span>
               </div>
               <div className="p-3 flex items-center justify-between bg-lp-surface border border-lp-border rounded-lg opacity-60">
                 <div className="flex items-center gap-3">
@@ -276,12 +249,10 @@ export function HomePage() {
                     className="text-lp-muted"
                   />
                   <span className="text-sm font-medium text-lp-text">
-                    Hooks assignment
-                  </span>
+                    {t("ui.hooksAssignment")}</span>
                 </div>
                 <span className="text-xs text-lp-muted">
-                  Unlocks after the reading
-                </span>
+                  {t("ui.unlocksAfterTheReading")}</span>
               </div>
             </div>
           </div>

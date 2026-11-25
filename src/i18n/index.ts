@@ -18,6 +18,7 @@ function applyLanguage(language: string) {
   const locale: Locale = language === "en" ? "en" : "ar";
   document.documentElement.lang = locale;
   document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+  document.title = i18n.t("appTitle", { lng: locale });
 }
 
 void i18n.use(initReactI18next).init({

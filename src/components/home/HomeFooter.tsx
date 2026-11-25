@@ -1,7 +1,9 @@
+import { useTranslation } from "react-i18next";
 import React from 'react';
 import { Link } from 'react-router-dom';
 
 export const HomeFooter: React.FC = () => {
+  const { t } = useTranslation();
   return (
     <footer className="bg-lp-surface border-t border-lp-border py-12">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -19,58 +21,52 @@ export const HomeFooter: React.FC = () => {
               </span>
             </div>
             <p className="text-sm text-lp-muted">
-              Learning management made simple.
-            </p>
+              {t("ui.learningManagementMadeSimple")}</p>
           </div>
 
           <div>
-            <h4 className="font-bold text-sm mb-4">Product</h4>
+            <h4 className="font-bold text-sm mb-4">{t("ui.product")}</h4>
             <ul className="space-y-3">
               <li>
                 <a
                   href="#features"
                   className="text-sm text-lp-muted hover:text-lp-text transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary rounded px-1 -mx-1"
                 >
-                  Features
-                </a>
+                  {t("ui.features")}</a>
               </li>
               <li>
                 <a
                   href="#how-it-works"
                   className="text-sm text-lp-muted hover:text-lp-text transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary rounded px-1 -mx-1"
                 >
-                  How it works
-                </a>
+                  {t("ui.howItWorks")}</a>
               </li>
               <li>
                 <a
                   href="#roles"
                   className="text-sm text-lp-muted hover:text-lp-text transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary rounded px-1 -mx-1"
                 >
-                  Roles
-                </a>
+                  {t("ui.roles")}</a>
               </li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-bold text-sm mb-4">Account</h4>
+            <h4 className="font-bold text-sm mb-4">{t("ui.account")}</h4>
             <ul className="space-y-3">
               <li>
                 <Link
                   to="/login"
                   className="text-sm text-lp-muted hover:text-lp-text transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary rounded px-1 -mx-1"
                 >
-                  Log in
-                </Link>
+                  {t("ui.logIn")}</Link>
               </li>
               <li>
                 <Link
                   to="/register"
                   className="text-sm text-lp-muted hover:text-lp-text transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary rounded px-1 -mx-1"
                 >
-                  Get started
-                </Link>
+                  {t("ui.getStarted")}</Link>
               </li>
             </ul>
           </div>
@@ -78,8 +74,7 @@ export const HomeFooter: React.FC = () => {
 
         <div className="border-t border-lp-border pt-8">
           <p className="text-sm text-lp-muted">
-            © 2026 LMS AI. All rights reserved.
-          </p>
+            {t("ui.2026LmsAiAllRightsReserved")}</p>
         </div>
       </div>
     </footer>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { LanguageToggle } from "../LanguageToggle";
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -5,6 +6,7 @@ import { Sun, Moon, Menu } from 'lucide-react';
 import { useTheme } from '../../hooks/useTheme';
 
 export const HomeHeader: React.FC = () => {
+  const { t } = useTranslation();
   const { theme, setTheme } = useTheme();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -28,21 +30,19 @@ export const HomeHeader: React.FC = () => {
             href="#features"
             className="text-sm font-medium hover:text-lp-primary transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary rounded"
           >
-            Features
-          </a>
+            {t("ui.features")}</a>
           <a
             href="#how-it-works"
             className="text-sm font-medium hover:text-lp-primary transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary rounded"
           >
-            How it works
-          </a>
+            {t("ui.howItWorks")}</a>
         </nav>
 
         <div className="flex items-center gap-4">
           <LanguageToggle className="min-h-[44px] rounded-lg px-2 text-sm font-semibold text-lp-muted hover:bg-lp-surface-2 hover:text-lp-text" />
           <button
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-            aria-label="Switch to light/dark theme"
+            aria-label={t("ui.switchToLightDarkTheme")}
             className="p-2 text-lp-muted hover:text-lp-text hover:bg-lp-surface-2 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary min-h-[44px] min-w-[44px] flex items-center justify-center"
           >
             {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
@@ -52,19 +52,17 @@ export const HomeHeader: React.FC = () => {
               to="/login"
               className="text-sm font-medium hover:text-lp-primary transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary rounded px-2 py-1"
             >
-              Log in
-            </Link>
+              {t("ui.logIn")}</Link>
             <Link
               to="/register"
               className="text-sm font-medium bg-lp-primary text-lp-on-primary hover:bg-lp-primary-hover px-4 py-2 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary focus-visible:outline-offset-2"
             >
-              Get started
-            </Link>
+              {t("ui.getStarted")}</Link>
           </div>
           <button
             className="md:hidden p-2 text-lp-muted min-h-[44px] min-w-[44px] flex items-center justify-center"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={t("ui.toggleMenu")}
           >
             <Menu size={24} />
           </button>
@@ -78,23 +76,19 @@ export const HomeHeader: React.FC = () => {
             onClick={() => setMobileMenuOpen(false)}
             className="font-medium"
           >
-            Features
-          </a>
+            {t("ui.features")}</a>
           <a
             href="#how-it-works"
             onClick={() => setMobileMenuOpen(false)}
             className="font-medium"
           >
-            How it works
-          </a>
+            {t("ui.howItWorks")}</a>
 
           <div className="h-px bg-lp-border my-2" />
           <Link to="/login" className="font-medium">
-            Log in
-          </Link>
+            {t("ui.logIn")}</Link>
           <Link to="/register" className="font-medium text-lp-primary">
-            Get started
-          </Link>
+            {t("ui.getStarted")}</Link>
         </div>
       )}
     </header>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
 import {
@@ -28,50 +29,51 @@ import { callApi } from "../api/client";
 const mainNavItems = [
   {
     to: "/dashboard",
-    label: "Dashboard",
+    label: "ui.dashboard",
     icon: Home,
     roles: ["student", "teacher", "admin"] as Role[],
   },
   {
     to: "/courses",
-    label: "Courses",
+    label: "ui.courses",
     icon: GraduationCap,
     roles: ["student", "teacher", "admin"] as Role[],
   },
   {
     to: "/assignments",
-    label: "Assignments",
+    label: "ui.assignments",
     icon: GraduationCap,
     roles: ["student", "teacher", "admin"] as Role[],
   },
   {
     to: "/calendar",
-    label: "Calendar",
+    label: "ui.calendar",
     icon: Calendar,
     roles: ["student", "teacher", "admin"] as Role[],
   },
   {
     to: "/submissions",
-    label: "Submissions",
+    label: "ui.submissions",
     icon: GraduationCap,
     roles: ["student", "teacher", "admin"] as Role[],
   },
   {
     to: "/ai-review",
-    label: "AI Review Queue",
+    label: "ui.aiReviewQueue",
     icon: Inbox,
     roles: ["teacher"] as Role[],
   },
 ];
 
 const adminNavItems = [
-  { to: "/admin/users", label: "Users", icon: Users },
-  { to: "/admin/analytics", label: "Analytics", icon: ShieldAlert },
-  { to: "/admin/settings", label: "AI Gateway", icon: ShieldAlert },
-  { to: "/admin/activity-log", label: "Audit Log", icon: ShieldAlert },
+  { to: "/admin/users", label: "ui.users", icon: Users },
+  { to: "/admin/analytics", label: "ui.analytics", icon: ShieldAlert },
+  { to: "/admin/settings", label: "ui.aiGateway", icon: ShieldAlert },
+  { to: "/admin/activity-log", label: "ui.auditLog", icon: ShieldAlert },
 ];
 
 export function AppLayout() {
+  const { t } = useTranslation();
   const { user, logout, token } = useAuth();
   const { roles, primaryRole, isTeacher, isAdmin } = useRole();
   const [showMessaging, setShowMessaging] = useState(false);
@@ -121,7 +123,7 @@ export function AppLayout() {
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="md:hidden p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 rounded-lg focus:outline-none"
-                aria-label="Toggle Navigation"
+                aria-label={t("ui.toggleNavigation")}
               >
                 {mobileMenuOpen ? (
                   <X className="w-5 h-5" />
@@ -160,7 +162,7 @@ export function AppLayout() {
                   }
                 >
                   <item.icon className="w-4 h-4 shrink-0" />
-                  <span>{item.label}</span>
+                  <span>{t(item.label)}</span>
                   {item.to === "/ai-review" && pendingCount > 0 && (
                     <span className="ms-1 flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
                       <SignalDot
@@ -184,7 +186,7 @@ export function AppLayout() {
                     }`}
                   >
                     <ShieldAlert className="w-4 h-4 shrink-0" />
-                    <span>Admin</span>
+                    <span>{t("ui.admin")}</span>
                     <ChevronDown className="w-3 h-3 ms-0.5" />
                   </button>
 
@@ -194,7 +196,7 @@ export function AppLayout() {
                         className="fixed inset-0 z-40"
                         onClick={() => setAdminDropdownOpen(false)}
                       ></div>
-                      <div className="absolute left-0 mt-2 w-48 bg-surface border border-border rounded-xl shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-2">
+                      <div className="absolute start-0 mt-2 w-48 bg-surface border border-border rounded-xl shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-2">
                         {adminNavItems.map((item) => (
                           <NavLink
                             key={item.to}
@@ -209,7 +211,7 @@ export function AppLayout() {
                             }
                           >
                             <item.icon className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
-                            {item.label}
+                            {t(item.label)}
                           </NavLink>
                         ))}
                       </div>
@@ -224,7 +226,7 @@ export function AppLayout() {
               <button
                 onClick={() => setShowMessaging(true)}
                 className="p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-surface-elevated rounded-lg transition-colors relative"
-                title="Academic Messages"
+                title={t("ui.academicMessages")}
               >
                 <MessageSquare className="w-5 h-5" />
               </button>
@@ -256,7 +258,7 @@ export function AppLayout() {
                   <div className="absolute end-0 mt-2 w-56 bg-surface border border-border rounded-xl shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-2">
                     <div className="px-4 py-2 border-b border-slate-100 dark:border-border">
                       <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
-                        {user?.name || "User"}
+                        {user?.name || t("ui.user")}
                       </p>
                       <p className="text-xs text-muted truncate font-mono mt-0.5">
                         {user?.email || ""}
@@ -265,7 +267,7 @@ export function AppLayout() {
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold border capitalize ${getRoleBadgeStyle(primaryRole)}`}
                         >
-                          Role: {primaryRole}
+                          {t("ui.role") + " "}{primaryRole && t(`roles.${primaryRole}`)}
                         </span>
                       </div>
                     </div>
@@ -277,8 +279,7 @@ export function AppLayout() {
                       className="w-full text-start px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-surface-elevated flex items-center gap-2"
                     >
                       <UserIcon className="w-4 h-4 text-slate-400" />
-                      View Profile
-                    </button>
+                      {t("ui.viewProfile")}</button>
                     <button
                       onClick={() => {
                         setUserDropdownOpen(false);
@@ -287,8 +288,7 @@ export function AppLayout() {
                       className="w-full text-start px-4 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center gap-2"
                     >
                       <LogOut className="w-4 h-4" />
-                      Sign Out
-                    </button>
+                      {t("ui.signOut")}</button>
                   </div>
                 )}
               </div>
@@ -313,7 +313,7 @@ export function AppLayout() {
                 }
               >
                 <item.icon className="w-5 h-5 shrink-0" />
-                <span>{item.label}</span>
+                <span>{t(item.label)}</span>
                 {item.to === "/ai-review" && pendingCount > 0 && (
                   <span className="ms-auto flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
                     <SignalDot
@@ -330,8 +330,7 @@ export function AppLayout() {
               <>
                 <div className="pt-4 pb-2">
                   <p className="px-3 text-[10px] font-bold uppercase tracking-wider text-muted">
-                    Admin Tools
-                  </p>
+                    {t("ui.adminTools")}</p>
                 </div>
                 {adminNavItems.map((item) => (
                   <NavLink
@@ -347,7 +346,7 @@ export function AppLayout() {
                     }
                   >
                     <item.icon className="w-5 h-5 shrink-0" />
-                    <span>{item.label}</span>
+                    <span>{t(item.label)}</span>
                   </NavLink>
                 ))}
               </>
