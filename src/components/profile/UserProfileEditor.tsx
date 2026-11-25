@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState, type FormEvent } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { callApi } from '../../api/client';
@@ -6,6 +7,7 @@ import { Panel } from '../ui/Panel';
 import type { User as UserType } from '../../types';
 
 export function UserProfileEditor() {
+  const { t } = useTranslation();
   const { user, token, updateUser } = useAuth();
 
   const [name, setName] = useState(user?.name ?? '');
@@ -49,7 +51,7 @@ export function UserProfileEditor() {
     <Panel variant="bordered" className="p-6 space-y-6 bg-surface-elevated border-border">
       <div className="flex items-center gap-3 border-b border-border pb-4">
         <User className="w-5 h-5 text-primary" />
-        <h3 className="text-lg font-display font-semibold text-text">Profile Information</h3>
+        <h3 className="text-lg font-display font-semibold text-text">{t("ui.profileInformation")}</h3>
       </div>
 
       {message && (
@@ -72,7 +74,7 @@ export function UserProfileEditor() {
       <form onSubmit={handleSubmit} className="space-y-4 font-sans">
         <div>
           <label className="block text-xs font-mono font-medium uppercase tracking-wider text-muted mb-1">
-            Full Name
+            {t("ui.fullName2")}
           </label>
           <div className="relative">
             <input
@@ -89,12 +91,12 @@ export function UserProfileEditor() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-xs font-mono font-medium uppercase tracking-wider text-muted mb-1">
-              Institution / School
+              {t("ui.institutionSchool")}
             </label>
             <div className="relative">
               <input
                 type="text"
-                placeholder="e.g. Stanford University"
+                placeholder={t("ui.eGStanfordUniversity")}
                 value={institution}
                 onChange={(e) => setInstitution(e.target.value)}
                 className="w-full ps-9 pe-3 py-2 rounded-[8px] bg-surface border border-border text-sm text-text focus:outline-none focus:border-primary"
@@ -105,12 +107,12 @@ export function UserProfileEditor() {
 
           <div>
             <label className="block text-xs font-mono font-medium uppercase tracking-wider text-muted mb-1">
-              Department / Faculty
+              {t("ui.departmentFaculty")}
             </label>
             <div className="relative">
               <input
                 type="text"
-                placeholder="e.g. Computer Science"
+                placeholder={t("ui.eGComputerScience")}
                 value={department}
                 onChange={(e) => setDepartment(e.target.value)}
                 className="w-full ps-9 pe-3 py-2 rounded-[8px] bg-surface border border-border text-sm text-text focus:outline-none focus:border-primary"
@@ -122,7 +124,7 @@ export function UserProfileEditor() {
 
         <div>
           <label className="block text-xs font-mono font-medium uppercase tracking-wider text-muted mb-1">
-            Avatar URL
+            {t("ui.avatarUrl")}
           </label>
           <div className="relative">
             <input
@@ -138,12 +140,12 @@ export function UserProfileEditor() {
 
         <div>
           <label className="block text-xs font-mono font-medium uppercase tracking-wider text-muted mb-1">
-            Bio / Summary
+            {t("ui.bioSummary")}
           </label>
           <div className="relative">
             <textarea
               rows={3}
-              placeholder="Write a brief introduction..."
+              placeholder={t("ui.writeABriefIntroduction")}
               value={bio}
               onChange={(e) => setBio(e.target.value)}
               className="w-full ps-9 pe-3 py-2 rounded-[8px] bg-surface border border-border text-sm text-text focus:outline-none focus:border-primary"
@@ -159,7 +161,7 @@ export function UserProfileEditor() {
             className="px-4 py-2 rounded-[8px] bg-primary hover:bg-primary-hover text-white text-xs font-mono font-medium uppercase tracking-wider flex items-center gap-2 transition-colors disabled:opacity-50"
           >
             <Save className="w-4 h-4" />
-            {isSaving ? 'Saving...' : 'Save Profile Changes'}
+            {isSaving ? t("ui.saving") : t("ui.saveProfileChanges")}
           </button>
         </div>
       </form>

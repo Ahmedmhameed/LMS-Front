@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -12,6 +13,7 @@ import { QuestionCard } from '../../components/student/QuestionCard';
 import { QuizSubmissionDialog } from '../../components/student/QuizSubmissionDialog';
 
 export const TakeQuiz: React.FC = () => {
+  const { t } = useTranslation();
   const { quizId } = useParams<{ quizId: string }>();
   const { token } = useAuth();
   const navigate = useNavigate();
@@ -69,10 +71,10 @@ export const TakeQuiz: React.FC = () => {
   const handleFinalSubmit = React.useCallback((isAutoExpired = false) => {
     submitMut.mutate(undefined, {
       onSuccess: () => {
-        if (isAutoExpired) toast.info('Time has expired! Your attempt was automatically submitted.');
+        if (isAutoExpired) toast.info(t("ui.timeHasExpiredYourAttemptWasAutomatically"));
       }
     });
-  }, [submitMut]);
+  }, [submitMut, t]);
 
   // Sync quiz & attempt into local state for UI driving
   useEffect(() => {
@@ -192,7 +194,7 @@ export const TakeQuiz: React.FC = () => {
         <div className="flex items-center gap-3">
           <AlertCircle className="w-6 h-6 shrink-0" />
           <div>
-            <h3 className="font-semibold text-lg">Unable to Access Quiz</h3>
+            <h3 className="font-semibold text-lg">{t("ui.unableToAccessQuiz")}</h3>
             <p className="text-sm mt-1">{error}</p>
           </div>
         </div>
@@ -200,7 +202,7 @@ export const TakeQuiz: React.FC = () => {
           onClick={() => navigate(-1)}
           className="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm font-medium transition"
         >
-          Return to Course
+          {t("ui.returnToCourse")}
         </button>
       </div>
     );
@@ -232,14 +234,13 @@ export const TakeQuiz: React.FC = () => {
           <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
             <Lock className="w-8 h-8" />
           </div>
-          <h2 className="text-2xl font-bold text-slate-900">Attempt Submitted & Locked</h2>
+          <h2 className="text-2xl font-bold text-slate-900">{t("ui.attemptSubmittedLocked")}</h2>
           <p className="text-slate-600 max-w-md mx-auto">
-            Your answers have been securely recorded. 
-            Score: <span className="font-bold text-slate-900">{attempt.total_score} points</span>.
+            {t("ui.yourAnswersHaveBeenSecurelyRecordedScore") + " "}<span className="font-bold text-slate-900">{attempt.total_score} {" " + t("ui.points2")}</span>.
           </p>
           {attempt.answers_pending_ai > 0 && (
             <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg text-blue-800 text-sm max-w-md mx-auto">
-              ℹ️ Open-ended answers are currently being evaluated by AI grading. Your grade will be updated shortly.
+              {t("ui.openEndedAnswersAreCurrentlyBeingEvaluated")}
             </div>
           )}
           <div className="pt-4">
@@ -247,7 +248,7 @@ export const TakeQuiz: React.FC = () => {
               onClick={() => navigate(`/courses/${quiz.course_id}`)}
               className="px-6 py-2.5 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition"
             >
-              Return to Course
+              {t("ui.returnToCourse")}
             </button>
           </div>
         </div>

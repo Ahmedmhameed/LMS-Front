@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React from 'react';
 import { Clock, CheckCircle } from 'lucide-react';
 import type { Quiz, QuizAttempt } from '../../types';
@@ -17,14 +18,15 @@ export const QuizHeader: React.FC<QuizHeaderProps> = ({
   isCompleted,
   formatTimer,
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="bg-surface-elevated border dark:border-border rounded-2xl shadow-sm border border-slate-200 p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
       <div>
         <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800 mb-2">
-          Attempt #{attempt.attempt_number}
+          {t("ui.attempt")}{attempt.attempt_number}
         </span>
         <h1 className="text-2xl font-bold text-slate-900">{quiz.title}</h1>
-        <p className="text-sm text-slate-500 mt-1">{quiz.description || 'Complete all questions before submitting.'}</p>
+        <p className="text-sm text-slate-500 mt-1">{quiz.description || t("ui.completeAllQuestionsBeforeSubmitting")}</p>
       </div>
 
       {!isCompleted && timeRemaining !== null && (
@@ -41,7 +43,7 @@ export const QuizHeader: React.FC<QuizHeaderProps> = ({
       {isCompleted && (
         <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 font-medium text-sm">
           <CheckCircle className="w-5 h-5" />
-          <span>Status: {attempt.status.toUpperCase()}</span>
+          <span>{t("ui.status2") + " "}{attempt.status.toUpperCase()}</span>
         </div>
       )}
     </div>

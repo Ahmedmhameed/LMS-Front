@@ -1,3 +1,5 @@
+import { formatNumber } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import React from 'react';
 import { ShieldAlert } from 'lucide-react';
 import { Dialog } from '../ui/Dialog';
@@ -18,6 +20,7 @@ export const QuizSubmissionDialog: React.FC<QuizSubmissionDialogProps> = ({
   onClose,
   onConfirm,
 }) => {
+  const { t } = useTranslation();
   return (
     <Dialog
       isOpen={isOpen}
@@ -25,13 +28,13 @@ export const QuizSubmissionDialog: React.FC<QuizSubmissionDialogProps> = ({
       title={
         <div className="flex items-center gap-3 text-amber-600">
           <ShieldAlert className="w-8 h-8 shrink-0" />
-          <span>Submit Quiz Attempt?</span>
+          <span>{t("ui.submitQuizAttempt2")}</span>
         </div>
       }
       footer={
         <>
           <Button variant="outline" onClick={onClose}>
-            Continue Quiz
+            {t("ui.continueQuiz")}
           </Button>
           <Button
             variant="primary"
@@ -39,18 +42,18 @@ export const QuizSubmissionDialog: React.FC<QuizSubmissionDialogProps> = ({
             isLoading={isSubmitting}
             className="bg-emerald-600 hover:bg-emerald-700"
           >
-            Confirm Submission
+            {t("ui.confirmSubmission")}
           </Button>
         </>
       }
     >
       {unansweredCount > 0 ? (
         <p className="text-sm text-slate-600">
-          You still have <span className="font-bold text-amber-600">{unansweredCount} unanswered questions</span>. Are you sure you want to finalize and lock your submission now?
+          {t("student.unanswered", { remaining: formatNumber(unansweredCount) })}
         </p>
       ) : (
         <p className="text-sm text-slate-600">
-          All questions have been answered. Once submitted, you cannot modify your answers.
+          {t("ui.allQuestionsHaveBeenAnsweredOnceSubmitted")}
         </p>
       )}
     </Dialog>

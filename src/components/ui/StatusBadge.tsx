@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {
   CheckCircle2,
   Clock,
@@ -19,6 +20,7 @@ export interface StatusBadgeProps {
 }
 
 export function StatusBadge({ status, className = "" }: StatusBadgeProps) {
+  const { t } = useTranslation();
   let label: string;
   let tone: Tone;
   let Icon: typeof Activity;
@@ -28,56 +30,56 @@ export function StatusBadge({ status, className = "" }: StatusBadgeProps) {
     case "draft":
     case "in_progress":
     case "in progress":
-      label = status.toLowerCase() === "draft" ? "Draft" : "In progress";
+      label = status.toLowerCase() === "draft" ? t("statuses.draft") : t("statuses.inProgress");
       tone = "neutral";
       Icon = FileEdit;
       break;
     case "published":
-      label = "Published";
+      label = t("statuses.published");
       tone = "success";
       Icon = CheckCircle2;
       break;
     case "closed":
-      label = "Closed";
+      label = t("statuses.closed");
       tone = "neutral";
       Icon = XCircle;
       break;
     case "archived":
-      label = "Archived";
+      label = t("statuses.archived");
       tone = "neutral";
       Icon = EyeOff;
       break;
 
     // Release modes
     case "auto_release":
-      label = "Auto release";
+      label = t("statuses.autoRelease");
       tone = "info";
       Icon = Eye;
       break;
     case "review_required":
-      label = "Review required";
+      label = t("statuses.reviewRequired");
       tone = "warning";
       Icon = EyeOff;
       break;
 
     // Submission Statuses
     case "submitted":
-      label = "Submitted";
+      label = t("statuses.submitted");
       tone = "info";
       Icon = Clock;
       break;
     case "processing":
-      label = "Processing";
+      label = t("statuses.processing");
       tone = "warning";
       Icon = Activity;
       break;
     case "graded":
-      label = "Awaiting review";
+      label = t("statuses.awaitingReview");
       tone = "warning";
       Icon = Clock;
       break;
     case "released":
-      label = "Released";
+      label = t("statuses.released");
       tone = "success";
       Icon = CheckCircle2;
       break;
@@ -85,18 +87,18 @@ export function StatusBadge({ status, className = "" }: StatusBadgeProps) {
     // System Statuses
     case "healthy":
     case "operational":
-      label = status.charAt(0).toUpperCase() + status.slice(1);
+      label = status.toLowerCase() === "healthy" ? t("statuses.healthy") : t("statuses.operational");
       tone = "success";
       Icon = CheckCircle;
       break;
     case "degraded":
-      label = "Degraded";
+      label = t("statuses.degraded");
       tone = "warning";
       Icon = AlertCircle;
       break;
     case "down":
     case "error":
-      label = "Down";
+      label = t("statuses.down");
       tone = "danger";
       Icon = XCircle;
       break;

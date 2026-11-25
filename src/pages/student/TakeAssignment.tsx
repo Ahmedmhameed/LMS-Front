@@ -1,3 +1,5 @@
+import { formatTime } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import { useState, useEffect, useRef } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -21,6 +23,7 @@ interface QuestionWithAnswer extends Question {
 }
 
 export function TakeAssignment() {
+  const { t } = useTranslation();
   const { assignmentId } = useParams<{ assignmentId: string }>();
   const assignmentIdNum = Number(assignmentId);
   const navigate = useNavigate();
@@ -118,7 +121,7 @@ export function TakeAssignment() {
     },
     onSuccess: () => {
       setSaveStatus('saved');
-      setLastSavedTimestamp(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
+      setLastSavedTimestamp(formatTime(new Date(), { hour: '2-digit', minute: '2-digit', second: '2-digit' }));
       setTimeout(() => setSaveStatus('idle'), 2500);
     },
   });
@@ -159,7 +162,7 @@ export function TakeAssignment() {
           onError: (err: Error) => {
             setSaveStatus('idle');
             if (err.message.includes('429')) {
-              setError('Autosave rate limited. Please pause briefly before submitting.');
+              setError(t("ui.autosaveRateLimitedPleasePauseBrieflyBefore"));
             }
           },
         });
@@ -197,7 +200,7 @@ export function TakeAssignment() {
       });
 
       if (attemptRes.error || !attemptRes.data) {
-        setError(attemptRes.error || 'Failed to upload file attachments.');
+        setError(attemptRes.error || t("ui.failedToUploadFileAttachments"));
         setIsSubmitting(false);
         return;
       }
@@ -207,14 +210,14 @@ export function TakeAssignment() {
       const result = await submitMutation.mutateAsync();
       if (result.error) {
         if (result.status === 429) {
-          setError('Submission rate limited. Please try again in a few seconds.');
+          setError(t("ui.submissionRateLimitedPleaseTryAgainIn"));
         } else {
           setError(result.error);
         }
         setIsSubmitting(false);
       }
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Submission failed. Please check network connectivity.');
+      setError(err instanceof Error ? err.message : t("ui.submissionFailedPleaseCheckNetworkConnectivity"));
       setIsSubmitting(false);
     }
   };
@@ -224,7 +227,7 @@ export function TakeAssignment() {
     return (
       <div className="flex flex-col items-center justify-center py-16 space-y-3">
         <div className="w-8 h-8 border-3 border-teal-500 border-t-transparent rounded-full animate-spin" />
-        <span className="text-xs font-mono text-muted">Initializing exam session...</span>
+        <span className="text-xs font-mono text-muted">{t("ui.initializingExamSession")}</span>
       </div>
     );
   }
@@ -243,7 +246,7 @@ export function TakeAssignment() {
             {displayErr}
           </p>
           <Button variant="outline" size="sm" onClick={() => navigate('/assignments')}>
-            <ArrowLeft className="w-3.5 h-3.5 me-1 rtl:rotate-180" /> Exit Exam
+            <ArrowLeft className="w-3.5 h-3.5 me-1 rtl:rotate-180" /> {" " + t("ui.exitExam")}
           </Button>
         </Panel>
       </div>
@@ -260,24 +263,24 @@ export function TakeAssignment() {
             className="text-xs font-mono text-[var(--graphite-600)] dark:text-[var(--graphite-400)] hover:text-[var(--graphite-900)] dark:hover:text-[var(--graphite-100)] flex items-center gap-1.5 transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
-            Exit Focus View
+            {t("ui.exitFocusView")}
           </button>
           
           {/* Precise Mono Autosave Timestamp */}
           <div className="text-xs font-mono text-[var(--graphite-500)] flex items-center gap-1.5">
             {saveStatus === 'saving' && (
               <span className="text-[var(--signal-teal)] flex items-center gap-1">
-                <SignalDot status="unconfirmed" size="sm" pulse /> Autosaving...
+                <SignalDot status="unconfirmed" size="sm" pulse /> {" " + t("ui.autosaving")}
               </span>
             )}
             {saveStatus === 'saved' && (
               <span className="text-[var(--confirmed-green)] flex items-center gap-1 font-semibold">
-                <CheckCircle className="w-3.5 h-3.5" /> Saved {lastSavedTimestamp ? `@ ${lastSavedTimestamp}` : ''}
+                <CheckCircle className="w-3.5 h-3.5" /> {" " + t("ui.saved") + " "}{lastSavedTimestamp ? `@ ${lastSavedTimestamp}` : ''}
               </span>
             )}
             {saveStatus === 'idle' && lastSavedTimestamp && (
               <span className="text-[var(--graphite-400)]">
-                Last saved {lastSavedTimestamp}
+                {t("ui.lastSaved") + " "}{lastSavedTimestamp}
               </span>
             )}
           </div>
@@ -295,14 +298,14 @@ export function TakeAssignment() {
         {/* Question Counter Progress Strip */}
         <div className="mt-4 flex items-center justify-between bg-[var(--surface-1)] border border-[var(--border-subtle)] rounded px-3 py-1.5 text-xs font-mono">
           <span className="text-[var(--graphite-600)] dark:text-[var(--graphite-400)]">
-            Progress: <strong className="text-[var(--graphite-900)] dark:text-[var(--graphite-100)]">{answeredCount}</strong> / {questions.length} completed
+            {t("ui.progress") + " "}<strong className="text-[var(--graphite-900)] dark:text-[var(--graphite-100)]">{answeredCount}</strong> / {questions.length} {" " + t("ui.completed")}
           </span>
           <button
             type="button"
             onClick={() => setShowHistoryModal(true)}
             className="text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 font-semibold"
           >
-            <History className="w-3.5 h-3.5" /> View Attempt History
+            <History className="w-3.5 h-3.5" /> {" " + t("ui.viewAttemptHistory")}
           </button>
         </div>
       </div>
@@ -317,7 +320,7 @@ export function TakeAssignment() {
       {/* File Attachments Upload Section */}
       <Panel variant="bordered" className="p-5 space-y-3">
         <h3 className="font-bold text-sm text-[var(--graphite-900)] dark:text-[var(--graphite-100)] flex items-center gap-2">
-          <Upload className="w-4 h-4 text-indigo-600" /> File Attachments & Work Submission
+          <Upload className="w-4 h-4 text-indigo-600" /> {" " + t("ui.fileAttachmentsWorkSubmission")}
         </h3>
         <AssignmentFileUploader
           files={uploadedFiles}
@@ -333,10 +336,10 @@ export function TakeAssignment() {
           <Panel key={question.id} variant="bordered" className="p-5 relative">
             <div className="flex items-center justify-between mb-3 border-b border-[var(--border-subtle)] pb-2">
               <span className="text-xs font-mono font-bold text-[var(--graphite-700)] dark:text-[var(--graphite-300)]">
-                Question {idx + 1} of {questions.length}
+                {t("ui.question") + " "}{idx + 1} {" " + t("ui.of") + " "}{questions.length}
               </span>
               <span className="text-[10px] font-mono text-[var(--graphite-500)] uppercase">
-                {question.points} {question.points === 1 ? 'Point' : 'Points'}
+                {question.points} {question.points === 1 ? t("ui.point") : t("ui.points")}
               </span>
             </div>
             <QuestionRenderer
@@ -351,7 +354,7 @@ export function TakeAssignment() {
       {/* Submission Action Bar */}
       <div className="flex items-center justify-between pt-4 border-t border-[var(--border-subtle)]">
         <p className="text-[11px] text-[var(--graphite-500)] font-mono">
-          Single session auto-calibration active.
+          {t("ui.singleSessionAutoCalibrationActive")}
         </p>
         <Button
           onClick={handleSubmit}
@@ -360,7 +363,7 @@ export function TakeAssignment() {
           size="md"
         >
           <Send className="w-3.5 h-3.5" />
-          Finalize & Submit Exam
+          {t("ui.finalizeSubmitExam")}
         </Button>
       </div>
       {showHistoryModal && (

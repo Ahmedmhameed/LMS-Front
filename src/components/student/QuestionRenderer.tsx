@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { Question } from '../../types';
 
 interface QuestionRendererProps {
@@ -11,6 +12,7 @@ interface QuestionRendererProps {
 }
 
 export function QuestionRenderer({ question, answer, onChange, disabled }: QuestionRendererProps) {
+  const { t } = useTranslation();
   const currentAnswer = answer ?? { answer_text: null, selected_option: null };
 
   const handleSelectOption = (option: string) => {
@@ -29,7 +31,7 @@ export function QuestionRenderer({ question, answer, onChange, disabled }: Quest
             <span className="text-xs font-medium px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
               {question.type}
             </span>
-            <span className="text-xs text-muted">{question.points} pts</span>
+            <span className="text-xs text-muted">{question.points} {" " + t("ui.pts")}</span>
             {question.difficulty && (
               <span className="text-xs text-muted capitalize">{question.difficulty}</span>
             )}
@@ -62,7 +64,7 @@ export function QuestionRenderer({ question, answer, onChange, disabled }: Quest
                 );
               })
             ) : (
-              <p className="text-sm text-muted">No options provided for this question.</p>
+              <p className="text-sm text-muted">{t("ui.noOptionsProvidedForThisQuestion")}</p>
             )
           ) : (
             Object.entries(question.options).length > 0 ? (
@@ -83,7 +85,7 @@ export function QuestionRenderer({ question, answer, onChange, disabled }: Quest
                 </button>
               ))
             ) : (
-              <p className="text-sm text-muted">No options provided for this question.</p>
+              <p className="text-sm text-muted">{t("ui.noOptionsProvidedForThisQuestion")}</p>
             )
           )}
         </div>
@@ -115,7 +117,7 @@ export function QuestionRenderer({ question, answer, onChange, disabled }: Quest
           onChange={e => handleTextChange(e.target.value)}
           disabled={disabled}
           rows={question.type === 'essay' ? 6 : 3}
-          placeholder="Type your answer here..."
+          placeholder={t("ui.typeYourAnswerHere")}
           className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg px-4 py-3 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 disabled:opacity-50"
         />
       )}

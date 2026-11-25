@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { Link } from 'react-router-dom';
 import { BookOpen } from 'lucide-react';
 import { Panel } from '../ui/Panel';
@@ -29,6 +30,7 @@ interface CourseCardProps {
 }
 
 export function CourseCard({ course, onCodeJoin }: CourseCardProps) {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
 
@@ -41,12 +43,12 @@ export function CourseCard({ course, onCodeJoin }: CourseCardProps) {
         toast.error(res.error);
         return;
       }
-      toast.success(res.message || 'Enrollment request successful.');
+      toast.success(res.message || t("ui.enrollmentRequestSuccessful"));
       queryClient.invalidateQueries({ queryKey: studentCourseCatalogKey() });
       queryClient.invalidateQueries({ queryKey: studentCoursesKey() });
     },
     onError: (err: Error) => {
-      toast.error(err.message || 'Failed to join course.');
+      toast.error(err.message || t("ui.failedToJoinCourse"));
     }
   });
 
@@ -59,19 +61,19 @@ export function CourseCard({ course, onCodeJoin }: CourseCardProps) {
   if (isEnrolled) {
     enrollmentUI = (
       <span className="px-3 py-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-lg text-xs font-semibold">
-        Enrolled
+        {t("ui.enrolled")}
       </span>
     );
   } else if (isPending) {
     enrollmentUI = (
       <span className="px-3 py-1.5 bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 rounded-lg text-xs font-semibold">
-        Pending Approval
+        {t("ui.pendingApproval")}
       </span>
     );
   } else if (isSuspended) {
     enrollmentUI = (
       <span className="px-3 py-1.5 bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20 rounded-lg text-xs font-semibold">
-        Suspended
+        {t("ui.suspended")}
       </span>
     );
   } else {
@@ -86,7 +88,7 @@ export function CourseCard({ course, onCodeJoin }: CourseCardProps) {
           }}
           className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition disabled:opacity-50"
         >
-          {joinMutation.isPending ? 'Joining...' : 'Join Course'}
+          {joinMutation.isPending ? t("ui.joining") : t("ui.joinCourse")}
         </button>
       );
     } else if (course.enrollment_mode === 'approval_required') {
@@ -99,7 +101,7 @@ export function CourseCard({ course, onCodeJoin }: CourseCardProps) {
           }}
           className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition disabled:opacity-50"
         >
-          {joinMutation.isPending ? 'Requesting...' : 'Request Enrollment'}
+          {joinMutation.isPending ? t("ui.requesting") : t("ui.requestEnrollment")}
         </button>
       );
     } else if (course.enrollment_mode === 'code_only') {
@@ -111,7 +113,7 @@ export function CourseCard({ course, onCodeJoin }: CourseCardProps) {
           }}
           className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold transition"
         >
-          Join with Code
+          {t("ui.joinWithCode")}
         </button>
       );
     }
@@ -132,17 +134,17 @@ export function CourseCard({ course, onCodeJoin }: CourseCardProps) {
           </div>
         </div>
         <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-[9999px] bg-surface-tint text-text-secondary border border-border-subtle shrink-0">
-          {course.ai_grading_mode === 'review_required' ? 'Review Required' : 'Auto Release'}
+          {course.ai_grading_mode === 'review_required' ? t("ui.reviewRequired") : t("ui.autoRelease")}
         </span>
       </div>
 
       <div className="flex items-center justify-between mt-4 border-t border-border-subtle/5 pt-3">
         <div className="flex items-center gap-3 text-xs font-mono text-muted">
-          <span>{course.students_count} students</span>
+          <span>{course.students_count} {" " + t("ui.students2")}</span>
           <span className="w-1 h-1 rounded-full bg-disabled" />
-          <span>{course.topics_count} topics</span>
+          <span>{course.topics_count} {" " + t("ui.topics")}</span>
           <span className="w-1 h-1 rounded-full bg-disabled" />
-          <span>{course.assignments_count} assignments</span>
+          <span>{course.assignments_count} {" " + t("ui.assignments2")}</span>
         </div>
         <div>
           {enrollmentUI}

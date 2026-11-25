@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React from 'react';
 import type { Question } from '../../types';
 import { Button } from '../ui/Button';
@@ -19,9 +20,10 @@ export const QuestionNavigator: React.FC<QuestionNavigatorProps> = ({
   onSelectIndex,
   onSubmitClick,
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="lg:col-span-1 bg-surface rounded-xl shadow-sm border border-slate-200 p-5 space-y-4 h-fit">
-      <h3 className="font-semibold text-slate-900 text-sm tracking-wide uppercase">Question Navigator</h3>
+      <h3 className="font-semibold text-slate-900 text-sm tracking-wide uppercase">{t("ui.questionNavigator")}</h3>
       <div className="grid grid-cols-5 gap-2">
         {questions.map((q, idx) => {
           const isAnswered = !!answers[q.id]?.option || !!answers[q.id]?.text?.trim();
@@ -47,11 +49,11 @@ export const QuestionNavigator: React.FC<QuestionNavigatorProps> = ({
       <div className="pt-4 border-t border-slate-100 space-y-2 text-xs text-slate-500">
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded-full bg-emerald-400"></span>
-          <span>Answered ({questions.length - unansweredCount})</span>
+          <span>{t("ui.answered")}{questions.length - unansweredCount})</span>
         </div>
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded-full bg-slate-300"></span>
-          <span>Unanswered ({unansweredCount})</span>
+          <span>{t("ui.unanswered")}{unansweredCount})</span>
         </div>
       </div>
 
@@ -61,7 +63,7 @@ export const QuestionNavigator: React.FC<QuestionNavigatorProps> = ({
           onClick={onSubmitClick}
           className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg text-sm transition shadow-sm"
         >
-          Submit Quiz Attempt
+          {t("ui.submitQuizAttempt")}
         </Button>
       </div>
     </div>

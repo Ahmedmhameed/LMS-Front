@@ -1,8 +1,11 @@
+import { formatDate } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import React, { useState } from "react";
 import { callApi } from "../../api/client";
 import type { PublicCertificateVerification } from "../../types";
 
 export const PublicCertificateVerify: React.FC = () => {
+  const { t } = useTranslation();
   const [certNumber, setCertNumber] = useState("");
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<PublicCertificateVerification | null>(
@@ -26,14 +29,14 @@ export const PublicCertificateVerify: React.FC = () => {
       );
 
       if (response.data === null && !response.message) {
-        setError("Network error verifying certificate.");
+        setError(t("ui.networkErrorVerifyingCertificate"));
       } else if (response.error) {
-        setError(response.message || "Certificate verification failed.");
+        setError(response.message || t("ui.certificateVerificationFailed"));
       } else {
         setResult(response.data as PublicCertificateVerification);
       }
     } catch {
-      setError("Network error verifying certificate.");
+      setError(t("ui.networkErrorVerifyingCertificate"));
     } finally {
       setLoading(false);
     }
@@ -58,10 +61,10 @@ export const PublicCertificateVerify: React.FC = () => {
           </svg>
         </div>
         <h2 className="text-xl font-bold text-slate-100">
-          Public Certificate Verification
+          {t("ui.publicCertificateVerification")}
         </h2>
         <p className="text-xs text-slate-400">
-          Verify the authenticity of a LMS AI completion certificate
+          {t("ui.verifyTheAuthenticityOfALmsAi")}
         </p>
       </div>
 
@@ -71,11 +74,11 @@ export const PublicCertificateVerify: React.FC = () => {
       >
         <div>
           <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
-            Certificate Number
+            {t("ui.certificateNumber")}
           </label>
           <input
             type="text"
-            placeholder="e.g. CERT-2026-ABCD-1234"
+            placeholder={t("ui.eGCert2026Abcd1234")}
             value={certNumber}
             onChange={(e) => setCertNumber(e.target.value)}
             className="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-slate-100 text-sm focus:outline-none focus:border-amber-500 font-mono placeholder:font-sans"
@@ -87,7 +90,7 @@ export const PublicCertificateVerify: React.FC = () => {
           disabled={loading || !certNumber.trim()}
           className="w-full py-2.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-50 text-slate-950 font-semibold rounded-xl text-sm transition-all"
         >
-          {loading ? "Verifying..." : "Verify Certificate"}
+          {loading ? t("ui.verifying") : t("ui.verifyCertificate")}
         </button>
       </form>
 
@@ -113,42 +116,42 @@ export const PublicCertificateVerify: React.FC = () => {
               className={`text-sm font-bold uppercase tracking-wider ${result.is_valid ? "text-emerald-400" : "text-red-400"}`}
             >
               {result.is_valid
-                ? "Valid Certificate"
-                : "Revoked / Invalid Certificate"}
+                ? t("ui.validCertificate")
+                : t("ui.revokedInvalidCertificate")}
             </span>
           </div>
 
           <div className="space-y-2 text-xs text-slate-300 pt-2 border-t border-slate-800">
             <div>
-              <span className="text-slate-500 block">Certificate No:</span>
+              <span className="text-slate-500 block">{t("ui.certificateNo2")}</span>
               <span className="font-mono text-amber-300 font-semibold">
                 {result.certificate_number}
               </span>
             </div>
             <div>
-              <span className="text-slate-500 block">Student:</span>
+              <span className="text-slate-500 block">{t("ui.student2")}</span>
               <span className="font-semibold text-slate-100">
                 {result.student_name}
               </span>
             </div>
             <div>
-              <span className="text-slate-500 block">Course:</span>
+              <span className="text-slate-500 block">{t("ui.course")}</span>
               <span className="font-semibold text-slate-100">
                 {result.course_name}
               </span>
             </div>
             <div>
-              <span className="text-slate-500 block">Issue Date:</span>
+              <span className="text-slate-500 block">{t("ui.issueDate")}</span>
               <span>
                 {result.issued_at
-                  ? new Date(result.issued_at).toLocaleDateString()
+                  ? formatDate(new Date(result.issued_at))
                   : "N/A"}
               </span>
             </div>
             {result.status === "revoked" && (
               <div className="pt-2 text-red-400">
-                <span className="text-slate-500 block">Revocation Reason:</span>
-                <span>{result.revocation_reason || "No reason provided"}</span>
+                <span className="text-slate-500 block">{t("ui.revocationReason")}</span>
+                <span>{result.revocation_reason || t("ui.noReasonProvided")}</span>
               </div>
             )}
           </div>

@@ -1,3 +1,5 @@
+import { formatDate } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import React from "react";
 import type { Certificate } from "../../types";
 
@@ -12,6 +14,7 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({
   isOpen,
   onClose,
 }) => {
+  const { t } = useTranslation();
   if (!isOpen) return null;
 
   return (
@@ -37,10 +40,10 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({
             </div>
             <div>
               <h3 className="text-xl font-bold text-amber-300">
-                Official Course Certificate
+                {t("ui.officialCourseCertificate")}
               </h3>
               <p className="text-xs text-slate-400">
-                Verified Academic Achievement
+                {t("ui.verifiedAcademicAchievement")}
               </p>
             </div>
           </div>
@@ -68,17 +71,17 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({
         <div className="p-8 text-center space-y-6 relative overflow-hidden">
           <div className="border border-amber-500/20 bg-slate-950/60 p-8 rounded-xl space-y-4">
             <span className="text-xs font-semibold tracking-widest text-amber-400 uppercase">
-              LMS AI Academic Network
+              {t("ui.lmsAiAcademicNetwork")}
             </span>
             <h4 className="text-2xl font-serif text-slate-100 font-bold">
-              Certificate of Completion
+              {t("ui.certificateOfCompletion")}
             </h4>
-            <p className="text-sm text-slate-400">This is to certify that</p>
+            <p className="text-sm text-slate-400">{t("ui.thisIsToCertifyThat")}</p>
             <p className="text-xl font-bold text-amber-300 underline decoration-amber-500/40 underline-offset-8">
               {certificate.student_name}
             </p>
             <p className="text-sm text-slate-400">
-              has successfully completed the course requirements for
+              {t("ui.hasSuccessfullyCompletedTheCourseRequirementsFor")}
             </p>
             <p className="text-lg font-semibold text-slate-200">
               {certificate.course_name}
@@ -87,22 +90,22 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({
             <div className="pt-4 border-t border-slate-800 flex justify-between items-center text-xs text-slate-400">
               <div>
                 <span className="block font-medium text-slate-500">
-                  Issued On
+                  {t("ui.issuedOn")}
                 </span>
                 <span>
-                  {new Date(certificate.issued_at).toLocaleDateString()}
+                  {formatDate(new Date(certificate.issued_at))}
                 </span>
               </div>
               <div>
                 <span className="block font-medium text-slate-500">
-                  Certificate No.
+                  {t("ui.certificateNo")}
                 </span>
                 <span className="font-mono text-amber-400/90">
                   {certificate.certificate_number}
                 </span>
               </div>
               <div>
-                <span className="block font-medium text-slate-500">Status</span>
+                <span className="block font-medium text-slate-500">{t("ui.status")}</span>
                 <span
                   className={`inline-block px-2 py-0.5 rounded text-[10px] font-semibold uppercase ${
                     certificate.status === "active"
@@ -137,13 +140,13 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({
                   d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
                 />
               </svg>
-              Download PDF Certificate
+              {t("ui.downloadPdfCertificate")}
             </a>
             <button
               onClick={onClose}
               className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-xl transition-colors"
             >
-              Close
+              {t("ui.close")}
             </button>
           </div>
         </div>

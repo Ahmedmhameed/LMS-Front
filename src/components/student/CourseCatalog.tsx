@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export function CourseCatalog({ onCodeJoin }: Props) {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -44,7 +46,7 @@ export function CourseCatalog({ onCodeJoin }: Props) {
   if (error) {
     return (
       <Panel variant="bordered" className="p-8 text-center font-sans">
-        <p className="text-danger font-mono text-xs">Failed to load course catalog.</p>
+        <p className="text-danger font-mono text-xs">{t("ui.failedToLoadCourseCatalog")}</p>
       </Panel>
     );
   }
@@ -53,27 +55,27 @@ export function CourseCatalog({ onCodeJoin }: Props) {
     <div className="space-y-5 font-sans">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-lg font-display font-semibold text-text">Discover Courses</h3>
-          <p className="text-xs text-muted mt-0.5">Explore and join public courses</p>
+          <h3 className="text-lg font-display font-semibold text-text">{t("ui.discoverCourses")}</h3>
+          <p className="text-xs text-muted mt-0.5">{t("ui.exploreAndJoinPublicCourses")}</p>
         </div>
         
         <div className="relative max-w-sm w-full">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+          <div className="absolute inset-y-0 start-0 ps-3 flex items-center pointer-events-none">
             <Search className="h-4 w-4 text-muted" />
           </div>
           <input
             type="text"
-            placeholder="Search courses..."
+            placeholder={t("ui.searchCourses")}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="block w-full pl-10 pr-3 py-2 border border-border-subtle bg-surface-active rounded-xl text-sm text-text placeholder-muted focus:outline-none focus:ring-1 focus:ring-primary-light focus:border-primary-light transition-colors"
+            className="block w-full ps-10 pe-3 py-2 border border-border-subtle bg-surface-active rounded-xl text-sm text-text placeholder-muted focus:outline-none focus:ring-1 focus:ring-primary-light focus:border-primary-light transition-colors"
           />
         </div>
       </div>
 
       {filteredCourses.length === 0 ? (
         <Panel variant="subtle" className="p-8 text-center font-sans">
-          <p className="text-xs font-mono text-muted">No courses found matching your criteria.</p>
+          <p className="text-xs font-mono text-muted">{t("ui.noCoursesFoundMatchingYourCriteria")}</p>
         </Panel>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
