@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { callApi } from '../../api/client';
@@ -12,6 +13,7 @@ import { LoadingState } from '../../components/ui/StateViews';
 import { UpcomingEventsWidget } from '../../components/UpcomingEventsWidget';
 
 export function TeacherDashboard() {
+  const { t } = useTranslation();
   const { token } = useAuth();
 
   const { data: coursesData, isLoading: coursesLoading } = useQuery({
@@ -30,7 +32,7 @@ export function TeacherDashboard() {
   });
 
   if (coursesLoading || assignmentsLoading) {
-    return <LoadingState message="Loading teacher dashboard & curriculum overview..." />;
+    return <LoadingState message={t("ui.loadingTeacherDashboardCurriculumOverview")} />;
   }
 
   const rawCourses = coursesData?.data;
@@ -47,15 +49,15 @@ export function TeacherDashboard() {
     <div className="space-y-8 font-sans max-w-7xl mx-auto px-4">
       {/* Header */}
       <PageHeader
-        title="Teacher Overview"
-        description="Curriculum management, grading calibration, and student telemetry."
+        title={t("ui.teacherOverview")}
+        description={t("ui.curriculumManagementGradingCalibrationAndStudentTelemetry")}
         action={
           <Link
             to="/ai-review"
             className="flex items-center gap-2 px-3 py-1.5 rounded-[8px] bg-accent-teal/10 text-accent-teal border border-accent-teal/20 font-mono text-xs font-semibold hover:bg-accent-teal/20 transition-all"
           >
             <SignalDot status="needs_review" size="sm" pulse />
-            Review Queue ({pendingReviews.length})
+            {t("ui.reviewQueue")}{pendingReviews.length})
           </Link>
         }
       />
@@ -63,23 +65,23 @@ export function TeacherDashboard() {
       {/* Telemetry Stat Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
         <KpiCard
-          label="Active Courses"
+          label={t("ui.activeCourses")}
           value={courses.length}
           icon={BookOpen}
         />
         <KpiCard
-          label="Assignments"
+          label={t("ui.assignments")}
           value={assignments.length}
           icon={FileText}
         />
         <KpiCard
-          label="Pending Reviews"
+          label={t("ui.pendingReviews")}
           value={pendingReviews.length}
           icon={Sparkles}
           accent="teal"
         />
         <KpiCard
-          label="Total Submissions"
+          label={t("ui.totalSubmissions")}
           value={submissions.length}
           icon={AlertTriangle}
           accent="purple"
@@ -91,17 +93,17 @@ export function TeacherDashboard() {
         <div className="lg:col-span-2 space-y-4">
           <Panel variant="default">
             <PanelHeader>
-              <h3 className="text-lg font-display font-semibold text-text">Course Modules</h3>
-              <Link to="/courses" className="text-xs font-semibold text-primary-light hover:underline">View All</Link>
+              <h3 className="text-lg font-display font-semibold text-text">{t("ui.courseModules")}</h3>
+              <Link to="/courses" className="text-xs font-semibold text-primary-light hover:underline">{t("ui.viewAll2")}</Link>
             </PanelHeader>
             <PanelContent className="space-y-3">
               {courses.length === 0 ? (
-                <p className="text-xs text-muted py-6 text-center">No active courses configured.</p>
+                <p className="text-xs text-muted py-6 text-center">{t("ui.noActiveCoursesConfigured")}</p>
               ) : (
                 courses.slice(0, 5).map(c => (
                   <Link key={c.id} to={`/courses/${c.id}`} className="flex items-center justify-between p-3.5 rounded-[8px] bg-surface border border-border-subtle hover:border-primary-light/40 transition-all">
                     <span className="font-semibold text-sm text-text">{c.name}</span>
-                    <span className="text-xs font-mono text-muted">Module #{c.id}</span>
+                    <span className="text-xs font-mono text-muted">{t("ui.module")}{c.id}</span>
                   </Link>
                 ))
               )}
@@ -114,12 +116,12 @@ export function TeacherDashboard() {
 
           <Panel variant="default">
             <PanelHeader>
-              <h3 className="text-lg font-display font-semibold text-text">Recent Submissions</h3>
-              <Link to="/submissions" className="text-xs font-semibold text-primary-light hover:underline">View All</Link>
+              <h3 className="text-lg font-display font-semibold text-text">{t("ui.recentSubmissions")}</h3>
+              <Link to="/submissions" className="text-xs font-semibold text-primary-light hover:underline">{t("ui.viewAll2")}</Link>
             </PanelHeader>
             <PanelContent className="space-y-3">
               {submissions.length === 0 ? (
-                <p className="text-xs text-muted py-6 text-center">No submissions recorded.</p>
+                <p className="text-xs text-muted py-6 text-center">{t("ui.noSubmissionsRecorded")}</p>
               ) : (
                 submissions.slice(0, 5).map(s => (
                   <Link key={s.id} to={`/submissions/${s.id}/review`} className="flex items-center justify-between p-3 rounded-[8px] bg-surface border border-border-subtle hover:border-border-subtle transition-all">

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useQuery } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
@@ -44,6 +45,7 @@ interface CourseAnalyticsOverview {
 }
 
 export function TeacherAnalytics({ courseId }: TeacherAnalyticsProps) {
+  const { t } = useTranslation();
   const { token } = useAuth();
 
   const { data, isLoading, error } = useQuery({
@@ -63,7 +65,7 @@ export function TeacherAnalytics({ courseId }: TeacherAnalyticsProps) {
     return (
       <Panel variant="bordered" className="p-4 bg-rose-500/10 border-rose-500/20 text-rose-400 font-mono text-xs">
         <AlertCircle className="w-4 h-4 inline-block me-2" />
-        Failed to load analytics data.
+        {t("ui.failedToLoadAnalyticsData")}
       </Panel>
     );
   }
@@ -77,26 +79,26 @@ export function TeacherAnalytics({ courseId }: TeacherAnalyticsProps) {
   return (
     <div className="space-y-6">
       <div>
-        <h3 className="text-base font-semibold text-text">Course Analytics & At-Risk Monitoring</h3>
-        <p className="text-xs text-muted mt-0.5">Academic telemetry, explainable risk indicators, and assessment statistics</p>
+        <h3 className="text-base font-semibold text-text">{t("ui.courseAnalyticsAtRiskMonitoring")}</h3>
+        <p className="text-xs text-muted mt-0.5">{t("ui.academicTelemetryExplainableRiskIndicatorsAndAssessment")}</p>
       </div>
 
       {/* Top Stat Cards */}
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
         <Panel variant="bordered" className="p-4 bg-surface-elevated">
-          <p className="text-xs font-mono uppercase tracking-wider text-muted">Active Students</p>
+          <p className="text-xs font-mono uppercase tracking-wider text-muted">{t("ui.activeStudents")}</p>
           <p className="text-2xl font-mono font-bold text-accent-teal mt-2">{analyticsData.active_students ?? 0}</p>
         </Panel>
         <Panel variant="bordered" className="p-4 bg-surface-elevated">
-          <p className="text-xs font-mono uppercase tracking-wider text-muted">Submission Rate</p>
+          <p className="text-xs font-mono uppercase tracking-wider text-muted">{t("ui.submissionRate")}</p>
           <p className="text-2xl font-mono font-bold text-secondary mt-2">{analyticsData.submission_rate ?? 0}%</p>
         </Panel>
         <Panel variant="bordered" className="p-4 bg-surface-elevated">
-          <p className="text-xs font-mono uppercase tracking-wider text-muted">Avg Score</p>
+          <p className="text-xs font-mono uppercase tracking-wider text-muted">{t("ui.avgScore")}</p>
           <p className="text-2xl font-mono font-bold text-primary mt-2">{analyticsData.avg_final_score ?? 0}</p>
         </Panel>
         <Panel variant="bordered" className="p-4 bg-surface-elevated">
-          <p className="text-xs font-mono uppercase tracking-wider text-muted">At-Risk Students</p>
+          <p className="text-xs font-mono uppercase tracking-wider text-muted">{t("ui.atRiskStudents")}</p>
           <p className={`text-2xl font-mono font-bold ${atRiskStudents.length > 0 ? 'text-amber-400' : 'text-emerald-400'} mt-2`}>
             {atRiskStudents.length}
           </p>
@@ -108,15 +110,15 @@ export function TeacherAnalytics({ courseId }: TeacherAnalyticsProps) {
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <AlertTriangle className="w-5 h-5 text-amber-400" />
-            <h4 className="text-sm font-semibold text-text">At-Risk Academic Alerts</h4>
+            <h4 className="text-sm font-semibold text-text">{t("ui.atRiskAcademicAlerts")}</h4>
           </div>
-          <span className="text-xs font-mono text-muted">{atRiskStudents.length} Students Flagged</span>
+          <span className="text-xs font-mono text-muted">{atRiskStudents.length} {t("ui.studentsFlagged")}</span>
         </div>
 
         {atRiskStudents.length === 0 ? (
           <div className="py-6 text-center text-xs text-muted flex items-center justify-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-            No students currently meet at-risk thresholds.
+            {t("ui.noStudentsCurrentlyMeetAtRiskThresholds")}
           </div>
         ) : (
           <div className="space-y-3">
@@ -125,7 +127,7 @@ export function TeacherAnalytics({ courseId }: TeacherAnalyticsProps) {
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-text">{s.student_name} ({s.student_email})</span>
                   <span className={`px-2 py-0.5 rounded text-[10px] uppercase font-mono font-bold ${s.risk_level === 'high' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}`}>
-                    {s.risk_level} risk
+                    {s.risk_level} {t("ui.risk")}
                   </span>
                 </div>
                 <div className="flex flex-wrap gap-1.5 mt-1.5">
@@ -143,21 +145,21 @@ export function TeacherAnalytics({ courseId }: TeacherAnalyticsProps) {
 
       {/* Assessment Performance Breakdown */}
       <Panel variant="bordered" className="p-5 bg-surface-elevated">
-        <h4 className="text-sm font-semibold text-text mb-3">Assessment Performance Breakdown</h4>
+        <h4 className="text-sm font-semibold text-text mb-3">{t("ui.assessmentPerformanceBreakdown")}</h4>
         {allAssessments.length === 0 ? (
-          <p className="text-xs text-muted py-4 text-center">No published assessments found for this course.</p>
+          <p className="text-xs text-muted py-4 text-center">{t("ui.noPublishedAssessmentsFoundForThisCourse")}</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-start text-xs font-mono">
               <thead>
                 <tr className="border-b border-border-alt bg-surface-active text-muted">
-                  <th className="py-2 px-3">Title</th>
-                  <th className="py-2 px-3">Type</th>
-                  <th className="py-2 px-3 text-end">Submissions</th>
-                  <th className="py-2 px-3 text-end">Completion %</th>
-                  <th className="py-2 px-3 text-end">Avg Score</th>
-                  <th className="py-2 px-3 text-end">Min / Max</th>
-                  <th className="py-2 px-3 text-end">Late</th>
+                  <th className="py-2 px-3">{t("ui.title")}</th>
+                  <th className="py-2 px-3">{t("ui.type")}</th>
+                  <th className="py-2 px-3 text-end">{t("ui.submissions")}</th>
+                  <th className="py-2 px-3 text-end">{t("ui.completion")}</th>
+                  <th className="py-2 px-3 text-end">{t("ui.avgScore")}</th>
+                  <th className="py-2 px-3 text-end">{t("ui.minMax")}</th>
+                  <th className="py-2 px-3 text-end">{t("ui.late")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-border-alt text-text-secondary">

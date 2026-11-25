@@ -1,3 +1,5 @@
+import { formatDate } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import React from 'react';
 import { MessageSquare, Pin, Lock, MessageCircle } from 'lucide-react';
 import type { ForumThread } from '../../types';
@@ -8,11 +10,12 @@ interface ThreadListProps {
 }
 
 export const ThreadList: React.FC<ThreadListProps> = ({ threadList, openThread }) => {
+  const { t } = useTranslation();
   if (threadList.length === 0) {
     return (
       <div className="text-center p-12 bg-surface rounded-xl border border-dashed border-slate-300">
         <MessageSquare className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-        <p className="text-slate-600 font-medium text-sm">No discussion threads found.</p>
+        <p className="text-slate-600 font-medium text-sm">{t("ui.noDiscussionThreadsFound")}</p>
       </div>
     );
   }
@@ -34,7 +37,7 @@ export const ThreadList: React.FC<ThreadListProps> = ({ threadList, openThread }
               </div>
               <p className="text-xs text-slate-500 line-clamp-1">{thread.body}</p>
               <div className="text-[11px] text-slate-400">
-                By {thread.author_name} • {new Date(thread.created_at).toLocaleDateString()}
+                {t("ui.by2") + " "}{thread.author_name} • {formatDate(new Date(thread.created_at))}
               </div>
             </div>
 

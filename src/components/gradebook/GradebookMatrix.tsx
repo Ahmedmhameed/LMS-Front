@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -13,6 +14,7 @@ import { GradeCategoryDialog } from './GradeCategoryDialog';
 import { GradebookOverrideDialog, type OverrideModalData } from './GradebookOverrideDialog';
 
 export const GradebookMatrix: React.FC = () => {
+  const { t } = useTranslation();
   const { courseId } = useParams<{ courseId: string }>();
   const { token } = useAuth();
 
@@ -69,7 +71,7 @@ export const GradebookMatrix: React.FC = () => {
   if (error || !data) {
     return (
       <Panel variant="bordered" className="p-6 text-rose-600 dark:text-rose-400 font-sans">
-        <p className="font-semibold">Failed to load Teacher Gradebook Matrix.</p>
+        <p className="font-semibold">{t("ui.failedToLoadTeacherGradebookMatrix")}</p>
         <p className="text-xs font-mono mt-1">{error}</p>
       </Panel>
     );
@@ -86,7 +88,7 @@ export const GradebookMatrix: React.FC = () => {
       {data.categories && data.categories.length > 0 && (
         <Panel variant="bordered" className="p-4 flex flex-wrap gap-3 items-center">
           <span className="text-xs font-bold text-muted uppercase tracking-wider flex items-center gap-1.5">
-            <Layers className="w-4 h-4 text-indigo-600 dark:text-indigo-400" /> Categories:
+            <Layers className="w-4 h-4 text-indigo-600 dark:text-indigo-400" /> {t("ui.categories")}
           </span>
           {data.categories.map(cat => (
             <div key={cat.id} className="px-3 py-1.5 bg-slate-50 dark:bg-surface rounded-lg border border-border text-xs flex items-center gap-2">

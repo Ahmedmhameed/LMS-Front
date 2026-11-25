@@ -1,3 +1,5 @@
+import { formatDateTime } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import { useQuery } from '@tanstack/react-query';
 import { useParams, Link } from 'react-router-dom';
 import { callApi } from '../../api/client';
@@ -48,6 +50,7 @@ interface Submission {
 }
 
 export function SubmissionReviewDetail() {
+  const { t } = useTranslation();
   const { submissionId } = useParams<{ submissionId: string }>();
   const submissionIdNum = Number(submissionId);
   const { token } = useAuth();
@@ -69,7 +72,7 @@ export function SubmissionReviewDetail() {
   if (error || !data?.data) {
     return (
       <Panel variant="bordered" className="p-8 text-center">
-        <p className="text-danger font-mono text-sm">Submission not found or access restricted.</p>
+        <p className="text-danger font-mono text-sm">{t("ui.submissionNotFoundOrAccessRestricted")}</p>
       </Panel>
     );
   }
@@ -85,7 +88,7 @@ export function SubmissionReviewDetail() {
             className="text-xs font-mono text-muted hover:text-text flex items-center gap-1 mb-2"
           >
             <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
-            Back to assignment
+            {t("ui.backToAssignment")}
           </Link>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-display font-bold text-text">
@@ -97,7 +100,7 @@ export function SubmissionReviewDetail() {
             />
           </div>
           <p className="text-xs font-mono text-muted mt-1">
-            Submitted {submission.submitted_at ? new Date(submission.submitted_at).toLocaleString() : '—'} ·{' '}
+            {t("ui.submitted2") + " "}{submission.submitted_at ? formatDateTime(new Date(submission.submitted_at)) : '—'} ·{' '}
             <span className={`capitalize font-semibold ${ submission.status === 'released' ? 'text-green-600 dark:text-green-400' : 'text-amber-600 dark:text-amber-400' }`}>
               {submission.status}
             </span>
@@ -105,7 +108,7 @@ export function SubmissionReviewDetail() {
         </div>
         <div className="flex items-center gap-4">
           <DataValue
-            label="Total Score"
+            label={t("ui.totalScore")}
             value={submission.total_score ?? '—'}
             status={submission.status === 'released' ? 'confirmed' : 'signal'}
             size="lg"
@@ -122,18 +125,18 @@ export function SubmissionReviewDetail() {
       {submission.answers_pending_ai > 0 && (
         <div className="bg-amber-500/10 dark:bg-amber-500/20 border border-amber-500/30 dark:border-amber-500/40 text-amber-600 dark:text-amber-400 px-4 py-2.5 rounded text-xs font-mono flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
-          {submission.answers_pending_ai} answer(s) awaiting AI signal calculation.
+          {submission.answers_pending_ai} {t("ui.answerSAwaitingAiSignalCalculation")}
         </div>
       )}
 
       <div className="space-y-3">
         <h3 className="text-sm font-display font-semibold text-text border-b border-border-subtle pb-2">
-          Answer Breakdown & Calibration
+          {t("ui.answerBreakdownCalibration")}
         </h3>
         {submission.answers.length === 0 ? (
           <Panel variant="subtle" className="p-6 text-center">
             <BookOpen className="w-6 h-6 text-muted mx-auto mb-2" />
-            <p className="text-xs font-mono text-muted">No answers recorded for this submission.</p>
+            <p className="text-xs font-mono text-muted">{t("ui.noAnswersRecordedForThisSubmission")}</p>
           </Panel>
         ) : (
           <div className="space-y-3">

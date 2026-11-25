@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
@@ -20,6 +21,7 @@ interface QuestionAttachPickerProps {
 }
 
 export function QuestionAttachPicker({ assignmentId, courseId }: QuestionAttachPickerProps) {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -75,14 +77,14 @@ export function QuestionAttachPicker({ assignmentId, courseId }: QuestionAttachP
         className="flex items-center gap-2 bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors"
       >
         <BookOpen className="w-4 h-4" />
-        Attach Questions
+        {t("ui.attachQuestions")}
       </button>
 
       {open && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-surface-elevated border border-border rounded-xl p-6 w-full max-w-2xl max-h-[80vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-semibold text-text">Attach Questions</h3>
+              <h3 className="text-lg font-semibold text-text">{t("ui.attachQuestions")}</h3>
               <button onClick={() => setOpen(false)} className="text-muted hover:text-text">
                 <X className="w-5 h-5" />
               </button>
@@ -94,7 +96,7 @@ export function QuestionAttachPicker({ assignmentId, courseId }: QuestionAttachP
               </div>
             ) : allQuestions.length === 0 ? (
               <div className="bg-surface-elevated border border-border rounded-xl p-6 text-center">
-                <p className="text-muted">No questions available. Add questions to a topic first.</p>
+                <p className="text-muted">{t("ui.noQuestionsAvailableAddQuestionsToA")}</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -110,7 +112,7 @@ export function QuestionAttachPicker({ assignmentId, courseId }: QuestionAttachP
                           <p className="font-medium text-text">{q.prompt}</p>
                           {q.is_attached && (
                             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                              Attached
+                              {t("ui.attached")}
                             </span>
                           )}
                         </div>
@@ -118,7 +120,7 @@ export function QuestionAttachPicker({ assignmentId, courseId }: QuestionAttachP
                           <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
                             {q.type}
                           </span>
-                          <span>{q.points} pts</span>
+                          <span>{q.points} {t("ui.pts")}</span>
                         </div>
                       </div>
                       {selectedQuestions.includes(q.id) && !q.is_attached && (
@@ -144,7 +146,7 @@ export function QuestionAttachPicker({ assignmentId, courseId }: QuestionAttachP
                 onClick={() => setOpen(false)}
                 className="px-4 py-2 rounded-lg text-sm font-medium text-subtle hover:text-text transition-colors"
               >
-                Cancel
+                {t("ui.cancel")}
               </button>
               <button
                 onClick={handleAttach}
@@ -154,7 +156,7 @@ export function QuestionAttachPicker({ assignmentId, courseId }: QuestionAttachP
                 {attachMutation.isPending ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    Attaching...
+                    {t("ui.attaching")}
                   </>
                 ) : (
                   `Attach ${selectedQuestions.length} Question${selectedQuestions.length !== 1 ? 's' : ''}`

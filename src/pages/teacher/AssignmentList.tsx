@@ -1,3 +1,5 @@
+import { formatDate } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { callApi } from '../../api/client';
@@ -27,6 +29,7 @@ interface AssignmentListProps {
 }
 
 export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
@@ -71,28 +74,28 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-text">Assignments</h3>
+        <h3 className="text-lg font-semibold text-text">{t("ui.assignments")}</h3>
         {!showForm && (
           <button
             onClick={() => setShowForm(true)}
             className="flex items-center gap-2 bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm"
           >
             <Plus className="w-4 h-4" />
-            New Assignment
+            {t("ui.newAssignment")}
           </button>
         )}
       </div>
 
       {showForm && (
         <form onSubmit={handleCreate} className="bg-surface-elevated border border-border rounded-xl p-5 space-y-4 shadow-sm">
-          <h4 className="font-medium text-text">Create Assignment</h4>
+          <h4 className="font-medium text-text">{t("ui.createAssignment")}</h4>
           {error && (
             <div className="bg-red-500/10 border border-red-500/20 text-red-600 px-4 py-3 rounded-lg text-sm">
               {error}
             </div>
           )}
           <div>
-            <label className="block text-sm font-medium text-secondary mb-1.5">Title</label>
+            <label className="block text-sm font-medium text-secondary mb-1.5">{t("ui.title")}</label>
             <input
               type="text"
               value={title}
@@ -102,7 +105,7 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-secondary mb-1.5">Description</label>
+            <label className="block text-sm font-medium text-secondary mb-1.5">{t("ui.description")}</label>
             <textarea
               value={description}
               onChange={e => setDescription(e.target.value)}
@@ -112,7 +115,7 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1.5">Due Date</label>
+              <label className="block text-sm font-medium text-secondary mb-1.5">{t("ui.dueDate")}</label>
               <input
                 type="datetime-local"
                 value={dueAt}
@@ -121,14 +124,14 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1.5">AI Grading Mode</label>
+              <label className="block text-sm font-medium text-secondary mb-1.5">{t("ui.aiGradingMode")}</label>
               <select
                 value={aiGradingMode}
                 onChange={e => setAiGradingMode(e.target.value)}
                 className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
               >
-                <option value="review_required">Review Required</option>
-                <option value="auto_release">Auto Release</option>
+                <option value="review_required">{t("ui.reviewRequired")}</option>
+                <option value="auto_release">{t("ui.autoRelease")}</option>
               </select>
             </div>
           </div>
@@ -138,14 +141,14 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
               onClick={() => setShowForm(false)}
               className="px-4 py-2 rounded-lg text-sm font-medium text-secondary hover:text-text transition-colors"
             >
-              Cancel
+              {t("ui.cancel")}
             </button>
             <button
               type="submit"
               disabled={saving}
               className="bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 shadow-sm"
             >
-              {saving ? 'Creating...' : 'Create'}
+              {saving ? t("ui.creating") : t("ui.create")}
             </button>
           </div>
         </form>
@@ -154,7 +157,7 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
       {assignments.length === 0 ? (
         <div className="bg-surface-elevated border border-border rounded-xl p-6 text-center shadow-sm">
           <ClipboardList className="w-8 h-8 text-muted mx-auto mb-2" />
-          <p className="text-muted">No assignments yet.</p>
+          <p className="text-muted">{t("ui.noAssignmentsYet")}</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -172,9 +175,9 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
                     {assignment.status}
                   </span>
                   {assignment.due_at && (
-                    <span>Due: {new Date(assignment.due_at).toLocaleDateString()}</span>
+                    <span>{t("ui.due") + " "}{formatDate(new Date(assignment.due_at))}</span>
                   )}
-                  <span>{assignment.questions_count} questions</span>
+                  <span>{assignment.questions_count} {t("ui.questions")}</span>
                 </div>
               </div>
               <ChevronRight className="w-5 h-5 text-muted shrink-0 rtl:rotate-180" />

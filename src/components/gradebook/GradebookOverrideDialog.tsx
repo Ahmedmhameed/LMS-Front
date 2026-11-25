@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
@@ -19,6 +20,7 @@ interface GradebookOverrideDialogProps {
 }
 
 export const GradebookOverrideDialog: React.FC<GradebookOverrideDialogProps> = ({ courseId, overrideData, onClose }) => {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
 
@@ -53,15 +55,15 @@ export const GradebookOverrideDialog: React.FC<GradebookOverrideDialogProps> = (
   return (
     <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-surface-elevated border border-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-        <h3 className="text-lg font-bold text-text">Override Student Grade</h3>
+        <h3 className="text-lg font-bold text-text">{t("ui.overrideStudentGrade")}</h3>
         <p className="text-xs text-muted">
-          Editing grade for <span className="font-bold text-text">{overrideData.studentName}</span> on{' '}
+          {t("ui.editingGradeFor") + " "}<span className="font-bold text-text">{overrideData.studentName}</span> {t("ui.on")}{' '}
           <span className="font-bold text-text">{overrideData.itemTitle}</span>.
         </p>
 
         <div className="space-y-3">
           <div>
-            <label className="text-xs font-semibold text-secondary block mb-1">Override Score</label>
+            <label className="text-xs font-semibold text-secondary block mb-1">{t("ui.overrideScore2")}</label>
             <input
               type="number"
               step="0.1"
@@ -73,12 +75,12 @@ export const GradebookOverrideDialog: React.FC<GradebookOverrideDialogProps> = (
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-secondary block mb-1">Reason for Override</label>
+            <label className="text-xs font-semibold text-secondary block mb-1">{t("ui.reasonForOverride")}</label>
             <textarea
               rows={2}
               value={overrideReason}
               onChange={e => setOverrideReason(e.target.value)}
-              placeholder="e.g. Extra credit, illness makeup, or manual regrade"
+              placeholder={t("ui.eGExtraCreditIllnessMakeupOr")}
               className="w-full p-2.5 bg-slate-50 dark:bg-surface-elevated border border-border rounded-lg text-sm text-text"
             />
           </div>
@@ -89,14 +91,14 @@ export const GradebookOverrideDialog: React.FC<GradebookOverrideDialogProps> = (
             onClick={onClose}
             className="px-4 py-2 border border-border text-slate-600 dark:text-slate-300 rounded-lg text-xs font-medium hover:bg-slate-100 dark:hover:bg-surface-elevated"
           >
-            Cancel
+            {t("ui.cancel")}
           </button>
           <button
             onClick={handleSaveOverride}
             disabled={overrideMutation.isPending || !overrideScore}
             className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-medium hover:bg-indigo-700 disabled:opacity-50"
           >
-            {overrideMutation.isPending ? 'Saving...' : 'Save Override'}
+            {overrideMutation.isPending ? t("ui.saving") : t("ui.saveOverride")}
           </button>
         </div>
       </div>

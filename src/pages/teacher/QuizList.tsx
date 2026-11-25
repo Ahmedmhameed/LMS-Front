@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useParams } from 'react-router-dom';
@@ -12,6 +13,7 @@ import { LoadingState, EmptyState } from '../../components/ui/StateViews';
 import { StatusBadge } from '../../components/ui/StatusBadge';
 
 export const QuizList: React.FC = () => {
+  const { t } = useTranslation();
   const { courseId } = useParams<{ courseId: string }>();
   const { token } = useAuth();
 
@@ -116,18 +118,18 @@ export const QuizList: React.FC = () => {
   const handleAttachQuestion = () => attachMut.mutate();
 
   if (loading) {
-    return <LoadingState message="Loading timed quizzes and question bank..." />;
+    return <LoadingState message={t("ui.loadingTimedQuizzesAndQuestionBank")} />;
   }
 
   return (
     <div className="space-y-6">
       {/* Header */}
       <PageHeader
-        title="Timed Quizzes & Exams"
-        description="Manage timed assessment engines and attach question banks."
+        title={t("ui.timedQuizzesExams")}
+        description={t("ui.manageTimedAssessmentEnginesAndAttachQuestion")}
         action={
           <Button onClick={() => setShowModal(true)} variant="primary" size="sm">
-            <Plus className="w-4 h-4 me-1 inline-block" /> Create Timed Quiz
+            <Plus className="w-4 h-4 me-1 inline-block" /> {t("ui.createTimedQuiz")}
           </Button>
         }
       />
@@ -135,8 +137,8 @@ export const QuizList: React.FC = () => {
       {/* Quiz List */}
       {quizzes.length === 0 ? (
         <EmptyState
-          title="No quizzes created yet"
-          message="Click 'Create Timed Quiz' above to configure your first exam for this course."
+          title={t("ui.noQuizzesCreatedYet")}
+          message={t("ui.clickCreateTimedQuizAboveToConfigure")}
         />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -150,26 +152,26 @@ export const QuizList: React.FC = () => {
                   <div>
                     <StatusBadge status={isPublished ? 'published' : 'draft'} />
                     <h3 className="text-lg font-bold text-text mt-1">{quiz.title}</h3>
-                    <p className="text-xs text-muted line-clamp-2 mt-0.5">{quiz.description || 'No description provided.'}</p>
+                    <p className="text-xs text-muted line-clamp-2 mt-0.5">{quiz.description || t("ui.noDescriptionProvided")}</p>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-2 gap-2 text-xs text-muted bg-surface-elevated p-3 rounded-lg border border-border-subtle">
                   <div className="flex items-center gap-1.5">
                     <Clock className="w-4 h-4 text-indigo-500" />
-                    <span>Duration: {quiz.duration_minutes} mins</span>
+                    <span>{t("ui.duration") + " "}{quiz.duration_minutes} {t("ui.mins")}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <CheckCircle className="w-4 h-4 text-emerald-500" />
-                    <span>Passing: {quiz.passing_grade_percent}%</span>
+                    <span>{t("ui.passing") + " "}{quiz.passing_grade_percent}%</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <HelpCircle className="w-4 h-4 text-purple-500" />
-                    <span>Questions: {qCount} attached</span>
+                    <span>{t("ui.questions3") + " "}{qCount} {t("ui.attached2")}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <Shuffle className="w-4 h-4 text-amber-500" />
-                    <span>Shuffle: {quiz.shuffle_questions ? 'Yes' : 'No'}</span>
+                    <span>{t("ui.shuffle") + " "}{quiz.shuffle_questions ? t("ui.yes") : t("ui.no")}</span>
                   </div>
                 </div>
 
@@ -178,7 +180,7 @@ export const QuizList: React.FC = () => {
                     onClick={() => setAttachQuizId(quiz.id)}
                     className="flex-1 py-2 text-xs font-medium text-secondary border border-border-strong rounded-lg hover:bg-surface-elevated flex items-center justify-center gap-1"
                   >
-                    <Plus className="w-3.5 h-3.5 text-primary" /> Attach Question
+                    <Plus className="w-3.5 h-3.5 text-primary" /> {t("ui.attachQuestion")}
                   </button>
 
                   {!isPublished && (
@@ -186,7 +188,7 @@ export const QuizList: React.FC = () => {
                       onClick={() => handlePublishQuiz(quiz.id)}
                       className="flex-1 py-2 text-xs font-medium bg-confirmed-green text-white rounded-lg opacity-90 flex items-center justify-center gap-1 transition"
                     >
-                      <Globe className="w-3.5 h-3.5" /> Publish Quiz
+                      <Globe className="w-3.5 h-3.5" /> {t("ui.publishQuiz")}
                     </button>
                   )}
                 </div>
@@ -200,35 +202,35 @@ export const QuizList: React.FC = () => {
       {showModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <form onSubmit={handleCreateQuiz} className="bg-surface-elevated rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 border">
-            <h3 className="text-xl font-bold text-text">Create Timed Quiz / Exam</h3>
+            <h3 className="text-xl font-bold text-text">{t("ui.createTimedQuizExam")}</h3>
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-semibold text-secondary block mb-1">Quiz Title</label>
+                <label className="text-xs font-semibold text-secondary block mb-1">{t("ui.quizTitle")}</label>
                 <input
                   type="text"
                   required
                   value={title}
                   onChange={e => setTitle(e.target.value)}
-                  placeholder="e.g. Chapter 4 Midterm Exam"
+                  placeholder={t("ui.eGChapter4MidtermExam")}
                   className="w-full p-2.5 border border-border-strong rounded-lg text-sm"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-secondary block mb-1">Instructions / Description</label>
+                <label className="text-xs font-semibold text-secondary block mb-1">{t("ui.instructionsDescription")}</label>
                 <textarea
                   rows={2}
                   value={description}
                   onChange={e => setDescription(e.target.value)}
-                  placeholder="Instructions for students before starting..."
+                  placeholder={t("ui.instructionsForStudentsBeforeStarting")}
                   className="w-full p-2.5 border border-border-strong rounded-lg text-sm"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-secondary block mb-1">Duration (Minutes)</label>
+                  <label className="text-xs font-semibold text-secondary block mb-1">{t("ui.durationMinutes")}</label>
                   <input
                     type="number"
                     required
@@ -240,7 +242,7 @@ export const QuizList: React.FC = () => {
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold text-secondary block mb-1">Max Attempts</label>
+                  <label className="text-xs font-semibold text-secondary block mb-1">{t("ui.maxAttempts")}</label>
                   <input
                     type="number"
                     required
@@ -254,7 +256,7 @@ export const QuizList: React.FC = () => {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="text-xs font-semibold text-secondary block mb-1">Passing Grade (%)</label>
+                  <label className="text-xs font-semibold text-secondary block mb-1">{t("ui.passingGrade")}</label>
                   <input
                     type="number"
                     required
@@ -274,7 +276,7 @@ export const QuizList: React.FC = () => {
                       onChange={e => setShuffleQuestions(e.target.checked)}
                       className="w-4 h-4 text-primary rounded"
                     />
-                    Shuffle Question Order
+                    {t("ui.shuffleQuestionOrder")}
                   </label>
                 </div>
               </div>
@@ -286,13 +288,13 @@ export const QuizList: React.FC = () => {
                 onClick={() => setShowModal(false)}
                 className="px-4 py-2 border border-border-strong text-muted rounded-lg text-xs font-medium hover:bg-surface-hover"
               >
-                Cancel
+                {t("ui.cancel")}
               </button>
               <button
                 type="submit"
                 className="px-5 py-2 bg-primary text-white rounded-lg text-xs font-medium hover:bg-primary-hover"
               >
-                Create Quiz
+                {t("ui.createQuiz")}
               </button>
             </div>
           </form>
@@ -303,10 +305,10 @@ export const QuizList: React.FC = () => {
       {attachQuizId !== null && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-surface-elevated rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 border">
-            <h3 className="text-lg font-bold text-text">Attach Question from Bank</h3>
+            <h3 className="text-lg font-bold text-text">{t("ui.attachQuestionFromBank")}</h3>
 
             {questions.length === 0 ? (
-              <p className="text-xs text-muted">No questions available in question bank for this course.</p>
+              <p className="text-xs text-muted">{t("ui.noQuestionsAvailableInQuestionBankFor")}</p>
             ) : (
               <div className="space-y-2 max-h-60 overflow-y-auto">
                 {questions.map(q => (
@@ -323,7 +325,7 @@ export const QuizList: React.FC = () => {
                     />
                     <div className="flex-1 truncate">
                       <div>{q.prompt}</div>
-                      <div className="text-[10px] text-muted font-normal">Type: {q.type} | {q.points} pts</div>
+                      <div className="text-[10px] text-muted font-normal">{t("ui.type2") + " "}{q.type} | {q.points} {t("ui.pts")}</div>
                     </div>
                   </label>
                 ))}
@@ -335,14 +337,14 @@ export const QuizList: React.FC = () => {
                 onClick={() => setAttachQuizId(null)}
                 className="px-4 py-2 border border-border-strong text-muted rounded-lg text-xs font-medium hover:bg-surface-hover"
               >
-                Cancel
+                {t("ui.cancel")}
               </button>
               <button
                 onClick={handleAttachQuestion}
                 disabled={!selectedQuestionId || attachMut.isPending}
                 className="px-4 py-2 bg-primary text-white rounded-lg text-xs font-medium hover:bg-primary-hover disabled:opacity-50"
               >
-                Attach Selected Question
+                {t("ui.attachSelectedQuestion")}
               </button>
             </div>
           </div>

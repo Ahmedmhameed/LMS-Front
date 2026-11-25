@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from 'react';
 import { Search, Eye, EyeOff, Edit3, ChevronUp, ChevronDown } from 'lucide-react';
 import { Panel, PanelHeader } from '../ui/Panel';
@@ -15,6 +16,7 @@ interface GradebookTableProps {
 }
 
 export const GradebookTable: React.FC<GradebookTableProps> = ({ courseId, data, setOverrideModal }) => {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [searchTerm, setSearchTerm] = useState('');
@@ -50,14 +52,14 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({ courseId, data, 
           <Search className="w-4 h-4 absolute start-3 top-2.5 text-slate-400" />
           <input
             type="text"
-            placeholder="Search student..."
+            placeholder={t("ui.searchStudent")}
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
             className="w-full ps-9 pe-4 py-1.5 bg-surface border border-border rounded-lg text-xs text-text focus:outline-none focus:ring-2 focus:ring-indigo-500/50"
           />
         </div>
         <span className="text-xs text-muted font-mono">
-          {filteredStudents.length} / {data.students.length} students
+          {filteredStudents.length} / {data.students.length} {t("ui.students2")}
         </span>
       </PanelHeader>
 
@@ -66,12 +68,12 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({ courseId, data, 
         <table className="w-full text-start border-collapse text-xs">
           <thead>
             <tr className="bg-slate-100 dark:bg-surface-elevated border-b border-border text-slate-600 dark:text-muted font-semibold uppercase">
-              <th className="p-3 min-w-[200px] sticky start-0 bg-slate-100 dark:bg-surface-elevated z-20 border-e border-border">Student</th>
+              <th className="p-3 min-w-[200px] sticky start-0 bg-slate-100 dark:bg-surface-elevated z-20 border-e border-border">{t("ui.student")}</th>
               {data.grade_items.map(item => (
                 <th key={item.id} className="p-3 min-w-[140px] text-center border-e border-border">
                   <div className="flex flex-col items-center gap-1">
                     <span className="font-bold text-text truncate max-w-[120px]">{item.title}</span>
-                    <span className="text-[10px] text-slate-400 font-mono">Max: {item.max_points} pts</span>
+                    <span className="text-[10px] text-slate-400 font-mono">{t("ui.max") + " "}{item.max_points} {t("ui.pts")}</span>
                     <button
                       onClick={() => handleToggleRelease(item)}
                       className={`mt-1 inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold transition ${
@@ -79,13 +81,13 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({ courseId, data, 
                       }`}
                     >
                       {item.is_released ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
-                      {item.is_released ? 'Released' : 'Hidden'}
+                      {item.is_released ? t("ui.released") : t("ui.hidden")}
                     </button>
                   </div>
                 </th>
               ))}
-              <th className="p-3 min-w-[100px] text-center bg-slate-200 dark:bg-surface-hover text-slate-900 dark:text-white font-mono font-extrabold">Total %</th>
-              <th className="p-3 min-w-[80px] text-center bg-slate-200 dark:bg-surface-hover text-slate-900 dark:text-white font-bold">Letter</th>
+              <th className="p-3 min-w-[100px] text-center bg-slate-200 dark:bg-surface-hover text-slate-900 dark:text-white font-mono font-extrabold">{t("ui.total")}</th>
+              <th className="p-3 min-w-[80px] text-center bg-slate-200 dark:bg-surface-hover text-slate-900 dark:text-white font-bold">{t("ui.letter")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 dark:divide-border/60 text-slate-700 dark:text-text">
@@ -120,13 +122,13 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({ courseId, data, 
                               })
                             }
                             className="opacity-0 group-hover:opacity-100 p-1 text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition"
-                            title="Override Grade"
+                            title={t("ui.overrideGrade")}
                           >
                             <Edit3 className="w-3 h-3" />
                           </button>
                         </div>
                         {hasOverride && (
-                          <span className="text-[9px] text-purple-500 font-mono block">Overridden</span>
+                          <span className="text-[9px] text-purple-500 font-mono block">{t("ui.overridden")}</span>
                         )}
                       </td>
                     );
@@ -184,7 +186,7 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({ courseId, data, 
 
               {isExpanded && (
                 <div className="pt-3 border-t border-slate-100 dark:border-border space-y-2">
-                  <h5 className="text-xs font-bold text-muted uppercase tracking-wider">Grade Breakdown</h5>
+                  <h5 className="text-xs font-bold text-muted uppercase tracking-wider">{t("ui.gradeBreakdown")}</h5>
                   <div className="space-y-2">
                     {data.grade_items.map(item => {
                       const grade = data.matrix[student.id]?.[item.id];
@@ -195,7 +197,7 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({ courseId, data, 
                         <div key={item.id} className="flex items-center justify-between p-2.5 rounded-lg bg-slate-50 dark:bg-surface-elevated text-xs">
                           <div>
                             <p className="font-semibold text-text">{item.title}</p>
-                            <p className="text-[10px] text-slate-500 font-mono">Max: {item.max_points} pts</p>
+                            <p className="text-[10px] text-slate-500 font-mono">{t("ui.max") + " "}{item.max_points} {t("ui.pts")}</p>
                           </div>
                           <div className="flex items-center gap-2">
                             <span className={`font-mono font-bold ${hasOverride ? 'text-purple-600 dark:text-purple-400 underline' : 'text-text'}`}>

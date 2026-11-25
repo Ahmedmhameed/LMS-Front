@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
@@ -29,6 +30,7 @@ interface TopicListProps {
 }
 
 export function TopicList({ courseId, topics }: TopicListProps) {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const confirm = useConfirm();
   const queryClient = useQueryClient();
@@ -94,7 +96,7 @@ export function TopicList({ courseId, topics }: TopicListProps) {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-base font-semibold text-text">Course Topics</h3>
+        <h3 className="text-base font-semibold text-text">{t("ui.courseTopics")}</h3>
         {!editingTopic && (
           <Button
             onClick={() => setEditingTopic({} as Topic)}
@@ -102,14 +104,14 @@ export function TopicList({ courseId, topics }: TopicListProps) {
             size="sm"
           >
             <Plus className="w-4 h-4 me-1.5 inline-block" />
-            New Topic
+            {t("ui.newTopic")}
           </Button>
         )}
       </div>
 
       {editingTopic && (
         <Panel variant="bordered" className="p-5 bg-surface-elevated space-y-4 border-border">
-          <h4 className="font-medium text-sm text-text">{editingTopic.id ? 'Edit Topic' : 'New Topic'}</h4>
+          <h4 className="font-medium text-sm text-text">{editingTopic.id ? t("ui.editTopic") : t("ui.newTopic")}</h4>
           {error && (
             <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-4 py-3 rounded-md text-xs font-mono">
               {error}
@@ -117,24 +119,24 @@ export function TopicList({ courseId, topics }: TopicListProps) {
           )}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">Title</label>
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">{t("ui.title")}</label>
               <input
                 type="text"
                 value={title}
                 onChange={e => setTitle(e.target.value)}
                 required
                 className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-sm text-text focus:outline-none focus:border-primary transition-colors"
-                placeholder="e.g. Data Structures & Algorithms"
+                placeholder={t("ui.eGDataStructuresAlgorithms")}
               />
             </div>
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">Curriculum Text (optional)</label>
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">{t("ui.curriculumTextOptional")}</label>
               <textarea
                 value={curriculumText}
                 onChange={e => setCurriculumText(e.target.value)}
                 rows={4}
                 className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-sm text-text focus:outline-none focus:border-primary transition-colors resize-none font-mono"
-                placeholder="Paste course syllabus or topic learning objectives..."
+                placeholder={t("ui.pasteCourseSyllabusOrTopicLearningObjectives")}
               />
             </div>
             <div className="flex items-center justify-end gap-3">
@@ -144,7 +146,7 @@ export function TopicList({ courseId, topics }: TopicListProps) {
                 size="sm"
                 onClick={resetForm}
               >
-                Cancel
+                {t("ui.cancel")}
               </Button>
               <Button
                 type="submit"
@@ -152,7 +154,7 @@ export function TopicList({ courseId, topics }: TopicListProps) {
                 size="sm"
                 disabled={saving}
               >
-                {saving ? 'Saving...' : editingTopic.id ? 'Update Topic' : 'Create Topic'}
+                {saving ? t("ui.saving") : editingTopic.id ? t("ui.updateTopic") : t("ui.createTopic")}
               </Button>
             </div>
           </form>
@@ -161,8 +163,8 @@ export function TopicList({ courseId, topics }: TopicListProps) {
 
       {topics.length === 0 ? (
         <EmptyState
-          title="No topics created yet"
-          message="No topics created for this course yet. Click 'New Topic' above to add your first topic."
+          title={t("ui.noTopicsCreatedYet")}
+          message={t("ui.noTopicsCreatedForThisCourseYet")}
         />
       ) : (
         <div className="space-y-3">
@@ -175,7 +177,7 @@ export function TopicList({ courseId, topics }: TopicListProps) {
               <div className="flex-1 pe-4">
                 <p className="font-medium text-sm text-text">{topic.title}</p>
                 {topic.extraction_status && (
-                  <span className="text-xs font-mono text-accent-teal mt-1 block capitalize">Status: {topic.extraction_status}</span>
+                  <span className="text-xs font-mono text-accent-teal mt-1 block capitalize">{t("ui.status2") + " "}{topic.extraction_status}</span>
                 )}
                 {topic.extraction_error && (
                   <p className="text-xs font-mono text-rose-400 mt-1">{topic.extraction_error}</p>
@@ -185,16 +187,16 @@ export function TopicList({ courseId, topics }: TopicListProps) {
                 <button
                   onClick={() => setActiveImportTopic({ id: topic.id, title: topic.title })}
                   className="text-xs font-mono text-accent-teal hover:underline flex items-center gap-1 bg-surface px-2.5 py-1.5 rounded border border-border hover:border-accent-teal/40"
-                  title="Import/Export Questions"
+                  title={t("ui.importExportQuestions")}
                 >
                   <FileUp className="w-3.5 h-3.5" />
-                  Q-Bank
+                  {t("ui.qBank")}
                 </button>
                 <Link
                   to={`/topics/${topic.id}`}
                   className="text-xs font-mono text-primary hover:underline flex items-center gap-1"
                 >
-                  View Details <ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
+                  {t("ui.viewDetails") + " "}<ChevronRight className="w-3.5 h-3.5 rtl:rotate-180" />
                 </Link>
                 <button
                   onClick={() => handleEdit(topic)}
@@ -205,9 +207,9 @@ export function TopicList({ courseId, topics }: TopicListProps) {
                 <button
                   onClick={async () => {
                     const ok = await confirm({
-                      title: 'Delete Topic',
-                      message: 'This will permanently remove the topic and its curriculum content. This action cannot be undone.',
-                      confirmLabel: 'Delete Topic',
+                      title: t("ui.deleteTopic"),
+                      message: t("ui.thisWillPermanentlyRemoveTheTopicAnd"),
+                      confirmLabel: t("ui.deleteTopic"),
                       danger: true,
                     });
                     if (ok) {

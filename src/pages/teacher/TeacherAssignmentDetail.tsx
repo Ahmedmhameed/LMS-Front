@@ -1,3 +1,5 @@
+import { formatDateTime } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useParams, Link } from 'react-router-dom';
@@ -27,6 +29,7 @@ interface Assignment {
 }
 
 export function TeacherAssignmentDetail() {
+  const { t } = useTranslation();
   const { assignmentId } = useParams<{ assignmentId: string }>();
   const assignmentIdNum = Number(assignmentId);
   const { token } = useAuth();
@@ -51,7 +54,7 @@ export function TeacherAssignmentDetail() {
   if (error || !data?.data) {
     return (
       <div className="bg-surface-elevated border border-border rounded-xl p-8 text-center">
-        <p className="text-red-400">Assignment not found or you don't have access.</p>
+        <p className="text-red-400">{t("ui.assignmentNotFoundOrYouDonT")}</p>
       </div>
     );
   }
@@ -76,15 +79,15 @@ export function TeacherAssignmentDetail() {
         <div className="flex flex-wrap items-center gap-6 mt-4 text-sm text-muted">
           <span className="flex items-center gap-2">
             <BookOpen className="w-4 h-4" />
-            {assignment.questions_count} questions
+            {assignment.questions_count} {t("ui.questions")}
           </span>
           <span className="flex items-center gap-2">
             <Users className="w-4 h-4" />
-            {assignment.submissions_count} submissions
+            {assignment.submissions_count} {t("ui.submissions2")}
           </span>
           {assignment.due_at && (
             <span className="flex items-center gap-2">
-              Due: {new Date(assignment.due_at).toLocaleString()}
+              {t("ui.due") + " "}{formatDateTime(new Date(assignment.due_at))}
             </span>
           )}
         </div>
@@ -94,30 +97,30 @@ export function TeacherAssignmentDetail() {
             to={`/courses/${assignment.course_id}`}
             className="text-sm text-blue-400 hover:text-blue-300"
           >
-            ← Back to course
+            {t("ui.backToCourse2")}
           </Link>
           <span className="text-secondary">|</span>
           <span className="text-xs text-muted">
-            Grading mode: {assignment.ai_grading_mode}
+            {t("ui.gradingMode") + " "}{assignment.ai_grading_mode}
           </span>
         </div>
       </div>
 
       <div className="bg-surface-elevated border border-border rounded-xl p-6 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-lg font-semibold text-text">Manage Assignment</h3>
+          <h3 className="text-lg font-semibold text-text">{t("ui.manageAssignment")}</h3>
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setShowExtensionModal(true)}
               className="px-3 py-1.5 bg-surface-active hover:bg-surface-hover text-text rounded-lg text-xs font-semibold flex items-center gap-1.5 transition border border-border-alt"
             >
-              <Clock className="w-4 h-4 text-indigo-400" /> Grant Extensions
+              <Clock className="w-4 h-4 text-indigo-400" /> {t("ui.grantExtensions")}
             </button>
             <button
               onClick={() => setShowRubricModal(true)}
               className="px-3 py-1.5 bg-surface-active hover:bg-surface-hover text-text rounded-lg text-xs font-semibold flex items-center gap-1.5 transition border border-border-alt"
             >
-              <Award className="w-4 h-4 text-indigo-400" /> Rubric Composer
+              <Award className="w-4 h-4 text-indigo-400" /> {t("ui.rubricComposer")}
             </button>
             <QuestionAttachPicker assignmentId={assignment.id} courseId={assignment.course_id} />
             <PublishButton assignmentId={assignment.id} courseId={assignment.course_id} currentStatus={assignment.status} />
