@@ -1,3 +1,5 @@
+import { formatDate } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState } from "react";
@@ -16,6 +18,7 @@ import { Button } from "../../components/ui/Button";
 import { Plus, Pencil, Trash2, Shield, Mail, Calendar } from "lucide-react";
 
 export function AdminUsers() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const { searchParams } = useUrlState();
   const [selectedUser, setSelectedUser] = useState<any | null>(null);
@@ -35,24 +38,24 @@ export function AdminUsers() {
   const columns: ColumnDef<any>[] = [
     {
       key: "name",
-      header: "User Name",
+      header: t("ui.userName"),
       sortable: true,
       render: (u) => <div className="font-medium text-text">{u.name}</div>,
     },
     {
       key: "email",
-      header: "Email",
+      header: t("ui.email"),
       sortable: true,
       render: (u) => <div className="text-muted font-mono text-xs">{u.email}</div>,
     },
     {
       key: "roles",
-      header: "Role",
+      header: t("ui.role2"),
       render: (u) => (
         <div className="flex flex-wrap gap-1">
           {(u.roles || []).map((r: string) => (
-            <span key={r} className="text-xs px-2 py-0.5 rounded bg-surface-hover text-primary-light font-mono capitalize">
-              {r}
+            <span key={t(`roles.${r}`, { defaultValue: r })} className="text-xs px-2 py-0.5 rounded bg-surface-hover text-primary-light font-mono capitalize">
+              {t(`roles.${r}`, { defaultValue: r })}
             </span>
           ))}
         </div>
@@ -60,7 +63,7 @@ export function AdminUsers() {
     },
     {
       key: "status",
-      header: "Status",
+      header: t("ui.status"),
       sortable: true,
       render: (u) => <StatusBadge status={u.status || "unverified"} />,
     },
@@ -69,20 +72,20 @@ export function AdminUsers() {
   const filters = [
     {
       key: "role",
-      label: "All Roles",
+      label: t("ui.allRoles"),
       options: [
-        { label: "Students", value: "student" },
-        { label: "Teachers", value: "teacher" },
-        { label: "Admins", value: "admin" },
+        { label: t("ui.students"), value: "student" },
+        { label: t("ui.teachers"), value: "teacher" },
+        { label: t("ui.admins"), value: "admin" },
       ],
     },
     {
       key: "status",
-      label: "All Statuses",
+      label: t("ui.allStatuses"),
       options: [
-        { label: "Active", value: "active" },
-        { label: "Suspended", value: "suspended" },
-        { label: "Unverified", value: "unverified" },
+        { label: t("ui.active"), value: "active" },
+        { label: t("ui.suspended"), value: "suspended" },
+        { label: t("ui.unverified"), value: "unverified" },
       ],
     },
   ];
@@ -91,16 +94,16 @@ export function AdminUsers() {
     <div className="space-y-6 max-w-7xl mx-auto px-4">
       <div className="flex items-center justify-between">
         <AdminPageHeader
-          title="User Management"
-          description="Platform user accounts, role permissions, and active status."
+          title={t("ui.userManagement")}
+          description={t("ui.platformUserAccountsRolePermissionsAndActive")}
         />
         <Button onClick={() => setEditingUser({} as unknown)} variant="primary" size="sm" className="mt-[-2rem]">
-          <Plus className="w-4 h-4 mr-2" />
-          Create User
+          <Plus className="w-4 h-4 me-2" />
+          {t("ui.createUser")}
         </Button>
       </div>
       
-      <FilterBar filters={filters} searchPlaceholder="Search users by name or email..." />
+      <FilterBar filters={filters} searchPlaceholder={t("ui.searchUsersByNameOrEmail")} />
       
       <DataTable<any>
         data={(res?.data as any[]) || []}
@@ -114,40 +117,40 @@ export function AdminUsers() {
       <DetailDrawer
         isOpen={!!selectedUser}
         onClose={() => setSelectedUser(null)}
-        title="User Details"
+        title={t("ui.userDetails")}
       >
         {selectedUser && (
           <div className="space-y-6">
             <div>
-              <h3 className="text-sm font-medium text-muted uppercase tracking-wider mb-2">Profile</h3>
+              <h3 className="text-sm font-medium text-muted uppercase tracking-wider mb-2">{t("ui.profile")}</h3>
               <div className="bg-surface border border-border rounded-lg p-4 space-y-4">
                 <div>
-                  <span className="block text-xs text-muted mb-1">Full Name</span>
+                  <span className="block text-xs text-muted mb-1">{t("ui.fullName2")}</span>
                   <p className="text-sm font-medium text-text">{selectedUser.name}</p>
                 </div>
                 <div>
-                  <span className="block text-xs text-muted mb-1">Email Address</span>
+                  <span className="block text-xs text-muted mb-1">{t("ui.emailAddress2")}</span>
                   <p className="text-sm font-mono flex items-center gap-1.5 text-text">
                     <Mail className="w-3.5 h-3.5 text-muted" />
                     {selectedUser.email}
                   </p>
                 </div>
                 <div>
-                  <span className="block text-xs text-muted mb-1">Account Roles</span>
+                  <span className="block text-xs text-muted mb-1">{t("ui.accountRoles")}</span>
                   <div className="flex flex-wrap gap-1 mt-1">
                     {(selectedUser.roles || []).map((r: string) => (
-                      <span key={r} className="text-xs px-2 py-0.5 rounded bg-surface-hover text-primary-light font-mono flex items-center gap-1 capitalize">
-                        <Shield className="w-3 h-3" /> {r}
+                      <span key={t(`roles.${r}`, { defaultValue: r })} className="text-xs px-2 py-0.5 rounded bg-surface-hover text-primary-light font-mono flex items-center gap-1 capitalize">
+                        <Shield className="w-3 h-3" /> {t(`roles.${r}`, { defaultValue: r })}
                       </span>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <span className="block text-xs text-muted mb-1">Status</span>
+                  <span className="block text-xs text-muted mb-1">{t("ui.status")}</span>
                   <div className="flex items-center justify-between">
                     <StatusBadge status={selectedUser.status} />
                     <span className="text-xs font-mono text-muted flex items-center gap-1">
-                      <Calendar className="w-3 h-3" /> {new Date(selectedUser.created_at).toLocaleDateString()}
+                      <Calendar className="w-3 h-3" /> {formatDate(new Date(selectedUser.created_at))}
                     </span>
                   </div>
                 </div>
@@ -156,10 +159,10 @@ export function AdminUsers() {
 
             <div className="flex items-center gap-2 pt-4">
               <Button variant="outline" size="sm" onClick={() => setEditingUser(selectedUser)} className="w-full">
-                <Pencil className="w-3.5 h-3.5 mr-2" /> Edit Profile
+                <Pencil className="w-3.5 h-3.5 me-2" /> {t("ui.editProfile")}
               </Button>
               <Button variant="danger" size="sm" onClick={() => setDeletingUser(selectedUser)} className="w-full">
-                <Trash2 className="w-3.5 h-3.5 mr-2" /> Delete
+                <Trash2 className="w-3.5 h-3.5 me-2" /> {t("ui.delete")}
               </Button>
             </div>
           </div>

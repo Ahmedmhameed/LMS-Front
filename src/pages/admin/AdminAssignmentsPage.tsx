@@ -1,3 +1,5 @@
+import { formatDate, formatDateTime } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -23,6 +25,7 @@ interface Assignment {
 }
 
 export function AdminAssignmentsPage() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const { searchParams } = useUrlState();
   const [selectedItem, setSelectedItem] = useState<Assignment | null>(null);
@@ -39,7 +42,7 @@ export function AdminAssignmentsPage() {
   const columns: ColumnDef<Assignment>[] = [
     {
       key: "title",
-      header: "Title",
+      header: t("ui.title"),
       sortable: true,
       render: (a) => (
         <div>
@@ -50,51 +53,51 @@ export function AdminAssignmentsPage() {
     },
     {
       key: "status",
-      header: "Status",
+      header: t("ui.status"),
       sortable: true,
       render: (a) => <StatusBadge status={a.status} type="assignment" />,
     },
     {
       key: "submissions_count",
-      header: "Submissions",
+      header: t("ui.submissions"),
       sortable: true,
       render: (a) => a.submissions_count || 0,
     },
     {
       key: "due_at",
-      header: "Due Date",
+      header: t("ui.dueDate"),
       sortable: true,
       render: (a: Assignment) => (
         <span className={a.due_at && new Date(a.due_at) < new Date() ? "text-danger" : "text-muted"}>
-          {a.due_at ? new Date(a.due_at).toLocaleDateString() : "No due date"}
+          {a.due_at ? formatDate(new Date(a.due_at)) : t("ui.noDueDate")}
         </span>
       ),
     },
     {
       key: "created_at",
-      header: "Created",
+      header: t("ui.created"),
       sortable: true,
-      render: (a: Assignment) => <span className="text-muted" title={a.created_at || undefined}>{a.created_at ? new Date(a.created_at).toLocaleDateString() : ""}</span>,
+      render: (a: Assignment) => <span className="text-muted" title={a.created_at || undefined}>{a.created_at ? formatDate(new Date(a.created_at)) : ""}</span>,
     },
   ];
 
   const filters = [
     {
       key: "status",
-      label: "All Statuses",
+      label: t("ui.allStatuses"),
       options: [
-        { label: "Draft", value: "draft" },
-        { label: "Published", value: "published" },
-        { label: "Closed", value: "closed" },
+        { label: t("ui.draft"), value: "draft" },
+        { label: t("ui.published"), value: "published" },
+        { label: t("ui.closed"), value: "closed" },
       ],
     },
     {
       key: "due_window",
-      label: "All Timelines",
+      label: t("ui.allTimelines"),
       options: [
-        { label: "Past Due", value: "past" },
-        { label: "Upcoming", value: "upcoming" },
-        { label: "No Due Date", value: "none" },
+        { label: t("ui.pastDue"), value: "past" },
+        { label: t("ui.upcoming"), value: "upcoming" },
+        { label: t("ui.noDueDate2"), value: "none" },
       ],
     },
   ];
@@ -102,11 +105,11 @@ export function AdminAssignmentsPage() {
   return (
     <div className="space-y-6">
       <AdminPageHeader
-        title="Assignments Management"
-        description="Monitor assignments across all courses and teachers."
+        title={t("ui.assignmentsManagement")}
+        description={t("ui.monitorAssignmentsAcrossAllCoursesAndTeachers")}
       />
       
-      <FilterBar filters={filters} searchPlaceholder="Search assignments..." />
+      <FilterBar filters={filters} searchPlaceholder={t("ui.searchAssignments")} />
       
       <DataTable<any>
         data={(res?.data as any[]) || []}
@@ -120,38 +123,38 @@ export function AdminAssignmentsPage() {
       <DetailDrawer
         isOpen={!!selectedItem}
         onClose={() => setSelectedItem(null)}
-        title={selectedItem?.title || "Assignment Details"}
+        title={selectedItem?.title || t("ui.assignmentDetails")}
       >
         {selectedItem && (
           <div className="space-y-6">
             <div>
-              <h3 className="text-sm font-medium text-muted uppercase tracking-wider mb-2">General Information</h3>
+              <h3 className="text-sm font-medium text-muted uppercase tracking-wider mb-2">{t("ui.generalInformation")}</h3>
               <div className="bg-surface border border-border rounded-lg p-4 space-y-4">
                 <div>
-                  <span className="block text-xs text-muted mb-1">Status</span>
+                  <span className="block text-xs text-muted mb-1">{t("ui.status")}</span>
                   <StatusBadge status={selectedItem.status} />
                 </div>
                 <div>
-                  <span className="block text-xs text-muted mb-1">Course</span>
+                  <span className="block text-xs text-muted mb-1">{t("ui.course2")}</span>
                   <p className="text-sm font-medium text-text">{selectedItem.course?.name}</p>
                 </div>
                 <div>
-                  <span className="block text-xs text-muted mb-1">Due Date</span>
-                  <p className="text-sm text-text">{selectedItem.due_at ? new Date(selectedItem.due_at).toLocaleString() : "None"}</p>
+                  <span className="block text-xs text-muted mb-1">{t("ui.dueDate")}</span>
+                  <p className="text-sm text-text">{selectedItem.due_at ? formatDateTime(new Date(selectedItem.due_at)) : t("ui.none")}</p>
                 </div>
               </div>
             </div>
 
             <div>
-              <h3 className="text-sm font-medium text-muted uppercase tracking-wider mb-2">Metrics</h3>
+              <h3 className="text-sm font-medium text-muted uppercase tracking-wider mb-2">{t("ui.metrics")}</h3>
               <div className="grid grid-cols-2 gap-4">
                 <div className="bg-surface border border-border rounded-lg p-4 text-center">
                   <div className="text-2xl font-bold text-text mb-1">{selectedItem.submissions_count || 0}</div>
-                  <div className="text-xs text-muted">Total Submissions</div>
+                  <div className="text-xs text-muted">{t("ui.totalSubmissions")}</div>
                 </div>
                 <div className="bg-surface border border-border rounded-lg p-4 text-center">
                   <div className="text-2xl font-bold text-text mb-1">{selectedItem.questions_count || 0}</div>
-                  <div className="text-xs text-muted">Questions</div>
+                  <div className="text-xs text-muted">{t("ui.questions2")}</div>
                 </div>
               </div>
             </div>

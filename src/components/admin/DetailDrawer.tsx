@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import type { ReactNode } from "react";
 import { X } from "lucide-react";
@@ -11,6 +12,7 @@ interface DetailDrawerProps {
 }
 
 export function DetailDrawer({ isOpen, onClose, title, children, width = "max-w-md" }: DetailDrawerProps) {
+  const { t } = useTranslation();
   useEffect(() => {
     const handleEsc = (e: KeyboardEvent) => {
       if (e.key === "Escape" && isOpen) {
@@ -44,7 +46,7 @@ export function DetailDrawer({ isOpen, onClose, title, children, width = "max-w-
       
       {/* Drawer */}
       <div 
-        className={`relative w-full ${width} bg-surface h-full shadow-2xl flex flex-col animate-in slide-in-from-right duration-300 border-l border-border`}
+        className={`relative w-full ${width} bg-surface h-full shadow-2xl flex flex-col animate-in slide-in-from-right duration-300 border-s border-border`}
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -54,7 +56,7 @@ export function DetailDrawer({ isOpen, onClose, title, children, width = "max-w-
           <button
             onClick={onClose}
             className="p-2 text-muted hover:text-text hover:bg-surface-elevated rounded-lg transition-colors"
-            aria-label="Close panel"
+            aria-label={t("ui.closePanel")}
           >
             <X className="w-5 h-5" />
           </button>

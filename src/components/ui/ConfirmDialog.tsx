@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import { AlertTriangle } from "lucide-react";
 import { Dialog } from "./Dialog";
@@ -23,8 +24,8 @@ export function ConfirmDialog({
   title,
   message,
   description,
-  confirmLabel = "Confirm",
-  cancelLabel = "Cancel",
+  confirmLabel,
+  cancelLabel,
   isDestructive = false,
   variant,
   isLoading = false,
@@ -32,6 +33,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const { t } = useTranslation();
   const displayMessage = message || description;
   const buttonVariant = variant || (isDestructive ? "danger" : "primary");
 
@@ -53,7 +55,7 @@ export function ConfirmDialog({
   const footerActions = (
     <>
       <Button variant="ghost" size="sm" onClick={onCancel} disabled={isLoading}>
-        {cancelLabel}
+        {cancelLabel ?? t("ui.cancel")}
       </Button>
       <Button
         variant={buttonVariant}
@@ -61,7 +63,7 @@ export function ConfirmDialog({
         onClick={onConfirm}
         isLoading={isLoading}
       >
-        {confirmLabel}
+        {confirmLabel ?? t("ui.confirm")}
       </Button>
     </>
   );

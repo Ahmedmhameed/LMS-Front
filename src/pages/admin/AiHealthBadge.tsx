@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useQuery } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
@@ -8,6 +9,7 @@ import { SignalDot } from '../../components/ui/SignalDot';
 import type { AiSettingsHealth } from '../../types';
 
 export function AiHealthBadge() {
+  const { t } = useTranslation();
   const { token } = useAuth();
 
   const { data: res, isLoading, error } = useQuery({
@@ -19,7 +21,7 @@ export function AiHealthBadge() {
     return (
       <div className="flex items-center gap-2 text-muted text-xs font-mono">
         <Loader2 className="w-3.5 h-3.5 animate-spin text-accent-teal" />
-        Testing AI latency...
+        {t("ui.testingAiLatency")}
       </div>
     );
   }
@@ -28,7 +30,7 @@ export function AiHealthBadge() {
     return (
       <div className="flex items-center gap-1.5 px-2.5 py-1 rounded bg-danger/10 text-danger border border-danger/30 text-xs font-mono">
         <SignalDot status="alert" size="sm" />
-        Gateway Unreachable
+        {t("ui.gatewayUnreachable")}
       </div>
     );
   }
@@ -40,9 +42,9 @@ export function AiHealthBadge() {
     return (
       <div className="flex items-center gap-2 px-2.5 py-1 rounded bg-surface-elevated border border-border text-xs font-mono text-text">
         <SignalDot status="confirmed" size="sm" />
-        <span>Gateway Healthy</span>
+        <span>{t("ui.gatewayHealthy")}</span>
         {health.latency_ms !== null && (
-          <span className="text-muted font-semibold">{health.latency_ms}ms</span>
+          <span className="text-muted font-semibold">{health.latency_ms}{t("ui.ms")}</span>
         )}
       </div>
     );
@@ -51,7 +53,7 @@ export function AiHealthBadge() {
   return (
     <div className="flex items-center gap-2 px-2.5 py-1 rounded bg-amber-500/10 text-amber-500 border border-amber-500/30 text-xs font-mono">
       <SignalDot status="needs_review" size="sm" pulse />
-      <span>{health?.error ? 'Degraded Signal' : 'Gateway Status Unknown'}</span>
+      <span>{health?.error ? t("ui.degradedSignal") : t("ui.gatewayStatusUnknown")}</span>
       {health?.error && <span className="truncate max-w-[120px]">({health.error})</span>}
     </div>
   );

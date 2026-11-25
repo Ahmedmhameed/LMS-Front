@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import type { ReactNode } from "react";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useUrlState } from "../../hooks/useUrlState";
@@ -38,6 +39,7 @@ export function DataTable<T>({
   rowActions,
   meta
 }: DataTableProps<T>) {
+  const { t } = useTranslation();
   const { getParam, setParam } = useUrlState();
   const sort = getParam("sort");
   const dir = getParam("dir", "asc");
@@ -82,17 +84,17 @@ export function DataTable<T>({
   return (
     <div className="bg-surface border border-border rounded-xl shadow-sm overflow-hidden flex flex-col">
       <div className="overflow-x-auto min-h-[300px]">
-        <table className="w-full text-left border-collapse whitespace-nowrap sm:whitespace-normal">
+        <table className="w-full text-start border-collapse whitespace-nowrap sm:whitespace-normal">
           <thead>
             <tr className="border-b border-border bg-surface-elevated text-sm text-muted">
               {onSelectionChange && (
-                <th scope="col" className="w-12 px-4 py-3 sticky left-0 bg-surface-elevated z-10 border-r border-border md:border-r-0">
+                <th scope="col" className="w-12 px-4 py-3 sticky start-0 bg-surface-elevated z-10 border-e border-border md:border-e-0">
                   <input
                     type="checkbox"
                     checked={allSelected}
                     onChange={toggleAll}
                     className="w-4 h-4 rounded border-border text-indigo-600 focus:ring-indigo-500 bg-canvas"
-                    aria-label="Select all rows"
+                    aria-label={t("ui.selectAllRows")}
                   />
                 </th>
               )}
@@ -116,8 +118,8 @@ export function DataTable<T>({
                 </th>
               ))}
               {rowActions && (
-                <th scope="col" className="w-12 px-4 py-3 text-right">
-                  <span className="sr-only">Actions</span>
+                <th scope="col" className="w-12 px-4 py-3 text-end">
+                  <span className="sr-only">{t("ui.actions")}</span>
                 </th>
               )}
             </tr>
@@ -127,7 +129,7 @@ export function DataTable<T>({
               // Loading Skeleton
               Array.from({ length: 5 }).map((_, i) => (
                 <tr key={i} className="animate-pulse">
-                  {onSelectionChange && <td className="px-4 py-4 sticky left-0 bg-surface z-10"><div className="w-4 h-4 bg-surface-elevated rounded" /></td>}
+                  {onSelectionChange && <td className="px-4 py-4 sticky start-0 bg-surface z-10"><div className="w-4 h-4 bg-surface-elevated rounded" /></td>}
                   {columns.map((col) => (
                     <td key={col.key} className="px-4 py-4">
                       <div className="h-4 bg-surface-elevated rounded w-3/4" />
@@ -139,7 +141,7 @@ export function DataTable<T>({
             ) : data.length === 0 ? (
               <tr>
                 <td colSpan={columns.length + (onSelectionChange ? 1 : 0) + (rowActions ? 1 : 0)} className="px-4 py-12 text-center text-muted">
-                  No data found.
+                  {t("ui.noDataFound")}
                 </td>
               </tr>
             ) : (
@@ -159,13 +161,13 @@ export function DataTable<T>({
                     }}
                   >
                     {onSelectionChange && (
-                      <td className="px-4 py-3 sticky left-0 bg-surface group-hover:bg-surface-elevated/50 z-10 border-r border-border md:border-r-0">
+                      <td className="px-4 py-3 sticky start-0 bg-surface group-hover:bg-surface-elevated/50 z-10 border-e border-border md:border-e-0">
                         <input
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleRow(idStr)}
                           className="w-4 h-4 rounded border-border text-indigo-600 focus:ring-indigo-500 bg-canvas"
-                          aria-label={`Select row ${idStr}`}
+                          aria-label={t("admin.selectRow", { id: idStr })}
                         />
                       </td>
                     )}
@@ -175,7 +177,7 @@ export function DataTable<T>({
                       </td>
                     ))}
                     {rowActions && (
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-4 py-3 text-end">
                         <div className="flex justify-end opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity">
                           {rowActions(row)}
                         </div>
@@ -193,9 +195,9 @@ export function DataTable<T>({
       {meta && meta.last_page > 1 && (
         <div className="p-4 border-t border-border bg-surface flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-sm text-muted">
-            Showing <span className="font-medium text-text">{(meta.current_page - 1) * meta.per_page + 1}</span> to{" "}
-            <span className="font-medium text-text">{Math.min(meta.current_page * meta.per_page, meta.total)}</span> of{" "}
-            <span className="font-medium text-text">{meta.total}</span> results
+            {t("ui.showing") + " "}<span className="font-medium text-text">{(meta.current_page - 1) * meta.per_page + 1}</span> {t("ui.to")}{" "}
+            <span className="font-medium text-text">{Math.min(meta.current_page * meta.per_page, meta.total)}</span> {t("ui.of")}{" "}
+            <span className="font-medium text-text">{meta.total}</span> {t("ui.results")}
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -203,7 +205,7 @@ export function DataTable<T>({
               disabled={meta.current_page === 1}
               className="px-3 py-1.5 text-sm font-medium border border-border rounded-lg bg-surface text-text hover:bg-surface-elevated disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
-              Previous
+              {t("ui.previous")}
             </button>
 
             {/* Simple page numbers for now */}
@@ -239,7 +241,7 @@ export function DataTable<T>({
               disabled={meta.current_page === meta.last_page}
               className="px-3 py-1.5 text-sm font-medium border border-border rounded-lg bg-surface text-text hover:bg-surface-elevated disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
-              Next
+              {t("ui.next")}
             </button>
           </div>
         </div>

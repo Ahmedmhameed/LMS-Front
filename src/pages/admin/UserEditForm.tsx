@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
@@ -25,6 +26,7 @@ interface UserEditFormProps {
 }
 
 export function UserEditForm({ user, currentPage, onClose, onSaved }: UserEditFormProps) {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [name, setName] = useState(user.name);
@@ -57,8 +59,8 @@ export function UserEditForm({ user, currentPage, onClose, onSaved }: UserEditFo
       <Panel variant="bordered" className="bg-surface-elevated p-6 w-full max-w-lg space-y-4 border-border">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-base font-semibold text-text">Edit User Account</h3>
-            <p className="text-xs font-mono text-muted">User ID #{user.id}</p>
+            <h3 className="text-base font-semibold text-text">{t("ui.editUserAccount")}</h3>
+            <p className="text-xs font-mono text-muted">{t("ui.userId")}{user.id}</p>
           </div>
           <button onClick={onClose} className="text-muted hover:text-text transition-colors p-1 rounded-md hover:bg-surface-raised">
             <X className="w-5 h-5" />
@@ -71,7 +73,7 @@ export function UserEditForm({ user, currentPage, onClose, onSaved }: UserEditFo
         )}
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">Full Name</label>
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">{t("ui.fullName2")}</label>
             <input
               type="text"
               value={name}
@@ -81,7 +83,7 @@ export function UserEditForm({ user, currentPage, onClose, onSaved }: UserEditFo
             />
           </div>
           <div>
-            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">Email Address</label>
+            <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">{t("ui.emailAddress2")}</label>
             <input
               type="email"
               value={email}
@@ -93,7 +95,7 @@ export function UserEditForm({ user, currentPage, onClose, onSaved }: UserEditFo
           <div className="bg-amber-500/10 border border-amber-500/20 rounded-md p-3 text-xs font-mono text-amber-300 flex items-start gap-2">
             <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
             <span>
-              Role modification is managed through administrative policy assignment tools.
+              {t("ui.roleModificationIsManagedThroughAdministrativePolicy")}
             </span>
           </div>
           <div className="flex items-center justify-end gap-3 pt-2">
@@ -103,7 +105,7 @@ export function UserEditForm({ user, currentPage, onClose, onSaved }: UserEditFo
               size="sm"
               onClick={onClose}
             >
-              Cancel
+              {t("ui.cancel")}
             </Button>
             <Button
               type="submit"
@@ -111,7 +113,7 @@ export function UserEditForm({ user, currentPage, onClose, onSaved }: UserEditFo
               size="sm"
               disabled={saving}
             >
-              {saving ? 'Saving...' : 'Save Changes'}
+              {saving ? t("ui.saving") : t("ui.saveChanges")}
             </Button>
           </div>
         </form>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
@@ -11,6 +12,7 @@ import { Button } from '../../components/ui/Button';
 import type { AiSettingsData } from '../../types';
 
 export function AiSettingsForm() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [primaryModel, setPrimaryModel] = useState('');
@@ -89,7 +91,7 @@ export function AiSettingsForm() {
   if (fetchError) {
     return (
       <div className="bg-danger/10 border border-danger/30 text-danger px-4 py-3 rounded text-xs font-mono">
-        Failed to load AI settings.
+        {t("ui.failedToLoadAiSettings")}
       </div>
     );
   }
@@ -99,10 +101,10 @@ export function AiSettingsForm() {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-display font-bold text-text tracking-tight">
-            AI Gateway Settings & Parameters
+            {t("ui.aiGatewaySettingsParameters")}
           </h3>
           <p className="text-xs font-mono text-muted mt-0.5">
-            Model orchestration, fallback chains, and latency bounds
+            {t("ui.modelOrchestrationFallbackChainsAndLatencyBounds")}
           </p>
         </div>
         <AiHealthBadge />
@@ -111,7 +113,7 @@ export function AiSettingsForm() {
       <Panel variant="bordered">
         <PanelHeader>
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-subtle">
-            Gateway Control Panel
+            {t("ui.gatewayControlPanel")}
           </span>
         </PanelHeader>
         <PanelContent>
@@ -125,7 +127,7 @@ export function AiSettingsForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Primary Model
+                  {t("ui.primaryModel")}
                 </label>
                 <select
                   value={primaryModel}
@@ -141,7 +143,7 @@ export function AiSettingsForm() {
               </div>
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Fallback Model
+                  {t("ui.fallbackModel")}
                 </label>
                 <select
                   value={fallbackModel}
@@ -160,7 +162,7 @@ export function AiSettingsForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Timeout (ms)
+                  {t("ui.timeoutMs")}
                 </label>
                 <input
                   type="number"
@@ -171,11 +173,11 @@ export function AiSettingsForm() {
                   required
                   className="w-full bg-surface border border-border rounded px-3 py-2 text-xs font-mono text-text focus:ring-2 focus:ring-accent-teal/40"
                 />
-                <p className="text-[10px] font-mono text-muted mt-1">Min: 500ms, Max: 120,000ms</p>
+                <p className="text-[10px] font-mono text-muted mt-1">{t("ui.min500msMax120000ms")}</p>
               </div>
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Max Retries
+                  {t("ui.maxRetries")}
                 </label>
                 <input
                   type="number"
@@ -186,14 +188,14 @@ export function AiSettingsForm() {
                   required
                   className="w-full bg-surface border border-border rounded px-3 py-2 text-xs font-mono text-text focus:ring-2 focus:ring-accent-teal/40"
                 />
-                <p className="text-[10px] font-mono text-muted mt-1">Min: 1 retry, Max: 10 retries</p>
+                <p className="text-[10px] font-mono text-muted mt-1">{t("ui.min1RetryMax10Retries")}</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Token Limit
+                  {t("ui.tokenLimit")}
                 </label>
                 <input
                   type="number"
@@ -204,11 +206,11 @@ export function AiSettingsForm() {
                   required
                   className="w-full bg-surface border border-border rounded px-3 py-2 text-xs font-mono text-text focus:ring-2 focus:ring-accent-teal/40"
                 />
-                <p className="text-[10px] font-mono text-muted mt-1">Min: 1, Max: 128,000</p>
+                <p className="text-[10px] font-mono text-muted mt-1">{t("ui.min1Max128000")}</p>
               </div>
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Temperature
+                  {t("ui.temperature")}
                 </label>
                 <input
                   type="number"
@@ -220,21 +222,21 @@ export function AiSettingsForm() {
                   required
                   className="w-full bg-surface border border-border rounded px-3 py-2 text-xs font-mono text-text focus:ring-2 focus:ring-accent-teal/40"
                 />
-                <p className="text-[10px] font-mono text-muted mt-1">Min: 0.0, Max: 2.0</p>
+                <p className="text-[10px] font-mono text-muted mt-1">{t("ui.min00Max20")}</p>
               </div>
             </div>
 
             <div>
               <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                Grading Mode
+                {t("ui.gradingMode2")}
               </label>
               <select
                 value={gradingMode}
                 onChange={e => setGradingMode(e.target.value)}
                 className="w-full bg-surface border border-border rounded px-3 py-2 text-xs font-sans text-text focus:ring-2 focus:ring-accent-teal/40"
               >
-                <option value="review_required">Review Required (Human Calibration mandatory)</option>
-                <option value="auto_release">Auto Release (Direct signal output)</option>
+                <option value="review_required">{t("ui.reviewRequiredHumanCalibrationMandatory")}</option>
+                <option value="auto_release">{t("ui.autoReleaseDirectSignalOutput")}</option>
               </select>
             </div>
 
@@ -247,7 +249,7 @@ export function AiSettingsForm() {
                 size="md"
               >
                 <Save className="w-4 h-4" />
-                Save Gateway Settings
+                {t("ui.saveGatewaySettings")}
               </Button>
             </div>
           </form>
