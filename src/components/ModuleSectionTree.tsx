@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { LMSModule, LMSLesson, LMSResource } from '../types';
-import { callApi } from '../api/client';
+import { callApi, fetchApiDownload } from '../api/client';
 import { SafeHtml } from './ui/SafeHtml';
 import { AddModuleDialog } from './module-section/AddModuleDialog';
 import { AddLessonDialog } from './module-section/AddLessonDialog';
@@ -138,10 +138,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
   const handleDownloadFile = async (res: LMSResource) => {
     if (!res.download_url) return;
     try {
-      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1';
-      const response = await fetch(`${baseUrl}/resources/${res.id}/download`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
+      const response = await fetchApiDownload(`/resources/${res.id}/download`, token);
       if (!response.ok) throw new Error('Download failed');
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);

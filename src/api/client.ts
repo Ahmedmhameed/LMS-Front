@@ -6,6 +6,7 @@ export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE';
 export interface CallApiOptions {
   body?: unknown;
   token?: string | null;
+  skipUnauthorizedEvent?: boolean;
 }
 
 export interface ApiMeta {
@@ -37,14 +38,24 @@ export interface CallApiResponse {
   empty: boolean;
 }
 
+function getApiUrl(path: string): string {
+  const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1';
+  return `${baseUrl}${path}`;
+}
+
+export function fetchApiDownload(path: string, token: string | null): Promise<Response> {
+  return fetch(getApiUrl(path), {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+}
+
 export async function callApi(
   method: HttpMethod,
   path: string,
   options: CallApiOptions = {}
 ): Promise<CallApiResponse> {
-  const { body, token } = options;
-  const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1';
-  const url = `${baseUrl}${path}`;
+  const { body, token, skipUnauthorizedEvent } = options;
+  const url = getApiUrl(path);
 
   const headers: HeadersInit = {
     'Accept': 'application/json',
@@ -116,7 +127,7 @@ export async function callApi(
 
     if (!response.ok) {
       const isAuthEndpoint = path.includes('/auth/login') || path.includes('/auth/register');
-      if (status === 401 && !isAuthEndpoint) {
+      if (status === 401 && !isAuthEndpoint && !skipUnauthorizedEvent) {
         emitUnauthorized();
       }
 

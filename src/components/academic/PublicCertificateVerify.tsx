@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { callApi } from "../../api/client";
 import type { PublicCertificateVerification } from "../../types";
 
 export const PublicCertificateVerify: React.FC = () => {
@@ -18,15 +19,18 @@ export const PublicCertificateVerify: React.FC = () => {
     setResult(null);
 
     try {
-      const response = await fetch(
-        `/api/v1/certificates/${encodeURIComponent(certNumber.trim())}/verify`,
+      const response = await callApi(
+        "GET",
+        `/certificates/${encodeURIComponent(certNumber.trim())}/verify`,
+        { skipUnauthorizedEvent: true },
       );
-      const data = await response.json();
 
-      if (!response.ok) {
-        setError(data.message || "Certificate verification failed.");
+      if (response.data === null && !response.message) {
+        setError("Network error verifying certificate.");
+      } else if (response.error) {
+        setError(response.message || "Certificate verification failed.");
       } else {
-        setResult(data);
+        setResult(response.data as PublicCertificateVerification);
       }
     } catch {
       setError("Network error verifying certificate.");
