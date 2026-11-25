@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useRole, type Role } from "../hooks/useRole";
+import { LanguageToggle } from "../components/LanguageToggle";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { NotificationBell } from "../components/NotificationBell";
 import { MessagingCenter } from "../components/messages/MessagingCenter";
@@ -236,6 +237,7 @@ export function AppLayout() {
                 </div>
               )}
 
+              <LanguageToggle />
               <ThemeToggle />
 
               {/* User Dropdown */}

@@ -1,3 +1,4 @@
+import { LanguageToggle } from "../components/LanguageToggle";
 import { useState, useEffect } from "react";
 import { Outlet, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useTheme } from "../hooks/useTheme";
@@ -196,6 +197,7 @@ export function AdminLayout() {
           </div>
 
           <div className="flex items-center gap-4">
+            <LanguageToggle />
             {/* System Status Dot */}
             <div className="group relative flex items-center gap-1.5 cursor-help">
               <div className="w-2.5 h-2.5 rounded-full bg-success"></div>

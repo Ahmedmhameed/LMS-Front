@@ -1,3 +1,4 @@
+import { LanguageToggle } from "../LanguageToggle";
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sun, Moon, Menu } from 'lucide-react';
@@ -38,6 +39,7 @@ export const HomeHeader: React.FC = () => {
         </nav>
 
         <div className="flex items-center gap-4">
+          <LanguageToggle className="min-h-[44px] rounded-lg px-2 text-sm font-semibold text-lp-muted hover:bg-lp-surface-2 hover:text-lp-text" />
           <button
             onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
             aria-label="Switch to light/dark theme"

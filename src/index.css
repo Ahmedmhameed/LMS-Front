@@ -29,6 +29,13 @@
   --color-lp-warn:var(--lp-warn); --color-lp-warn-soft:var(--lp-warn-soft);
 }
 
+:root[dir="rtl"] {
+  --font-arabic: "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-arabic);
+  --font-display: var(--font-arabic);
+  font-family: var(--font-arabic);
+}
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
