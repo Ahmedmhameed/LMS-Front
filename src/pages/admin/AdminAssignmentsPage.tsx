@@ -7,9 +7,9 @@ import { callApi } from "../../api/client";
 import { useAuth } from "../../context/AuthContext";
 import { useUrlState } from "../../hooks/useUrlState";
 import { AdminPageHeader } from "../../components/admin/AdminPageHeader";
-import { DataTable, type ColumnDef } from "../../components/admin/DataTable";
-import { FilterBar } from "../../components/admin/FilterBar";
-import { StatusBadge } from "../../components/admin/StatusBadge";
+import { DataTable, type ColumnDef } from "../../components/ui/DataTable";
+import { FilterBar } from "../../components/ui/FilterBar";
+import { StatusBadge } from "../../components/ui/StatusBadge";
 import { DetailDrawer } from "../../components/admin/DetailDrawer";
 interface Assignment {
   id: number;
