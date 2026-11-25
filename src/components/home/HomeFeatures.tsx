@@ -48,7 +48,7 @@ export const HomeFeatures: React.FC = () => {
               <div className="flex items-center gap-2 text-lp-ai text-xs font-bold uppercase tracking-wider">
                 <CircleDot size={12} />
                 {t("ui.aiSuggestion")}</div>
-              <div className="font-mono font-bold text-lp-ai">4 / 5</div>
+              <bdi dir="ltr" className="font-mono font-bold text-lp-ai">4 / 5</bdi>
             </div>
             <p className="text-sm text-lp-ai">
               {t("ui.accurateDistinctionButLacksACodeExample")}</p>
