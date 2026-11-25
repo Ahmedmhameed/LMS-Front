@@ -145,7 +145,7 @@ export const PublicCertificateVerify: React.FC = () => {
               <span>
                 {result.issued_at
                   ? formatDate(new Date(result.issued_at))
-                  : "N/A"}
+                  : t("shared.notAvailable")}
               </span>
             </div>
             {result.status === "revoked" && (

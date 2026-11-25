@@ -29,7 +29,7 @@ export const GradebookTable: React.FC<GradebookTableProps> = ({ courseId, data, 
 
   const toggleReleaseMutation = useMutation({
     mutationFn: async (item: GradeItem) => {
-      if (!token) throw new Error('No token');
+      if (!token) throw new Error(t("shared.missingSession"));
       const endpoint = item.is_released ? `/grade-items/${item.id}/unrelease` : `/grade-items/${item.id}/release`;
       const res = await callApi('POST', endpoint, { token });
       if (res.error) throw new Error(res.error);

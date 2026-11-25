@@ -29,7 +29,7 @@ export const GradebookOverrideDialog: React.FC<GradebookOverrideDialogProps> = (
 
   const overrideMutation = useMutation({
     mutationFn: async () => {
-      if (!token) throw new Error('No token');
+      if (!token) throw new Error(t("shared.missingSession"));
       const res = await callApi('POST', `/grade-items/${overrideData.itemId}/override`, {
         token,
         body: {

@@ -1,3 +1,5 @@
+import { formatDateTime } from "../i18n/format";
+import { useTranslation } from "react-i18next";
 import React, { useEffect, useState, useRef } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { callApi } from '../api/client';
@@ -6,6 +8,7 @@ import { Bell, CheckCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export const NotificationBell: React.FC = () => {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const navigate = useNavigate();
 
@@ -70,7 +73,7 @@ export const NotificationBell: React.FC = () => {
       <button
         onClick={() => setIsOpen(prev => !prev)}
         className="relative p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition"
-        title="Notifications"
+        title={t("ui.notifications")}
       >
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
@@ -83,20 +86,20 @@ export const NotificationBell: React.FC = () => {
       {isOpen && (
         <div className="absolute end-0 mt-2 w-80 bg-surface rounded-xl border border-border shadow-2xl z-50 overflow-hidden text-xs">
           <div className="p-3 border-b border-border-subtle flex justify-between items-center bg-surface-elevated/50">
-            <span className="font-bold text-text">Notifications</span>
+            <span className="font-bold text-text">{t("ui.notifications")}</span>
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllRead}
                 className="text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 font-semibold"
               >
-                <CheckCheck className="w-3.5 h-3.5" /> Mark all read
+                <CheckCheck className="w-3.5 h-3.5" /> {t("ui.markAllRead")}
               </button>
             )}
           </div>
 
           <div className="max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
             {notifications.length === 0 ? (
-              <div className="p-6 text-center text-slate-400">No notifications</div>
+              <div className="p-6 text-center text-slate-400">{t("ui.noNotifications")}</div>
             ) : (
               notifications.map(n => {
                 const isUnread = !n.read_at;
@@ -116,7 +119,7 @@ export const NotificationBell: React.FC = () => {
                     )}
                     <p className="text-text leading-snug">{safeMessage}</p>
                     <span className="text-[10px] text-slate-400 mt-1 block">
-                      {new Date(n.created_at).toLocaleString()}
+                      {formatDateTime(new Date(n.created_at))}
                     </span>
                   </div>
                 );

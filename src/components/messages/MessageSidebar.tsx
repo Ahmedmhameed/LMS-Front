@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React from 'react';
 import type { Conversation, User } from '../../types';
 
@@ -16,13 +17,14 @@ export const MessageSidebar: React.FC<MessageSidebarProps> = ({
   onSelectConversation,
   currentUser,
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="w-1/3 border-e border-slate-100 dark:border-border overflow-y-auto p-3 space-y-2 bg-slate-50/50 dark:bg-surface-active/20">
       {loading ? (
-        <div className="p-4 text-center text-xs text-slate-400 dark:text-muted">Loading messages...</div>
+        <div className="p-4 text-center text-xs text-slate-400 dark:text-muted">{t("ui.loadingMessages")}</div>
       ) : conversations.length === 0 ? (
         <div className="p-6 text-center text-xs text-muted">
-          No active messages yet. Start a conversation with a teacher or student.
+          {t("ui.noActiveMessagesYetStartAConversation")}
         </div>
       ) : (
         conversations.map(conv => {
@@ -46,10 +48,10 @@ export const MessageSidebar: React.FC<MessageSidebarProps> = ({
 
               <div className="flex-1 min-w-0">
                 <div className="font-semibold text-xs text-text truncate">
-                  {other?.name || conv.title || 'Academic Conversation'}
+                  {other?.name || conv.title || t("ui.academicConversation")}
                 </div>
                 <div className="text-[11px] text-muted truncate">
-                  {conv.messages?.[0]?.body || 'Click to view conversation'}
+                  {conv.messages?.[0]?.body || t("ui.clickToViewConversation")}
                 </div>
               </div>
             </button>

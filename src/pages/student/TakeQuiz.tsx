@@ -56,7 +56,7 @@ export const TakeQuiz: React.FC = () => {
 
   const submitMut = useMutation({
     mutationFn: async () => {
-      if (!attempt) throw new Error('No active attempt');
+      if (!attempt) throw new Error(t("student.noAttempt"));
       const res = await callApi('POST', `/quiz-attempts/${attempt.id}/submit`, { token: token! });
       if (res.error) throw new Error(res.error);
       return res.data as QuizAttempt;
@@ -128,7 +128,7 @@ export const TakeQuiz: React.FC = () => {
 
   const saveAnswerMut = useMutation({
     mutationFn: async ({ questionId, option, text }: { questionId: number; option?: string; text?: string }) => {
-      if (!attempt || attempt.status !== 'in_progress') throw new Error('Cannot save');
+      if (!attempt || attempt.status !== 'in_progress') throw new Error(t("student.cannotSave"));
       const res = await callApi(
         'PUT',
         `/quiz-attempts/${attempt.id}/answers/${questionId}`,

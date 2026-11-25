@@ -20,7 +20,7 @@ export const GradeCategoryDialog: React.FC<GradeCategoryDialogProps> = ({ course
 
   const createCategoryMutation = useMutation({
     mutationFn: async () => {
-      if (!courseId || !token || !categoryTitle.trim()) throw new Error('Missing data');
+      if (!courseId || !token || !categoryTitle.trim()) throw new Error(t("shared.missingData"));
       const res = await callApi('POST', `/courses/${courseId}/grade-categories`, {
         token,
         body: {

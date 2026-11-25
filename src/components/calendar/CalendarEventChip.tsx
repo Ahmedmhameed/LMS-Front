@@ -1,3 +1,4 @@
+import { formatTime } from "../../i18n/format";
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { CalendarEvent } from '../../types';
@@ -41,7 +42,7 @@ export const CalendarEventChip: React.FC<CalendarEventChipProps> = ({ event }) =
     event.event_type === 'quiz_due' || event.event_type === 'quiz_start' ? Clock :
     event.event_type === 'announcement' ? Megaphone : CheckCircle2;
 
-  const timeString = eventDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+  const timeString = formatTime(eventDate, { hour: '2-digit', minute: '2-digit' });
 
   return (
     <Link

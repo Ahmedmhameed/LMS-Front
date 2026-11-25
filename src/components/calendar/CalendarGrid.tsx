@@ -1,3 +1,5 @@
+import { useTranslation } from "react-i18next";
+import { formatDate, formatNumber } from "../../i18n/format";
 import React from 'react';
 import type { CalendarEvent } from '../../types';
 import type { CalendarDayInfo } from '../../lib/calendar/calendarGrid';
@@ -10,7 +12,7 @@ interface CalendarGridProps {
   onSelectDate: (date: Date) => void;
 }
 
-const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const WEEKDAY_DATES = Array.from({ length: 7 }, (_, day) => new Date(2024, 0, day + 7));
 
 export const CalendarGrid: React.FC<CalendarGridProps> = ({
   days,
@@ -18,13 +20,14 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
   selectedDate,
   onSelectDate,
 }) => {
+  const { t } = useTranslation();
   return (
     <div className="bg-surface rounded-xl border border-border overflow-hidden shadow-sm">
       {/* Weekday Headers */}
       <div className="grid grid-cols-7 border-b border-border bg-slate-50 dark:bg-surface-elevated">
-        {WEEKDAYS.map((day) => (
-          <div key={day} className="py-3 text-center text-xs font-semibold text-muted uppercase tracking-wider">
-            {day}
+        {WEEKDAY_DATES.map((day) => (
+          <div key={day.getDay()} className="py-3 text-center text-xs font-semibold text-muted uppercase tracking-wider">
+            {formatDate(day, { weekday: "short" })}
           </div>
         ))}
       </div>
@@ -51,7 +54,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
             <div
               key={dayInfo.dateString + '-' + index}
               onClick={() => onSelectDate(dayInfo.date)}
-              className={`min-h-[80px] sm:min-h-[120px] p-1 sm:p-2 border-b border-r border-slate-100 dark:border-border transition-colors cursor-pointer sm:cursor-default flex flex-col focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 ${
+              className={`min-h-[80px] sm:min-h-[120px] p-1 sm:p-2 border-b border-e border-slate-100 dark:border-border transition-colors cursor-pointer sm:cursor-default flex flex-col focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 ${
                 !dayInfo.isCurrentMonth ? 'bg-slate-50/50 dark:bg-surface-active/30' : 'bg-surface hover:bg-surface-hover'
               } ${isSelected ? 'ring-2 ring-inset ring-indigo-500 dark:ring-indigo-400 bg-indigo-50/30 dark:bg-indigo-500/10' : ''}`}
               role="button"
@@ -62,7 +65,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                   onSelectDate(dayInfo.date);
                 }
               }}
-              aria-label={`${dayInfo.date.toDateString()}, ${dayEvents.length} events`}
+              aria-label={t("communication.dayLabel", { date: formatDate(dayInfo.date, { dateStyle: "full" }), total: formatNumber(dayEvents.length) })}
             >
               <div className="flex justify-between items-start mb-1">
                 <span
@@ -74,7 +77,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                       : 'text-secondary'
                   }`}
                 >
-                  {dayInfo.date.getDate()}
+                  {formatNumber(dayInfo.date.getDate())}
                 </span>
                 
                 {/* Mobile event indicator dots */}
@@ -83,7 +86,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                     {dayEvents.slice(0, 3).map((_, i) => (
                       <div key={i} className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
                     ))}
-                    {dayEvents.length > 3 && <span className="text-[8px] text-slate-400 font-bold leading-none ml-0.5">+{dayEvents.length - 3}</span>}
+                    {dayEvents.length > 3 && <span className="text-[8px] text-slate-400 font-bold leading-none ms-0.5">+{dayEvents.length - 3}</span>}
                   </div>
                 )}
               </div>

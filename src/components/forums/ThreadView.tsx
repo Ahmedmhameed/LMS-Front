@@ -44,7 +44,7 @@ export const ThreadView: React.FC<ThreadViewProps> = ({
 
   const replyMut = useMutation({
     mutationFn: async () => {
-      if (!token || !thread || !replyBody.trim()) throw new Error('Missing data');
+      if (!token || !thread || !replyBody.trim()) throw new Error(t("shared.missingData"));
       const res = await callApi('POST', `/threads/${thread.id}/posts`, {
         token,
         body: { body: replyBody },

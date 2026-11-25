@@ -49,7 +49,7 @@ export function TakeAssignment() {
     mutationFn: async (id: number) => {
       const res = await callApi('POST', `/assignments/${id}/submissions`, { token });
       if (res.error || !res.data) {
-        throw new Error(res.error || 'Failed to initialize exam session.');
+        throw new Error(res.error || t("student.sessionFailure"));
       }
       return res;
     },
@@ -101,7 +101,7 @@ export function TakeAssignment() {
     queryFn: async () => {
       const res = await callApi('GET', `/assignments/${assignmentId}`, { token });
       if (res.error || !res.data) {
-        throw new Error(res.error || 'Failed to load assignment details.');
+        throw new Error(res.error || t("student.assignmentFailure"));
       }
       return res;
     },
@@ -238,7 +238,7 @@ export function TakeAssignment() {
   const answeredCount = Object.values(answers).filter(a => a?.answer_text || a?.selected_option).length;
 
   if (!assignment || !submissionId || createError || assignmentQueryError) {
-    const displayErr = createError || (assignmentQueryError as Error | undefined)?.message || 'Failed to initialize exam session.';
+    const displayErr = createError || (assignmentQueryError as Error | undefined)?.message || t("student.sessionFailure");
     return (
       <div className="max-w-xl mx-auto font-sans pt-8">
         <Panel variant="bordered" className="p-8 text-center space-y-4">

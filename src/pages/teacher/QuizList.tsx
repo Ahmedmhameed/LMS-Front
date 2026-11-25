@@ -56,7 +56,7 @@ export const QuizList: React.FC = () => {
 
   const createQuizMut = useMutation({
     mutationFn: async () => {
-      if (!courseId || !token || !title.trim()) throw new Error('Missing data');
+      if (!courseId || !token || !title.trim()) throw new Error(t("shared.missingData"));
       const res = await callApi('POST', `/courses/${courseId}/quizzes`, {
         token,
         body: {
@@ -99,7 +99,7 @@ export const QuizList: React.FC = () => {
 
   const attachMut = useMutation({
     mutationFn: async () => {
-      if (!attachQuizId || !selectedQuestionId || !token) throw new Error('Missing data');
+      if (!attachQuizId || !selectedQuestionId || !token) throw new Error(t("shared.missingData"));
       const res = await callApi('POST', `/quizzes/${attachQuizId}/questions`, {
         token,
         body: { question_id: selectedQuestionId },

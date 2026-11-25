@@ -31,7 +31,7 @@ export function StudentCourses() {
   const handleEnrollSuccess = (courseName: string) => {
     queryClient.invalidateQueries({ queryKey: studentCoursesKey() });
     queryClient.invalidateQueries({ queryKey: studentCourseCatalogKey() });
-    toast.success(`Successfully enrolled in ${courseName}!`);
+    toast.success(t("student.enrolledIn", { courseName }));
   };
 
   return (

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from 'react';
 import { Send, ShieldAlert } from 'lucide-react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -10,6 +11,7 @@ interface MessageComposerProps {
 }
 
 export const MessageComposer: React.FC<MessageComposerProps> = ({ conversationId }) => {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [newMessageBody, setNewMessageBody] = useState('');
@@ -17,16 +19,16 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({ conversationId
 
   const sendMsgMut = useMutation({
     mutationFn: async () => {
-      if (!token || !conversationId || !newMessageBody.trim()) throw new Error('Missing data');
+      if (!token || !conversationId || !newMessageBody.trim()) throw new Error(t("communication.missingData"));
       const res = await callApi('POST', `/conversations/${conversationId}/messages`, {
         token,
         body: { body: newMessageBody },
       });
       if (res.status === 403) {
         setIsBlockedState(true);
-        throw new Error(res.message || "You can't send messages to this user because messaging is blocked.");
+        throw new Error(res.message || t("communication.blocked"));
       }
-      if (res.status === 429) throw new Error('You are sending messages too quickly. Please wait a moment.');
+      if (res.status === 429) throw new Error(t("communication.rateLimit"));
       if (res.error) throw new Error(res.error);
       return res;
     },
@@ -48,7 +50,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({ conversationId
   if (isBlockedState) {
     return (
       <div className="p-4 border-t border-slate-100 dark:border-border text-center text-xs font-medium text-red-600 dark:text-red-400 bg-red-50/50 dark:bg-red-950/20 rounded-b-2xl flex items-center justify-center gap-2">
-        <ShieldAlert className="w-4 h-4" /> Messaging between these users is blocked.
+        <ShieldAlert className="w-4 h-4" /> {t("ui.messagingBetweenTheseUsersIsBlocked")}
       </div>
     );
   }
@@ -60,8 +62,8 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({ conversationId
         required
         value={newMessageBody}
         onChange={e => setNewMessageBody(e.target.value)}
-        placeholder="Type an academic message..."
-        aria-label="Message text input"
+        placeholder={t("ui.typeAnAcademicMessage")}
+        aria-label={t("ui.messageTextInput")}
         className="flex-1 p-2.5 border border-slate-300 dark:border-border rounded-xl text-xs text-text bg-surface-active focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
       />
       <button
@@ -69,7 +71,7 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({ conversationId
         disabled={sendMsgMut.isPending || !newMessageBody.trim()}
         className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 disabled:opacity-50 transition"
       >
-        <Send className="w-3.5 h-3.5" /> Send
+        <Send className="w-3.5 h-3.5" /> {t("ui.send")}
       </button>
     </form>
   );

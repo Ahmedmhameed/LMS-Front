@@ -21,7 +21,7 @@ export const CreateThreadDialog: React.FC<CreateThreadDialogProps> = ({ courseId
 
   const createThreadMut = useMutation({
     mutationFn: async () => {
-      if (!token || !forumId || !threadTitle.trim() || !threadBody.trim()) throw new Error('Missing data');
+      if (!token || !forumId || !threadTitle.trim() || !threadBody.trim()) throw new Error(t("shared.missingData"));
       const res = await callApi('POST', `/forums/${forumId}/threads`, {
         token,
         body: { title: threadTitle, body: threadBody },

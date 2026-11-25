@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { lazy, Suspense } from "react";
 import { Routes, Route, Navigate, Outlet, useParams } from "react-router-dom";
 import { ProtectedRoute } from "./routes/ProtectedRoute";
@@ -182,8 +183,9 @@ export default function App() {
 }
 
 function DeferredRoute() {
+  const { t } = useTranslation();
   return (
-    <Suspense fallback={<div role="status"><LoadingState message="Loading page..." /></div>}>
+    <Suspense fallback={<div role="status"><LoadingState message={t("shared.loadingPage")} /></div>}>
       <Outlet />
     </Suspense>
   );

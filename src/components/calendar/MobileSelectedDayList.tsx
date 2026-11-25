@@ -1,3 +1,5 @@
+import { formatDate, formatTime } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import React from 'react';
 import { Link } from 'react-router-dom';
 import type { CalendarEvent } from '../../types';
@@ -10,10 +12,11 @@ interface MobileSelectedDayListProps {
 }
 
 export const MobileSelectedDayList: React.FC<MobileSelectedDayListProps> = ({ date, events }) => {
+  const { t } = useTranslation();
   if (events.length === 0) {
     return (
       <div className="p-6 text-center bg-surface rounded-xl border border-dashed border-slate-300 dark:border-border mt-4">
-        <p className="text-muted text-sm">No events on {date.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}.</p>
+        <p className="text-muted text-sm">{t("communication.noEventsOn", { date: formatDate(date, { month: "long", day: "numeric" }) })}</p>
       </div>
     );
   }
@@ -21,7 +24,7 @@ export const MobileSelectedDayList: React.FC<MobileSelectedDayListProps> = ({ da
   return (
     <div className="mt-4 space-y-3">
       <h3 className="font-bold text-text text-lg px-1">
-        Events for {date.toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}
+        {t("communication.eventsOn", { date: formatDate(date, { month: "long", day: "numeric" }) })}
       </h3>
       <div className="space-y-3">
         {events.map((evt) => {
@@ -60,7 +63,7 @@ export const MobileSelectedDayList: React.FC<MobileSelectedDayListProps> = ({ da
                 </div>
                 <div className="text-xs font-mono text-muted flex items-center gap-1">
                   <Clock className="w-3 h-3" />
-                  <span>{eventDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+                  <span>{formatTime(eventDate, { hour: '2-digit', minute: '2-digit' })}</span>
                 </div>
               </div>
               <h4 className="font-bold text-text">{evt.title}</h4>

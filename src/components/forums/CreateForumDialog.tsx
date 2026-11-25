@@ -19,7 +19,7 @@ export const CreateForumDialog: React.FC<CreateForumDialogProps> = ({ courseId, 
 
   const createForumMut = useMutation({
     mutationFn: async () => {
-      if (!token || !forumTitle.trim()) throw new Error('Missing data');
+      if (!token || !forumTitle.trim()) throw new Error(t("shared.missingData"));
       const res = await callApi('POST', `/courses/${courseId}/forums`, {
         token,
         body: { title: forumTitle, description: forumDesc },

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAuth } from '../context/AuthContext';
@@ -12,6 +13,7 @@ import { CalendarGrid } from '../components/calendar/CalendarGrid';
 import { MobileSelectedDayList } from '../components/calendar/MobileSelectedDayList';
 
 export const CalendarPage: React.FC = () => {
+  const { t } = useTranslation();
   const { token, user } = useAuth();
   const isTeacher = user?.roles?.includes('teacher') || user?.roles?.includes('admin');
   const queryClient = useQueryClient();
@@ -67,7 +69,7 @@ export const CalendarPage: React.FC = () => {
 
   const createEventMut = useMutation({
     mutationFn: async () => {
-      if (!token || !activeCourseId || !title.trim() || !startsAt) throw new Error('Missing data');
+      if (!token || !activeCourseId || !title.trim() || !startsAt) throw new Error(t("communication.missingData"));
       const res = await callApi('POST', `/courses/${activeCourseId}/events`, {
         token,
         body: { title, description, starts_at: startsAt },
@@ -80,7 +82,7 @@ export const CalendarPage: React.FC = () => {
       setShowModal(false);
       setTitle('');
       setDescription('');
-      toast.success('Event added to calendar');
+      toast.success(t("ui.eventAddedToCalendar"));
     },
     onError: (err: Error) => toast.error(err.message),
   });
@@ -137,15 +139,15 @@ export const CalendarPage: React.FC = () => {
       {/* Page Header (moved button to header slightly) */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-text">Academic Calendar</h1>
-          <p className="text-sm text-muted mt-0.5">Manage your deadlines and events.</p>
+          <h1 className="text-2xl font-bold text-text">{t("ui.academicCalendar")}</h1>
+          <p className="text-sm text-muted mt-0.5">{t("ui.manageYourDeadlinesAndEvents")}</p>
         </div>
         {isTeacher && (
           <button
             onClick={() => setShowModal(true)}
             className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold flex items-center gap-1.5 transition shadow-sm"
           >
-            <Plus className="w-4 h-4" /> Add Event
+            <Plus className="w-4 h-4" /> {t("ui.addEvent")}
           </button>
         )}
       </div>
@@ -181,39 +183,39 @@ export const CalendarPage: React.FC = () => {
       {showModal && (
         <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
           <form onSubmit={handleCreateEvent} className="bg-surface-elevated rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 border dark:border-border">
-            <h3 className="text-xl font-bold text-text">Add Custom Course Event</h3>
+            <h3 className="text-xl font-bold text-text">{t("ui.addCustomCourseEvent")}</h3>
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-semibold text-secondary block mb-1">Target Course</label>
+                <label className="text-xs font-semibold text-secondary block mb-1">{t("ui.targetCourse")}</label>
                 <select
                   value={activeCourseId}
                   onChange={e => setCourseId(e.target.value)}
                   className="w-full p-2.5 border border-slate-300 dark:border-border rounded-lg text-sm bg-surface-active dark:text-text"
                 >
-                  <option value="" disabled>Select a course...</option>
+                  <option value="" disabled>{t("ui.selectACourse2")}</option>
                   {teacherCourses.map(c => (
                     <option key={c.id} value={c.id}>
-                      {c.name} (ID: {c.id})
+                      {c.name} {t("ui.id2") + " "}{c.id})
                     </option>
                   ))}
                 </select>
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-secondary block mb-1">Event Title</label>
+                <label className="text-xs font-semibold text-secondary block mb-1">{t("ui.eventTitle")}</label>
                 <input
                   type="text"
                   required
                   value={title}
                   onChange={e => setTitle(e.target.value)}
-                  placeholder="e.g. Live Q&A Webinar"
+                  placeholder={t("ui.eGLiveQAWebinar")}
                   className="w-full p-2.5 border border-slate-300 dark:border-border rounded-lg text-sm bg-surface-active dark:text-text placeholder-slate-400 dark:placeholder-slate-500"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-secondary block mb-1">Date & Time</label>
+                <label className="text-xs font-semibold text-secondary block mb-1">{t("ui.dateTime")}</label>
                 <input
                   type="datetime-local"
                   required
@@ -224,12 +226,12 @@ export const CalendarPage: React.FC = () => {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-secondary block mb-1">Description</label>
+                <label className="text-xs font-semibold text-secondary block mb-1">{t("ui.description")}</label>
                 <textarea
                   rows={3}
                   value={description}
                   onChange={e => setDescription(e.target.value)}
-                  placeholder="Event details..."
+                  placeholder={t("ui.eventDetails")}
                   className="w-full p-2.5 border border-slate-300 dark:border-border rounded-lg text-sm bg-surface-active dark:text-text placeholder-slate-400 dark:placeholder-slate-500"
                 />
               </div>
@@ -241,14 +243,14 @@ export const CalendarPage: React.FC = () => {
                 onClick={() => setShowModal(false)}
                 className="px-4 py-2 border border-slate-300 dark:border-border text-slate-600 dark:text-slate-300 rounded-lg text-xs font-medium hover:bg-surface-hover"
               >
-                Cancel
+                {t("ui.cancel")}
               </button>
               <button
                 type="submit"
                 disabled={createEventMut.isPending}
                 className="px-5 py-2 bg-indigo-600 text-white rounded-lg text-xs font-medium hover:bg-indigo-700 disabled:opacity-50"
               >
-                {createEventMut.isPending ? 'Saving...' : 'Add Event'}
+                {createEventMut.isPending ? t("ui.saving") : t("ui.addEvent")}
               </button>
             </div>
           </form>

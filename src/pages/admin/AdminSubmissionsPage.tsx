@@ -154,7 +154,7 @@ export function AdminSubmissionsPage() {
                 </div>
                 <div>
                   <span className="block text-xs text-muted mb-1">{t("ui.submittedAt")}</span>
-                  <p className="text-sm text-text">{selectedItem.submitted_at ? formatDateTime(new Date(selectedItem.submitted_at)) : "N/A"}</p>
+                  <p className="text-sm text-text">{selectedItem.submitted_at ? formatDateTime(new Date(selectedItem.submitted_at)) : t("shared.notAvailable")}</p>
                 </div>
               </div>
             </div>

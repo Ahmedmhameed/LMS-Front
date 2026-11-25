@@ -67,7 +67,7 @@ export function EnrollmentManager({ courseId, courseName }: EnrollmentManagerPro
   const handleRemove = async (userId: number) => {
     const ok = await confirm({
       title: t("ui.removeStudent"),
-      message: `Are you sure you want to remove Student #${userId} from this course?`,
+      message: t("shared.confirmStudentRemoval", { id: userId }),
       confirmLabel: t("ui.removeStudent"),
       danger: true,
     });
