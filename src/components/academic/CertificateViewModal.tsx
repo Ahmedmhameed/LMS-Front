@@ -1,6 +1,9 @@
 import { formatDate } from "../../i18n/format";
 import { useTranslation } from "react-i18next";
-import React from "react";
+import React, { useState } from "react";
+import { fetchApiDownload } from "../../api/client";
+import { useAuth } from "../../context/AuthContext";
+import { Button } from "../ui/Button";
 import type { Certificate } from "../../types";
 
 interface CertificateViewModalProps {
@@ -15,7 +18,35 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({
   onClose,
 }) => {
   const { t } = useTranslation();
+  const { token } = useAuth();
+  const [downloading, setDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState(false);
   if (!isOpen) return null;
+
+  async function downloadCertificate() {
+    if (!token || certificate.status !== "active") return;
+    setDownloading(true);
+    setDownloadError(false);
+    try {
+      const response = await fetchApiDownload(`/certificates/${certificate.id}/download`, token);
+      if (!response.ok) throw new Error("Certificate download request failed");
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Certificate-${certificate.certificate_number || certificate.id}.pdf`;
+      document.body.append(link);
+      try {
+        link.click();
+      } finally {
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1_000);
+      }
+    } catch {
+      setDownloadError(true);
+    } finally {
+      setDownloading(false);
+    }
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-in fade-in duration-200">
@@ -119,29 +150,16 @@ export const CertificateViewModal: React.FC<CertificateViewModalProps> = ({
             </div>
           </div>
 
+          {downloadError && <p role="alert" className="text-sm text-red-400">{t("certificates.downloadError")}</p>}
           {/* Action buttons */}
           <div className="flex items-center justify-end gap-3 pt-2">
-            <a
-              href={certificate.download_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-semibold rounded-xl text-sm transition-all shadow-lg shadow-amber-500/10 flex items-center gap-2"
+            <Button
+              disabled={!token || certificate.status !== "active"}
+              isLoading={downloading}
+              onClick={() => void downloadCertificate()}
             >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-                />
-              </svg>
               {t("ui.downloadPdfCertificate")}
-            </a>
+            </Button>
             <button
               onClick={onClose}
               className="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-medium rounded-xl transition-colors"

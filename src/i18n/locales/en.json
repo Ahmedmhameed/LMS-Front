@@ -948,6 +948,15 @@
     "unblockFailed": "Failed to unblock user: {{message}}"
   },
   "certificates": {
+    "mine": "My Certificates",
+    "mineDescription": "View and download your course certificates.",
+    "loading": "Loading your certificates…",
+    "listError": "Unable to load your certificates",
+    "empty": "No certificates yet",
+    "emptyDescription": "Course certificates will appear here after they are issued.",
+    "open": "Open certificate",
+    "active": "Active",
+    "downloadError": "Unable to download the certificate. Try again.",
     "notFound": "Certificate not found or invalid certificate number.",
     "checkNumber": "Check the certificate number and try again.",
     "verificationError": "Unable to verify certificate",

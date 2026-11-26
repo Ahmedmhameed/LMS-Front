@@ -2,6 +2,7 @@ import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
 import {
+  Award,
   GraduationCap,
   Users,
   ShieldAlert,
@@ -56,6 +57,12 @@ const mainNavItems = [
     label: "ui.submissions",
     icon: GraduationCap,
     roles: ["student", "teacher", "admin"] as Role[],
+  },
+  {
+    to: "/certificates",
+    label: "certificates.mine",
+    icon: Award,
+    roles: ["student"] as Role[],
   },
   {
     to: "/ai-review",

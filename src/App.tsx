@@ -23,6 +23,9 @@ import { LessonViewer } from "./components/LessonViewer";
 const PublicCertificateVerify = lazy(() => import("./components/academic/PublicCertificateVerify").then((module) => ({
   default: module.PublicCertificateVerify,
 })));
+const StudentCertificates = lazy(() => import("./pages/student/StudentCertificates").then((module) => ({
+  default: module.StudentCertificates,
+})));
 const StudentSubmissions = lazy(() => import("./pages/student/StudentSubmissions").then((module) => ({
   default: module.StudentSubmissions,
 })));
@@ -151,6 +154,14 @@ export default function App() {
               }
             />
             <Route path="submissions" element={<SubmissionListPage />} />
+            <Route
+              path="certificates"
+              element={
+                <ProtectedRoute allowedRoles={["student"]}>
+                  <StudentCertificates />
+                </ProtectedRoute>
+              }
+            />
             <Route
               path="ai-review"
               element={
