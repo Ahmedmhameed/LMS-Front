@@ -1,51 +1,78 @@
-import { render, screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { http, HttpResponse } from "msw";
-import { describe, expect, it, vi } from "vitest";
-import { PublicCertificateVerify } from "../../src/components/academic/PublicCertificateVerify";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { formatDate } from "../../src/i18n/format";
+import { safeStorage } from "../../src/lib/safeStorage";
+import { certificate, publicCertificateHandler } from "../mocks/certificates";
 import { API_BASE } from "../mocks/handlers";
+import { renderCertificateApp } from "../mocks/renderCertificateApp";
 import { server } from "../mocks/server";
 
-async function verify(number: string) {
-  render(<PublicCertificateVerify />);
-  const user = userEvent.setup();
-  await user.type(screen.getByPlaceholderText(/CERT-2026/), number);
-  await user.click(screen.getByRole("button", { name: "Verify Certificate" }));
-}
+const navigationWait = { timeout: 8_000 };
 
 describe("PublicCertificateVerify", () => {
-  const verifyEndpoint = `${API_BASE}/certificates/:certificateNumber/verify`;
+  afterEach(() => safeStorage.removeItem("LMS_token"));
 
-  it("verifies a valid certificate through the public endpoint without a token", async () => {
-    const receivedRequest = vi.fn();
-    server.use(http.get(verifyEndpoint, ({ params, request }) => {
-      receivedRequest(params.certificateNumber, request.headers.get("Authorization"));
-      return HttpResponse.json({
-        is_valid: true,
-        certificate_number: "CERT-2026+ABC",
-        student_name: "Test Learner",
-        course_name: "Intro to Computing",
-        status: "active",
-      });
-    }));
+  it("opens a valid verification link without authentication and displays the four public fields", { timeout: 12_000 }, async () => {
+    const observe = vi.fn();
+    server.use(publicCertificateHandler(observe));
+    const path = `/verify/${encodeURIComponent(certificate.certificate_number)}`;
+    const user = userEvent.setup();
+    renderCertificateApp(path);
 
-    await verify(" CERT-2026+ABC ");
-
-    expect(await screen.findByText("Valid Certificate", { exact: true })).toBeInTheDocument();
-    expect(screen.getByText("Test Learner")).toBeInTheDocument();
-    expect(screen.getByText("Intro to Computing")).toBeInTheDocument();
-    expect(receivedRequest).toHaveBeenCalledWith("CERT-2026+ABC", null);
+    const status = await screen.findByText("Valid Certificate", {}, navigationWait);
+    const result = within(status.closest("dl")!);
+    expect(result.getByText(certificate.student_name)).toBeInTheDocument();
+    expect(result.getByText(certificate.course_name)).toBeInTheDocument();
+    expect(result.getByText(formatDate(new Date(certificate.issued_at)))).toBeInTheDocument();
+    expect(result.getByText("Valid Certificate")).toBeInTheDocument();
+    expect(result.queryByText(certificate.certificate_number)).not.toBeInTheDocument();
+    const shareUrl = new URL(path, window.location.origin).href;
+    expect(screen.getByLabelText("Verification link")).toHaveValue(shareUrl);
+    await user.click(screen.getByRole("button", { name: "Copy link" }));
+    expect(await navigator.clipboard.readText()).toBe(shareUrl);
+    expect(screen.getByRole("status")).toHaveTextContent("Link copied.");
+    expect(observe).toHaveBeenCalledWith(certificate.certificate_number, null);
   });
 
-  it("shows the not-found message for an unknown certificate number", async () => {
-    const message = "Certificate not found or invalid certificate number.";
-    server.use(http.get(verifyEndpoint, () => {
-      return HttpResponse.json({ is_valid: false, message }, { status: 404 });
-    }));
+  it("does not send the auth token after searching by certificate number", { timeout: 12_000 }, async () => {
+    const observe = vi.fn();
+    const existingSession = "student-token";
+    safeStorage.setItem("LMS_token", existingSession);
+    server.use(publicCertificateHandler(observe), http.get(`${API_BASE}/auth/me`, () =>
+      HttpResponse.json({ data: { id: 1, roles: ["student"] } }),
+    ));
+    const user = userEvent.setup();
+    renderCertificateApp("/verify");
 
-    await verify("CERT-2026-UNKNOWN");
+    await user.type(await screen.findByLabelText("Certificate Number", {}, navigationWait), ` ${certificate.certificate_number} `);
+    await user.click(screen.getByRole("button", { name: "Verify Certificate" }));
+    expect(await screen.findByText("Valid Certificate", {}, navigationWait)).toBeInTheDocument();
+    expect(observe).toHaveBeenCalledWith(certificate.certificate_number, null);
+  });
 
-    expect(await screen.findByText(message)).toBeInTheDocument();
-    expect(screen.queryByText("Valid Certificate", { exact: true })).not.toBeInTheDocument();
+  it("shows a not-found state for 404", { timeout: 12_000 }, async () => {
+    server.use(publicCertificateHandler());
+    renderCertificateApp("/verify/CERT-2026-UNKNOWN");
+
+    expect(await screen.findByText("Certificate not found or invalid certificate number.", {}, navigationWait)).toBeInTheDocument();
+    expect(screen.queryByText("Valid Certificate")).not.toBeInTheDocument();
+  });
+
+  it("shows a revoked status without exposing the staff note", { timeout: 12_000 }, async () => {
+    server.use(publicCertificateHandler());
+    renderCertificateApp("/verify/CERT-2026-REVOKED");
+
+    expect(await screen.findByText("Revoked Certificate", {}, navigationWait)).toBeInTheDocument();
+    expect(screen.queryByText("Staff note")).not.toBeInTheDocument();
+  });
+
+  it("distinguishes a server error from a missing certificate", { timeout: 12_000 }, async () => {
+    server.use(publicCertificateHandler());
+    renderCertificateApp("/verify/CERT-2026-ERROR");
+
+    expect(await screen.findByRole("alert", {}, navigationWait)).toHaveTextContent("Unable to verify certificate");
+    expect(screen.queryByText("Certificate not found or invalid certificate number.")).not.toBeInTheDocument();
   });
 });
