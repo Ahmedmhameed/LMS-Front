@@ -103,7 +103,7 @@ function CertificateLookup({ certificateNumber }: { certificateNumber: string })
             />
           </div>
         )}
-        {data === null && (
+        {data === null && !isError && (
           <EmptyState
             title={t("certificates.notFound")}
             message={t("certificates.checkNumber")}

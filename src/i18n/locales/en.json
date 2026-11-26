@@ -948,6 +948,7 @@
     "unblockFailed": "Failed to unblock user: {{message}}"
   },
   "certificates": {
+    "openVerification": "Open public verification",
     "mine": "My Certificates",
     "mineDescription": "View and download your course certificates.",
     "loading": "Loading your certificates…",

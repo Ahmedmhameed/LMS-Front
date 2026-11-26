@@ -948,6 +948,7 @@
     "unblockFailed": "تعذّر إلغاء حظر المستخدم: {{message}}"
   },
   "certificates": {
+    "openVerification": "فتح صفحة التحقق العامة",
     "mine": "شهاداتي",
     "mineDescription": "اعرض شهادات مقرراتك ونزّلها.",
     "loading": "جارٍ تحميل شهاداتك…",

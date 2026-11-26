@@ -576,7 +576,7 @@ export interface Certificate {
   completion_id: number;
   student_name: string;
   course_name: string;
-  issued_at: string;
+  issued_at: string | null;
   status: 'active' | 'revoked';
   revoked_at: string | null;
   revocation_reason: string | null;
