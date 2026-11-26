@@ -25,10 +25,48 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+it("searches by name or email and sends both email verification filter values", async () => {
+  const received = vi.fn();
+  safeStorage.setItem("LMS_token", "admin-token");
+  server.use(
+    http.get(`${API_BASE}/auth/me`, () => HttpResponse.json({ data: { id: 1, name: "Admin", roles: ["admin"] } })),
+    http.get(`${API_BASE}/admin/users`, ({ request }) => {
+      received(Object.fromEntries(new URL(request.url).searchParams));
+      return HttpResponse.json({ data: [] });
+    }),
+  );
+
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  render(
+    <QueryClientProvider client={client}>
+      <AuthProvider>
+        <MemoryRouter initialEntries={["/admin/users?page=2"]}>
+          <AdminUsers />
+        </MemoryRouter>
+      </AuthProvider>
+    </QueryClientProvider>,
+  );
+
+  const search = screen.getByPlaceholderText("Search users by name or email...");
+  fireEvent.change(search, { target: { value: "Maya+School" } });
+  await waitFor(() => expect(received).toHaveBeenCalledWith({ page: "1", search: "Maya+School" }));
+
+  const status = screen.getByRole("combobox", { name: "All Statuses" });
+  for (const value of ["verified", "unverified"]) {
+    fireEvent.change(status, { target: { value } });
+    await waitFor(() => expect(received).toHaveBeenCalledWith({ page: "1", search: "Maya+School", status: value }));
+  }
+
+  received.mockClear();
+  fireEvent.click(screen.getByRole("button", { name: "Clear" }));
+  expect(search).toHaveValue("");
+  await waitFor(() => expect(received).toHaveBeenCalledWith({ page: "1" }));
+});
+
 it.each([
   {
-    resource: "users", Page: AdminUsers, query: "?role=teacher&status=verified&page=2",
-    filters: { role: "teacher", status: "verified" },
+    resource: "users", Page: AdminUsers, query: "?role=teacher&status=verified&search=Maya&page=2",
+    filters: { role: "teacher", status: "verified", search: "Maya" },
   },
   {
     resource: "activity-log", Page: AdminActivityLog, query: "",

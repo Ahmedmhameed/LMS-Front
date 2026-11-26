@@ -17,22 +17,23 @@ export interface FilterDef {
 export interface FilterBarProps {
   filters?: FilterDef[];
   searchPlaceholder?: string;
+  searchMaxLength?: number;
   showSearch?: boolean;
 }
 
-export function FilterBar({ filters = [], searchPlaceholder, showSearch = true }: FilterBarProps) {
+export function FilterBar({ filters = [], searchPlaceholder, searchMaxLength, showSearch = true }: FilterBarProps) {
   const { t } = useTranslation();
   const { getParam, setParam, clearParams } = useUrlState();
   const [searchTerm, setSearchTerm] = useState(() => getParam("search") ?? "");
   
   useEffect(() => {
-    if (!showSearch) return;
+    if (!showSearch || searchTerm === getParam("search")) return;
 
     const timer = setTimeout(() => {
       setParam("search", searchTerm || null);
     }, 300);
     return () => clearTimeout(timer);
-  }, [searchTerm, setParam, showSearch]);
+  }, [getParam, searchTerm, setParam, showSearch]);
 
   const hasActiveFilters = Boolean(
     (showSearch && searchTerm) || filters.some((f) => getParam(f.key))
@@ -46,6 +47,7 @@ export function FilterBar({ filters = [], searchPlaceholder, showSearch = true }
           <input
             type="text"
             value={searchTerm}
+            maxLength={searchMaxLength}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder={searchPlaceholder ?? t("admin.search")}
             className="w-full ps-9 pe-4 py-2 bg-canvas border border-border rounded-lg text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-text placeholder-muted"
@@ -66,6 +68,7 @@ export function FilterBar({ filters = [], searchPlaceholder, showSearch = true }
           return (
             <select
               key={filter.key}
+              aria-label={filter.label}
               value={activeValue}
               onChange={(e) => setParam(filter.key, e.target.value || null)}
               className={`shrink-0 bg-[position:right_0.5rem_center] rtl:bg-[position:left_0.5rem_center] py-2 ps-3 pe-8 rounded-lg text-sm font-medium border appearance-none bg-canvas transition-colors ${
@@ -90,7 +93,10 @@ export function FilterBar({ filters = [], searchPlaceholder, showSearch = true }
 
         {hasActiveFilters && (
           <button
-            onClick={() => clearParams()}
+            onClick={() => {
+              setSearchTerm("");
+              clearParams();
+            }}
             className="shrink-0 flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-muted hover:text-text hover:bg-surface-elevated rounded-lg transition-colors ms-auto"
           >
             <X className="w-4 h-4" />

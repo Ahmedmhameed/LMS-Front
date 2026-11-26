@@ -29,7 +29,7 @@ export function AdminUsers() {
   const queryParams = new URLSearchParams(searchParams);
   if (!queryParams.has("page")) queryParams.set("page", "1");
   const exportFilters = new URLSearchParams();
-  for (const key of ["role", "status"]) {
+  for (const key of ["role", "status", "search"]) {
     const value = queryParams.get(key);
     if (value) exportFilters.set(key, value);
   }
@@ -110,7 +110,7 @@ export function AdminUsers() {
         </div>
       </div>
       
-      <FilterBar filters={filters} showSearch={false} />
+      <FilterBar filters={filters} searchPlaceholder={t("ui.searchUsersByNameOrEmail")} searchMaxLength={100} />
       
       <DataTable<any>
         data={(res?.data as any[]) || []}
