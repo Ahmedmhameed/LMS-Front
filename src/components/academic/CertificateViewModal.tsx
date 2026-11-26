@@ -97,6 +97,12 @@ export function CertificateViewModal({
             </dd>
           </div>
         </dl>
+        {certificate.status === "revoked" && certificate.revocation_reason?.trim() && (
+          <div className="space-y-1 text-sm">
+            <p className="font-semibold text-muted">{t("certificates.studentRevocationReason")}</p>
+            <p className="break-words text-text" dir="auto">{certificate.revocation_reason}</p>
+          </div>
+        )}
         {certificate.certificate_number && (
           <Link
             to={`/verify/${encodeURIComponent(certificate.certificate_number)}`}

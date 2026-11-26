@@ -60,12 +60,21 @@ describe("PublicCertificateVerify", () => {
     expect(screen.queryByText("Valid Certificate")).not.toBeInTheDocument();
   });
 
-  it("shows a revoked status without exposing the staff note", { timeout: 12_000 }, async () => {
+  it("shows the revoked status with the public API response", { timeout: 12_000 }, async () => {
     server.use(publicCertificateHandler());
     renderCertificateApp("/verify/CERT-2026-REVOKED");
 
     expect(await screen.findByText("Revoked Certificate", {}, navigationWait)).toBeInTheDocument();
-    expect(screen.queryByText("Staff note")).not.toBeInTheDocument();
+  });
+
+  it("does not render a revocation reason from a legacy public API response", { timeout: 12_000 }, async () => {
+    const reason = "Private revocation detail";
+    server.use(publicCertificateHandler(undefined, reason));
+    const { container } = renderCertificateApp("/verify/CERT-2026-REVOKED");
+
+    expect(await screen.findByText("Revoked Certificate", {}, navigationWait)).toBeInTheDocument();
+    expect(container).not.toHaveTextContent(reason);
+    expect(container).not.toHaveTextContent("Revocation Reason");
   });
 
   it("distinguishes a server error from a missing certificate", { timeout: 12_000 }, async () => {

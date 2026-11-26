@@ -948,6 +948,7 @@
     "unblockFailed": "Failed to unblock user: {{message}}"
   },
   "certificates": {
+    "studentRevocationReason": "Revocation reason",
     "openVerification": "Open public verification",
     "mine": "My Certificates",
     "mineDescription": "View and download your course certificates.",

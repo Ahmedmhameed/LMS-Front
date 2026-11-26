@@ -61,6 +61,27 @@ describe("StudentCertificates", () => {
     expect(dialog.getByRole("link", { name: "Open public verification" })).toHaveAttribute("href", "/verify/CERT-2026%2BABC");
   });
 
+  it.each([
+    { status: "revoked", reason: "Private fixture reason", visible: true },
+    { status: "active", reason: "Private fixture reason", visible: false },
+    { status: "revoked", reason: "   ", visible: false },
+    { status: "revoked", reason: null, visible: false },
+  ] as const)("shows a reason only for revoked certificates with a non-blank reason ($status, $reason)", { timeout: 12_000 }, async ({ status, reason, visible }) => {
+    signInStudent([{ ...certificate, status, revocation_reason: reason }]);
+    const user = userEvent.setup();
+    renderCertificateApp("/certificates");
+
+    await user.click(await screen.findByRole("button", { name: "Open certificate" }, navigationWait));
+    const dialog = within(screen.getByRole("dialog"));
+    if (visible) {
+      expect(dialog.getByText("Revocation reason")).toBeInTheDocument();
+      expect(dialog.getByText(reason)).toBeInTheDocument();
+    } else {
+      expect(dialog.queryByText("Revocation reason")).not.toBeInTheDocument();
+      expect(dialog.queryByText("Private fixture reason")).not.toBeInTheDocument();
+    }
+  });
+
   it("downloads the PDF with the current bearer token and does not navigate to the API URL", { timeout: 12_000 }, async () => {
     signInStudent([certificate]);
     const downloadRequest = vi.fn();

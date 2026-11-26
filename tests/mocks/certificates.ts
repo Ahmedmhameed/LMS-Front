@@ -17,7 +17,10 @@ export const certificate = {
   verification_url: `${API_BASE}/certificates/CERT-2026%2BABC/verify`,
 } as const;
 
-export function publicCertificateHandler(observe?: (number: string, authorization: string | null) => void) {
+export function publicCertificateHandler(
+  observe?: (number: string, authorization: string | null) => void,
+  legacyRevocationReason?: string,
+) {
   return http.get(`${API_BASE}/certificates/:certificateNumber/verify`, ({ params, request }) => {
     const number = String(params.certificateNumber);
     observe?.(number, request.headers.get("Authorization"));
@@ -35,7 +38,7 @@ export function publicCertificateHandler(observe?: (number: string, authorizatio
       issued_at: certificate.issued_at,
       status: revoked ? "revoked" : "active",
       revoked_at: revoked ? "2026-06-13T12:00:00.000Z" : null,
-      revocation_reason: revoked ? "Staff note" : null,
+      ...(revoked && legacyRevocationReason ? { revocation_reason: legacyRevocationReason } : {}),
     });
   });
 }
