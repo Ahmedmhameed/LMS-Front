@@ -20,6 +20,9 @@ import { StudentGradebook } from "./pages/student/StudentGradebook";
 
 import { LessonViewer } from "./components/LessonViewer";
 
+const PublicCertificateVerify = lazy(() => import("./components/academic/PublicCertificateVerify").then((module) => ({
+  default: module.PublicCertificateVerify,
+})));
 const StudentSubmissions = lazy(() => import("./pages/student/StudentSubmissions").then((module) => ({
   default: module.StudentSubmissions,
 })));
@@ -94,6 +97,10 @@ export default function App() {
         <Route path="/login" element={<HomePage />} />
         <Route path="/register" element={<HomePage />} />
         <Route path="/" element={<HomePage />} />
+        <Route element={<DeferredRoute />}>
+          <Route path="/verify" element={<PublicCertificateVerify />} />
+          <Route path="/verify/:certificateNumber" element={<PublicCertificateVerify />} />
+        </Route>
 
         <Route
           element={

@@ -946,5 +946,15 @@
     "userUnblocked": "أُلغي حظر {{name}}.",
     "blockFailed": "تعذّر حظر المستخدم: {{message}}",
     "unblockFailed": "تعذّر إلغاء حظر المستخدم: {{message}}"
+  },
+  "certificates": {
+    "notFound": "الشهادة غير موجودة أو رقم الشهادة غير صالح.",
+    "checkNumber": "تحقق من رقم الشهادة وحاول مرة أخرى.",
+    "verificationError": "تعذّر التحقق من الشهادة",
+    "revoked": "شهادة ملغاة",
+    "shareLink": "رابط التحقق",
+    "copyLink": "نسخ الرابط",
+    "linkCopied": "نُسخ الرابط.",
+    "copyManually": "حدّد الرابط لنسخه يدويًا."
   }
 }

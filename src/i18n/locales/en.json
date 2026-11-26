@@ -946,5 +946,15 @@
     "userUnblocked": "{{name}} has been unblocked.",
     "blockFailed": "Failed to block user: {{message}}",
     "unblockFailed": "Failed to unblock user: {{message}}"
+  },
+  "certificates": {
+    "notFound": "Certificate not found or invalid certificate number.",
+    "checkNumber": "Check the certificate number and try again.",
+    "verificationError": "Unable to verify certificate",
+    "revoked": "Revoked Certificate",
+    "shareLink": "Verification link",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied.",
+    "copyManually": "Select the link to copy it manually."
   }
 }
