@@ -67,6 +67,49 @@ describe("App authentication and route access", () => {
   });
   afterEach(() => safeStorage.removeItem("LMS_token"));
 
+  it("requests a reset link from the login screen without sending a bearer token", async () => {
+    const received = vi.fn();
+    server.use(http.post(`${API_BASE}/auth/forgot-password`, async ({ request }) => {
+      received(await request.json(), request.headers.get("Authorization"));
+      return HttpResponse.json({ message: "Accepted" });
+    }));
+
+    renderApp("/login");
+    fireEvent.click(screen.getByRole("link", { name: "Forgot your password?" }));
+    fireEvent.change(await screen.findByLabelText("Email address"), { target: { value: email } });
+    fireEvent.click(screen.getByRole("button", { name: "Send reset link" }));
+
+    expect(await screen.findByText("If an account exists for that email address, a password reset link will be sent.")).toBeInTheDocument();
+    expect(received).toHaveBeenCalledWith({ email }, null);
+  });
+
+  it.each([200, 422])("handles password reset response %s without sending a bearer token", async (status) => {
+    const received = vi.fn();
+    const resetEmail = "learner+reset@example.com";
+    const password = "new-passphrase";
+    server.use(http.post(`${API_BASE}/auth/reset-password`, async ({ request }) => {
+      received(await request.json(), request.headers.get("Authorization"));
+      return HttpResponse.json({ message: "Server detail" }, { status });
+    }));
+
+    renderApp(`/reset-password?token=reset-ticket&email=${encodeURIComponent(resetEmail)}`);
+    fireEvent.change(await screen.findByLabelText("New password"), { target: { value: password } });
+    fireEvent.change(screen.getByLabelText("Confirm password"), { target: { value: password } });
+    fireEvent.click(screen.getByRole("button", { name: "Reset password" }));
+
+    if (status === 200) {
+      expect(await screen.findByText("Your password has been reset. Sign in with your new password.")).toBeInTheDocument();
+      expect(screen.getByLabelText("Current path")).toHaveTextContent("/login");
+    } else {
+      expect(await screen.findByRole("alert")).toHaveTextContent("This password reset link is invalid or has expired.");
+      expect(screen.getByLabelText("Current path")).toHaveTextContent("/reset-password");
+      expect(screen.queryByText("Server detail")).not.toBeInTheDocument();
+    }
+    expect(received).toHaveBeenCalledWith({
+      token: "reset-ticket", email: resetEmail, password, password_confirmation: password,
+    }, null);
+  });
+
   it("signs in with valid credentials and opens the student dashboard", { timeout: 12_000 }, async () => {
     const receivedCredentials = vi.fn();
     const receivedAuthorization = vi.fn();

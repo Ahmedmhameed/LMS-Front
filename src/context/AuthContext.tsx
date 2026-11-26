@@ -1,6 +1,7 @@
 import {
   createContext,
   useContext,
+  useCallback,
   useEffect,
   useState,
   type ReactNode,
@@ -20,6 +21,7 @@ interface AuthContextValue {
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  clearSession: () => void;
   refreshUser: () => Promise<void>;
   updateUser: (user: User) => void;
 }
@@ -31,41 +33,40 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const bootstrap = async () => {
-    const stored = safeStorage.getItem("LMS_token");
-
-    if (!stored) {
-      setIsLoading(false);
-      return;
-    }
-
-    try {
-      const result = await callApi("GET", "/auth/me", { token: stored });
-      if (result.error || !result.data)
-        throw new Error(result.error || "No data");
-      setUser(result.data as User);
-      setToken(stored);
-    } catch {
-      safeStorage.removeItem("LMS_token");
-      setUser(null);
-      setToken(null);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    bootstrap();
+  const clearSession = useCallback(() => {
+    safeStorage.removeItem("LMS_token");
+    setUser(null);
+    setToken(null);
   }, []);
 
   useEffect(() => {
-    return onUnauthorized(() => {
-      safeStorage.removeItem("LMS_token");
-      setUser(null);
-      setToken(null);
-    });
-  }, []);
+    const bootstrap = async () => {
+      const stored = safeStorage.getItem("LMS_token");
+
+      if (!stored) {
+        setIsLoading(false);
+        return;
+      }
+
+      try {
+        const result = await callApi("GET", "/auth/me", { token: stored });
+        if (result.error || !result.data)
+          throw new Error(result.error || "No data");
+        setUser(result.data as User);
+        setToken(stored);
+      } catch {
+        clearSession();
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    void bootstrap();
+  }, [clearSession]);
+
+  useEffect(() => {
+    return onUnauthorized(clearSession);
+  }, [clearSession]);
 
   const login = async (email: string, password: string) => {
     const result = await callApi("POST", "/auth/login", {
@@ -103,9 +104,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await callApi("POST", "/auth/logout", { token });
       }
     } finally {
-      safeStorage.removeItem("LMS_token");
-      setUser(null);
-      setToken(null);
+      clearSession();
     }
   };
 
@@ -133,6 +132,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     login,
     register,
     logout,
+    clearSession,
     refreshUser,
     updateUser,
   };

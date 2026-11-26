@@ -65,6 +65,9 @@ const AiReviewQueue = lazy(() => import("./pages/teacher/AiReviewQueue").then((m
 const TeacherProfile = lazy(() => import("./pages/teacher/TeacherProfile").then((module) => ({
   default: module.TeacherProfile,
 })));
+const PasswordRecoveryPage = lazy(() => import("./pages/PasswordRecoveryPage").then((module) => ({
+  default: module.PasswordRecoveryPage,
+})));
 const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard").then((module) => ({
   default: module.AdminDashboard,
 })));
@@ -101,6 +104,8 @@ export default function App() {
         <Route path="/register" element={<HomePage />} />
         <Route path="/" element={<HomePage />} />
         <Route element={<DeferredRoute />}>
+          <Route path="/forgot-password" element={<PasswordRecoveryPage key="forgot" mode="forgot" />} />
+          <Route path="/reset-password" element={<PasswordRecoveryPage key="reset" mode="reset" />} />
           <Route path="/verify" element={<PublicCertificateVerify />} />
           <Route path="/verify/:certificateNumber" element={<PublicCertificateVerify />} />
         </Route>

@@ -1,7 +1,7 @@
 import { LanguageToggle } from "../LanguageToggle";
 import { useTranslation } from "react-i18next";
 import { useState, useRef, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { X, Eye, EyeOff, AlertCircle, Check } from 'lucide-react';
 
@@ -172,6 +172,10 @@ export function AuthDialog({ mode }: AuthDialogProps) {
             : t("ui.joinACourseOrStartTeachingIn")}
         </p>
 
+        {isLogin && location.state?.passwordReset === true && (
+          <p role="status" className="mb-4 rounded-lg bg-lp-surface-2 p-3 text-sm">{t("recovery.resetSuccess")}</p>
+        )}
+
         {apiError && (
           <div role="alert" className="mb-6 [@media(max-height:720px)]:mb-4 bg-lp-warn-soft border border-lp-warn/20 text-lp-warn px-4 py-3 rounded-lg text-sm flex items-start gap-3">
             <AlertCircle size={18} className="shrink-0 mt-0.5" />
@@ -262,6 +266,12 @@ export function AuthDialog({ mode }: AuthDialogProps) {
                   {t("ui.atLeast8Characters")}</p>
               )}
             </div>
+
+            {isLogin && (
+              <Link to="/forgot-password" className="inline-block text-sm font-medium text-lp-primary hover:underline">
+                {t("recovery.forgotTitle")}
+              </Link>
+            )}
 
             {!isLogin && (
               <div>

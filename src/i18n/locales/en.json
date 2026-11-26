@@ -1,4 +1,18 @@
 {
+  "recovery": {
+    "forgotTitle": "Forgot your password?",
+    "forgotDescription": "Enter your email address to request a password reset link.",
+    "sendLink": "Send reset link",
+    "linkSent": "If an account exists for that email address, a password reset link will be sent.",
+    "resetTitle": "Reset password",
+    "resetDescription": "Choose a new password with at least 8 characters.",
+    "newPassword": "New password",
+    "resetFailed": "This password reset link is invalid or has expired. Request a new link to try again.",
+    "requestFailed": "We couldn’t complete the request. Please try again later.",
+    "resetSuccess": "Your password has been reset. Sign in with your new password.",
+    "backToLogin": "Back to sign in",
+    "submitting": "Submitting…"
+  },
   "language": {
     "switchTo": "Switch language to Arabic",
     "next": "العربية"
