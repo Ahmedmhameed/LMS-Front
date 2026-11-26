@@ -943,6 +943,9 @@
     "cannotSave": "تعذّر الحفظ"
   },
   "admin": {
+    "exportCsv": "تصدير CSV",
+    "exportCsvFailed": "تعذّر تنزيل ملف CSV. حاول مرة أخرى.",
+    "verified": "تم التحقق",
     "selectRow": "تحديد الصف {{id}}",
     "search": "بحث...",
     "closeDialog": "إغلاق الحوار"

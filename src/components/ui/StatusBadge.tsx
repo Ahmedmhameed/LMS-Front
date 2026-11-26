@@ -26,6 +26,12 @@ export function StatusBadge({ status, className = "" }: StatusBadgeProps) {
   let Icon: typeof Activity;
 
   switch (status.toLowerCase()) {
+    case "verified":
+      label = t("admin.verified");
+      tone = "success";
+      Icon = CheckCircle2;
+      break;
+
     // Assignment & Course Statuses
     case "draft":
     case "in_progress":

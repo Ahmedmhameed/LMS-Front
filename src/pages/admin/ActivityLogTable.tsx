@@ -1,3 +1,4 @@
+import { AdminCsvExportButton } from "../../components/admin/AdminCsvExportButton";
 import { formatDateTime } from "../../i18n/format";
 import { useTranslation } from "react-i18next";
 import { useState } from 'react';
@@ -30,12 +31,13 @@ export function ActivityLogTable() {
   const { token } = useAuth();
   const [page, setPage] = useState(1);
   const [category, setCategory] = useState('');
+  const filters = new URLSearchParams(category ? { category } : undefined);
 
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: adminActivityLogKey(page, category),
     queryFn: () => {
-      const params = new URLSearchParams({ page: String(page) });
-      if (category) params.set('category', category);
+      const params = new URLSearchParams(filters);
+      params.set('page', String(page));
       return callApi('GET', `/admin/activity-log?${params.toString()}`, { token });
     },
   });
@@ -67,7 +69,7 @@ export function ActivityLogTable() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
           <h3 className="text-base font-semibold text-text">{t("ui.systemAuditLog")}</h3>
           <p className="text-xs text-muted mt-0.5">{t("ui.telemetryTrackingAdministrativeAndAiPipelineOperations")}</p>
@@ -75,6 +77,7 @@ export function ActivityLogTable() {
         <div className="flex items-center gap-2">
           <Filter className="w-3.5 h-3.5 text-muted" />
           <select
+            aria-label={t("ui.category")}
             value={category}
             onChange={e => {
               setCategory(e.target.value);
@@ -89,6 +92,7 @@ export function ActivityLogTable() {
               </option>
             ))}
           </select>
+          <AdminCsvExportButton resource="activity-log" filters={filters} />
         </div>
       </div>
 

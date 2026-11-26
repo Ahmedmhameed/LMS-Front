@@ -1,3 +1,4 @@
+import { AdminCsvExportButton } from "../../components/admin/AdminCsvExportButton";
 import { formatDate } from "../../i18n/format";
 import { useTranslation } from "react-i18next";
 
@@ -27,7 +28,11 @@ export function AdminUsers() {
 
   const queryParams = new URLSearchParams(searchParams);
   if (!queryParams.has("page")) queryParams.set("page", "1");
-  // Default role filter to show all if not set, or we can leave it to the API
+  const exportFilters = new URLSearchParams();
+  for (const key of ["role", "status"]) {
+    const value = queryParams.get(key);
+    if (value) exportFilters.set(key, value);
+  }
 
   const { data: res, isLoading, refetch } = useQuery({
     queryKey: ["admin", "users", queryParams.toString()],
@@ -83,8 +88,7 @@ export function AdminUsers() {
       key: "status",
       label: t("ui.allStatuses"),
       options: [
-        { label: t("ui.active"), value: "active" },
-        { label: t("ui.suspended"), value: "suspended" },
+        { label: t("admin.verified"), value: "verified" },
         { label: t("ui.unverified"), value: "unverified" },
       ],
     },
@@ -92,18 +96,21 @@ export function AdminUsers() {
 
   return (
     <div className="space-y-6 max-w-7xl mx-auto px-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <AdminPageHeader
           title={t("ui.userManagement")}
           description={t("ui.platformUserAccountsRolePermissionsAndActive")}
         />
-        <Button onClick={() => setEditingUser({} as unknown)} variant="primary" size="sm" className="mt-[-2rem]">
-          <Plus className="w-4 h-4 me-2" />
-          {t("ui.createUser")}
-        </Button>
+        <div className="flex flex-wrap items-center gap-2">
+          <AdminCsvExportButton resource="users" filters={exportFilters} />
+          <Button onClick={() => setEditingUser({} as unknown)} variant="primary" size="sm">
+            <Plus className="w-4 h-4 me-2" />
+            {t("ui.createUser")}
+          </Button>
+        </div>
       </div>
       
-      <FilterBar filters={filters} searchPlaceholder={t("ui.searchUsersByNameOrEmail")} />
+      <FilterBar filters={filters} showSearch={false} />
       
       <DataTable<any>
         data={(res?.data as any[]) || []}

@@ -1,3 +1,4 @@
+import { AdminCsvExportButton } from "../../components/admin/AdminCsvExportButton";
 import { useTranslation } from "react-i18next";
 import { useQuery } from "@tanstack/react-query";
 import { callApi } from "../../api/client";
@@ -45,15 +46,29 @@ export function AdminAnalytics() {
     );
   }
 
+  const exportFilters = new URLSearchParams();
+  if (analytics.range) {
+    const { from, to, course_id } = analytics.range;
+    if (from && to) {
+      exportFilters.set("range", "custom");
+      exportFilters.set("from", from);
+      exportFilters.set("to", to);
+    }
+    if (course_id) exportFilters.set("course", String(course_id));
+  }
+
   const hasTimeSeriesData = analytics.time_series.some(
     (item) => item.count > 0,
   );
 
   return (
     <div className="space-y-6">
-      <div>
-        <h3 className="text-base font-semibold text-text">{t("ui.platformTelemetryAnalytics")}</h3>
-        <p className="text-xs text-muted mt-0.5">{t("ui.globalSystemStatsAiEvaluationThroughputAnd")}</p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 className="text-base font-semibold text-text">{t("ui.platformTelemetryAnalytics")}</h3>
+          <p className="text-xs text-muted mt-0.5">{t("ui.globalSystemStatsAiEvaluationThroughputAnd")}</p>
+        </div>
+        <AdminCsvExportButton resource="analytics" filters={exportFilters} />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">

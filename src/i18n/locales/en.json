@@ -943,6 +943,9 @@
     "cannotSave": "Cannot save"
   },
   "admin": {
+    "exportCsv": "Export CSV",
+    "exportCsvFailed": "Could not download the CSV. Please try again.",
+    "verified": "Verified",
     "selectRow": "Select row {{id}}",
     "search": "Search...",
     "closeDialog": "Close dialog"

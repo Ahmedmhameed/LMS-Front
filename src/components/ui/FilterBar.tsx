@@ -26,14 +26,16 @@ export function FilterBar({ filters = [], searchPlaceholder, showSearch = true }
   const [searchTerm, setSearchTerm] = useState(() => getParam("search") ?? "");
   
   useEffect(() => {
+    if (!showSearch) return;
+
     const timer = setTimeout(() => {
       setParam("search", searchTerm || null);
     }, 300);
     return () => clearTimeout(timer);
-  }, [searchTerm, setParam]);
+  }, [searchTerm, setParam, showSearch]);
 
   const hasActiveFilters = Boolean(
-    searchTerm || filters.some((f) => getParam(f.key))
+    (showSearch && searchTerm) || filters.some((f) => getParam(f.key))
   );
 
   return (
