@@ -151,10 +151,15 @@ _`role` is optional (`student` or `teacher`, defaults to `student`)._
 
 ## 3. Complete Endpoint Inventory
 
-Every single API route registered in the backend (`61` routes total) is inventoried and documented:
+Selected API routes used by LMS Front are listed below. For the full inventory, consult `docs/api_routes_inventory.json` in LMS Backend.
 
 | Method   | Endpoint                                                                     | Auth | Role / Permission          | Purpose                                            |
 | :------- | :--------------------------------------------------------------------------- | :--- | :------------------------- | :------------------------------------------------- |
+| `POST` | `/api/v1/auth/forgot-password` | No | Public | Request a reset link with an email address. A valid address receives the same acknowledgement regardless of registration. |
+| `POST` | `/api/v1/auth/reset-password` | No | Public | Submit token, email, password and password_confirmation. Success revokes existing tokens. An invalid or expired link returns 422. |
+| `GET` | `/api/v1/admin/users/export` | Yes | Admin | Download users as CSV with the export filters. |
+| `GET` | `/api/v1/admin/activity-log/export` | Yes | Admin | Download activity records as CSV with the export filters. |
+| `GET` | `/api/v1/admin/analytics/export` | Yes | Admin | Download analytics as CSV with the export filters. |
 | `POST`   | `/api/v1/auth/register`                                                      | No   | Public                     | Register new user account                          |
 | `POST`   | `/api/v1/auth/login`                                                         | No   | Public                     | Authenticate user and acquire token                |
 | `POST`   | `/api/v1/auth/logout`                                                        | Yes  | Any                        | Revoke current access token                        |
@@ -423,7 +428,7 @@ _`graded_by` values: `system`, `ai`, `teacher`._
 ### 2. Submission State Machine
 
 ```text
-  [ in_progress ] ──( POST /submit )──► [ submitted ] ──( AI Grading Job )──► [ graded ] ──( POST /release )──► [ released ]
+  [ in_progress ] ──( POST /submissions/{submission}/submit )──► [ submitted ] ──( AI Grading Job )──► [ graded ] ──( POST /submissions/{submission}/release )──► [ released ]
 ```
 
 - **Rules**:
@@ -459,7 +464,7 @@ _`graded_by` values: `system`, `ai`, `teacher`._
 
 ## 8. Realtime & Notifications
 
-The backend utilizes database notifications accessible via `GET /api/v1/notifications`.
+With a token, the notification bell fetches immediately and then every 30 seconds via `GET /api/v1/notifications`.
 
 ### Notification Resource Format
 
@@ -507,7 +512,7 @@ The backend utilizes database notifications accessible via `GET /api/v1/notifica
 
 ## 10. Pagination, Filtering & Sorting
 
-Endpoints returning resource lists (e.g. `/questions`, `/student/submissions`, `/admin/users`, `/admin/activity-log`) support standard query parameters.
+Endpoints returning resource lists (e.g. `/topics/{topic}/questions`, `/student/submissions`, `/admin/users`, `/admin/activity-log`) support standard query parameters.
 
 ### Query Parameters
 
@@ -556,7 +561,7 @@ Endpoints returning resource lists (e.g. `/questions`, `/student/submissions`, `
 
 ## 12. Endpoint Reference
 
-_(Complete documentation for every individual `/api/v1/_` endpoint)\*
+Examples for selected endpoints follow.
 
 ---
 
@@ -1145,18 +1150,4 @@ Updates global AI parameters and resets gateway instance cache.
 
 ## 13. Documentation Quality Verification
 
-An automated verification audit was executed comparing `routes/api.php` against `docs/API.md`:
-
-```text
-Total API routes discovered: 61
-Total API routes documented: 61
-Coverage: 100%
-Endpoints with request examples: 61
-Endpoints with response examples: 61
-Endpoints with error examples: 61
-Endpoints with authorization documented: 61
-Async workflows documented: 2 (Curriculum Extraction, AI Question Generation)
-Realtime events documented: 1 (Database Notifications)
-Undocumented endpoints: 0
-Documentation inconsistencies: 0
-```
+Compare methods and paths with `php artisan route:list --json --except-vendor` in LMS Backend. Browser navigation paths are documented in [the page inventory](docs/pages.md).

@@ -8,7 +8,7 @@
 
 ## Security
 
-- [x] Secrets removed from VCS
+- [ ] Confirm historical provider credentials have been revoked
 - [x] `.env` is gitignored
 - [x] `.env.example` committed with placeholders
 - [ ] `APP_KEY` rotated for production environment
@@ -16,7 +16,7 @@
 - [ ] Database password rotated for production environment
 - [ ] `APP_DEBUG=false` in production
 - [ ] HTTPS configured
-- [ ] CORS configured for production origin
+- [ ] Set backend `FRONTEND_URL` to the deployed SPA origin (scheme, host and port). Verify the API CORS response from that origin.
 
 ## Backend
 
@@ -43,9 +43,9 @@
 - [x] Dead code removed
 - [x] Type safety improved
 - [x] Debug logging removed
-- [ ] `VITE_API_URL` updated for production
-- [ ] Mobile navigation added (optional for v1.0)
-- [ ] Notification system added (optional for v1.0)
+- [ ] Set `VITE_API_BASE_URL` to the production API URL including `/api/v1` before running `npm run build`.
+- [ ] Configure the static host to serve `index.html` for SPA navigation. Verify a direct visit and refresh on `/forgot-password`; serve assets and API requests separately.
+- [ ] Verify signed-in notification polling on staging.
 
 ## Infrastructure
 
