@@ -184,7 +184,7 @@ export function TeacherCourseDetail() {
         <div className="flex items-center gap-3 mt-6">
           <Link
             to="/courses"
-            className="text-sm text-blue-600 hover:underline font-medium"
+            className="text-sm text-action-link hover:underline font-medium"
           >
             {t("ui.backToCourses")}
           </Link>
@@ -197,7 +197,7 @@ export function TeacherCourseDetail() {
             <button
               key={t.key}
               onClick={() => setTab(t.key)}
-              className={`flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors whitespace-nowrap ${ tab === t.key ? 'text-blue-600 border-b-2 border-blue-600 bg-surface/50' : 'text-muted hover:text-text ' }`}
+              className={`flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors whitespace-nowrap ${ tab === t.key ? 'text-action-link border-b-2 border-action-link bg-surface/50' : 'text-muted hover:text-text ' }`}
             >
               <t.icon className="w-4 h-4" />
               {t.label}

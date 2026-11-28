@@ -58,6 +58,7 @@
   --color-text: var(--color-text-main-val);
   --color-text-secondary: var(--color-text-secondary-val);
   --color-muted: var(--color-text-muted-val);
+  --color-action-link: var(--color-action-link-val);
   --color-subtle: var(--color-text-subtle-val);
   --color-disabled: var(--color-text-disabled-val);
 
@@ -104,6 +105,7 @@
   --color-text-secondary-val: #475569;
   --color-text-muted-val: #64748b;
   --color-text-subtle-val: #94a3b8;
+  --color-action-link-val: #155dfc;
   --color-text-disabled-val: #cbd5e1;
 
   --color-primary-val: #7586ff;
@@ -165,7 +167,8 @@
   --color-text-main-val: #e0e2ec;
   --color-text-secondary-val: #c5c5d7;
   --color-text-muted-val: #90909a;
-  --color-text-subtle-val: #707282;
+  --color-text-subtle-val: #90909a;
+  --color-action-link-val: #8aa9ff;
   --color-text-disabled-val: #555660;
 
   --color-primary-val: #7586ff;
@@ -190,11 +193,11 @@
   --graphite-800: #c4c6d0;
   --graphite-700: #a5a7b3;
   --graphite-600: #90909a;
-  --graphite-500: #626470;
-  --graphite-400: #474955;
-  --graphite-300: #2b2d35;
-  --graphite-200: #191c22;
-  --graphite-100: #10131a;
+  --graphite-500: var(--color-text-muted-val);
+  --graphite-400: var(--color-text-muted-val);
+  --graphite-300: var(--color-text-secondary-val);
+  --graphite-200: var(--color-text-secondary-val);
+  --graphite-100: var(--color-text-main-val);
 
   --signal-teal: #14b8a6;
   --alert-red: #f87171;

@@ -41,7 +41,7 @@ export const UpcomingEventsWidget: React.FC<UpcomingEventsWidgetProps> = ({ limi
       </div>
 
       {events.length === 0 ? (
-        <p className="text-xs text-slate-400 dark:text-slate-500 italic">{t("ui.noUpcomingDeadlinesOrScheduledEvents")}</p>
+        <p className="text-xs text-slate-400 dark:text-subtle italic">{t("ui.noUpcomingDeadlinesOrScheduledEvents")}</p>
       ) : (
         <div className="space-y-2.5">
           {events.map(evt => {
@@ -50,11 +50,11 @@ export const UpcomingEventsWidget: React.FC<UpcomingEventsWidgetProps> = ({ limi
               <div key={evt.id} className="p-3 bg-slate-50 dark:bg-surface-elevated rounded-lg border border-slate-100 dark:border-border-subtle flex justify-between items-center text-xs">
                 <div>
                   <span className="font-semibold text-text block truncate max-w-[200px]">{evt.title}</span>
-                  <span className="text-[10px] text-slate-400 dark:text-slate-500">{evt.course_name}</span>
+                  <span className="text-[10px] text-slate-400 dark:text-subtle">{evt.course_name}</span>
                 </div>
                 <div className="text-end text-muted font-mono text-[11px]">
                   <div>{formatDate(date, { month: 'short', day: 'numeric' })}</div>
-                  <div className="text-[10px] text-slate-400 dark:text-slate-500">{formatTime(date, { hour: '2-digit', minute: '2-digit' })}</div>
+                  <div className="text-[10px] text-slate-400 dark:text-subtle">{formatTime(date, { hour: '2-digit', minute: '2-digit' })}</div>
                 </div>
               </div>
             );

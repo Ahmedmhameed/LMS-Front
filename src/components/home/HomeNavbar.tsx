@@ -22,7 +22,7 @@ export function HomeNavbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded bg-[var(--graphite-900)] dark:bg-[var(--graphite-100)] text-white dark:text-[var(--graphite-900)] font-sans font-bold text-lg flex items-center justify-center shadow-xs">
+            <div className="w-8 h-8 rounded bg-[var(--graphite-900)] dark:bg-surface text-white dark:text-[var(--graphite-900)] font-sans font-bold text-lg flex items-center justify-center shadow-xs">
               L
             </div>
             <span className="text-xl font-display font-bold text-[var(--graphite-900)] tracking-tight">
