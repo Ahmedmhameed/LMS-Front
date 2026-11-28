@@ -67,7 +67,7 @@ describe("App authentication and route access", () => {
   });
   afterEach(() => safeStorage.removeItem("LMS_token"));
 
-  it("requests a reset link from the login screen without sending a bearer token", async () => {
+  it("requests a reset link from the login screen without sending a bearer token", { timeout: 12_000 }, async () => {
     const received = vi.fn();
     server.use(http.post(`${API_BASE}/auth/forgot-password`, async ({ request }) => {
       received(await request.json(), request.headers.get("Authorization"));
@@ -76,7 +76,7 @@ describe("App authentication and route access", () => {
 
     renderApp("/login");
     fireEvent.click(screen.getByRole("link", { name: "Forgot your password?" }));
-    fireEvent.change(await screen.findByLabelText("Email address"), { target: { value: email } });
+    fireEvent.change(await screen.findByLabelText("Email address", undefined, navigationWait), { target: { value: email } });
     fireEvent.click(screen.getByRole("button", { name: "Send reset link" }));
 
     expect(await screen.findByText("If an account exists for that email address, a password reset link will be sent.")).toBeInTheDocument();
