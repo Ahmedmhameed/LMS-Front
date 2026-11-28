@@ -81,7 +81,9 @@ describe("PublicCertificateVerify", () => {
     server.use(publicCertificateHandler());
     renderCertificateApp("/verify/CERT-2026-ERROR");
 
-    expect(await screen.findByRole("alert", {}, navigationWait)).toHaveTextContent("Unable to verify certificate");
+    const alert = await screen.findByRole("alert", {}, navigationWait);
+    expect(alert).toHaveTextContent("Unable to verify certificate");
+    expect(alert).toHaveTextContent("Check the certificate number and try again.");
     expect(screen.queryByText("Certificate not found or invalid certificate number.")).not.toBeInTheDocument();
   });
 });
