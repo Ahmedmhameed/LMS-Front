@@ -12,9 +12,7 @@ import { Download, ChevronRight, Award } from 'lucide-react';
 interface Submission {
   id: number;
   assignment_id: number;
-  title: string;
-  description: string;
-  due_at: string | null;
+  assignment_title?: string | null;
   status: string;
   submitted_at: string | null;
   total_score: number | null;
@@ -119,7 +117,7 @@ export function StudentSubmissions() {
                       <span className="text-xs font-mono text-muted">{t("ui.submission")}{submission.id}</span>
                     </div>
                     <p className="font-semibold text-sm text-text group-hover:text-primary-light transition-colors">
-                      {submission.title || t("shared.assignmentReference", { id: submission.assignment_id })}
+                      {submission.assignment_title?.trim() || t("shared.assignmentReference", { id: submission.assignment_id })}
                     </p>
                     {submission.submitted_at && (
                       <p className="text-[10px] font-mono text-muted">
