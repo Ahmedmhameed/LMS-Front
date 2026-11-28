@@ -1,3 +1,4 @@
+import { assessmentLabel } from "../../i18n/assessmentLabels";
 import { formatDate } from "../../i18n/format";
 import { useTranslation } from "react-i18next";
 import { useQuery } from '@tanstack/react-query';
@@ -66,14 +67,14 @@ export function TeacherSubmissions() {
             >
               <div>
                 <p className="font-medium text-text">
-                  {submission.student_name || `Student #${submission.student_id}`}
+                  {submission.student_name || t("shared.studentReference", { id: submission.student_id })}
                 </p>
                 <p className="text-sm text-muted mt-1">
-                  {submission.assignment_title ?? `Assignment #${submission.assignment_id}`}
+                  {submission.assignment_title ?? t("shared.assignmentReference", { id: submission.assignment_id })}
                 </p>
                 <div className="flex items-center gap-3 mt-2 text-xs text-muted">
                   <span className={`px-2 py-0.5 rounded border ${ submission.status === 'released' ? 'bg-green-500/10 text-green-400 border-green-500/20' : submission.status === 'submitted' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' : 'bg-surface-active text-muted border-border-alt' }`}>
-                    {submission.status}
+                    {assessmentLabel(t, submission.status)}
                   </span>
                   {submission.submitted_at && (
                     <span>{formatDate(new Date(submission.submitted_at))}</span>

@@ -1,3 +1,4 @@
+import { assessmentLabel } from "../../i18n/assessmentLabels";
 import { useTranslation } from "react-i18next";
 import type { Question } from '../../types';
 
@@ -29,7 +30,7 @@ export function QuestionRenderer({ question, answer, onChange, disabled }: Quest
         <div>
           <div className="flex items-center gap-2 mb-2">
             <span className="text-xs font-medium px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
-              {question.type}
+              {assessmentLabel(t, question.type)}
             </span>
             <span className="text-xs text-muted">{question.points} {" " + t("ui.pts")}</span>
             {question.difficulty && (

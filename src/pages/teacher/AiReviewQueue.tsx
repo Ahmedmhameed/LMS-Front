@@ -21,6 +21,13 @@ interface Topic {
   course_name?: string;
 }
 
+const extractionStatusLabels: Readonly<Partial<Record<string, string>>> = {
+  pending: "ui.pending",
+  processing: "ui.processing",
+  completed: "ui.completed",
+  failed: "shared.extractionFailed",
+};
+
 export function AiReviewQueue() {
   const { t } = useTranslation();
   const { token } = useAuth();
@@ -121,7 +128,9 @@ export function AiReviewQueue() {
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono text-primary-light font-semibold">{topic.course_name}</span>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-[4px] bg-surface-tint text-text-secondary border border-border-strong capitalize">
-                      {topic.extraction_status ?? t("ui.ready")}
+                      {topic.extraction_status
+                        ? t(extractionStatusLabels[topic.extraction_status] ?? "shared.notAvailable", { defaultValue: topic.extraction_status })
+                        : t("ui.ready")}
                     </span>
                   </div>
                   <h3 className="font-display font-semibold text-base text-text group-hover:text-primary-light transition-colors">

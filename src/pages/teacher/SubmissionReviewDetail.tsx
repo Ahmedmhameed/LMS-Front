@@ -1,3 +1,4 @@
+import { assessmentLabel } from "../../i18n/assessmentLabels";
 import { formatDateTime } from "../../i18n/format";
 import { useTranslation } from "react-i18next";
 import { useQuery } from '@tanstack/react-query';
@@ -92,7 +93,7 @@ export function SubmissionReviewDetail() {
           </Link>
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-display font-bold text-text">
-              {submission.student_name || `Student #${submission.student_id}`}
+              {submission.student_name || t("shared.studentReference", { id: submission.student_id })}
             </h2>
             <SignalDot
               status={submission.status === 'released' ? 'confirmed' : 'needs_review'}
@@ -102,7 +103,7 @@ export function SubmissionReviewDetail() {
           <p className="text-xs font-mono text-muted mt-1">
             {t("ui.submitted2") + " "}{submission.submitted_at ? formatDateTime(new Date(submission.submitted_at)) : '—'} ·{' '}
             <span className={`capitalize font-semibold ${ submission.status === 'released' ? 'text-green-600 dark:text-green-400' : 'text-amber-600 dark:text-amber-400' }`}>
-              {submission.status}
+              {assessmentLabel(t, submission.status)}
             </span>
           </p>
         </div>

@@ -1,3 +1,4 @@
+import { assessmentLabel } from "../../i18n/assessmentLabels";
 import { formatDateTime } from "../../i18n/format";
 import { useTranslation } from "react-i18next";
 import { useState } from 'react';
@@ -72,7 +73,7 @@ export function TeacherAssignmentDetail() {
           <span
             className={`text-xs font-medium px-2 py-1 rounded border shrink-0 ${ assignment.status === 'published' ? 'bg-green-500/10 text-green-400 border-green-500/20' : assignment.status === 'draft' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' : 'bg-surface-active text-muted border-border-alt' }`}
           >
-            {assignment.status}
+            {assessmentLabel(t, assignment.status)}
           </span>
         </div>
 
@@ -101,7 +102,7 @@ export function TeacherAssignmentDetail() {
           </Link>
           <span className="text-secondary">|</span>
           <span className="text-xs text-muted">
-            {t("ui.gradingMode") + " "}{assignment.ai_grading_mode}
+            {t("ui.gradingMode") + " "}{assessmentLabel(t, assignment.ai_grading_mode)}
           </span>
         </div>
       </div>

@@ -119,7 +119,7 @@ export function StudentSubmissions() {
                       <span className="text-xs font-mono text-muted">{t("ui.submission")}{submission.id}</span>
                     </div>
                     <p className="font-semibold text-sm text-text group-hover:text-primary-light transition-colors">
-                      {submission.title || `Assignment #${submission.assignment_id}`}
+                      {submission.title || t("shared.assignmentReference", { id: submission.assignment_id })}
                     </p>
                     {submission.submitted_at && (
                       <p className="text-[10px] font-mono text-muted">

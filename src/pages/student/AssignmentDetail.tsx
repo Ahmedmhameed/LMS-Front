@@ -1,3 +1,4 @@
+import { assessmentLabel } from "../../i18n/assessmentLabels";
 import { formatDate } from "../../i18n/format";
 import { useTranslation } from "react-i18next";
 import { useQuery } from '@tanstack/react-query';
@@ -91,7 +92,7 @@ export function AssignmentDetail() {
           <span
             className="text-[10px] font-mono font-semibold px-2.5 py-0.5 rounded-[9999px] bg-primary/10 text-primary-light border border-primary/20 uppercase shrink-0"
           >
-            {assignment.status}
+            {assessmentLabel(t, assignment.status)}
           </span>
         </div>
 

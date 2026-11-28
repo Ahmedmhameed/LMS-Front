@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { LMSModule, LMSLesson, LMSResource } from '../types';
@@ -43,6 +44,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
   token,
   onRefresh,
 }) => {
+  const { t } = useTranslation();
   const confirm = useConfirm();
   const [expandedModules, setExpandedModules] = useState<Record<number, boolean>>({});
 
@@ -139,7 +141,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
     if (!res.download_url) return;
     try {
       const response = await fetchApiDownload(`/resources/${res.id}/download`, token);
-      if (!response.ok) throw new Error('Download failed');
+      if (!response.ok) throw new Error(t("learningContent.downloadFailed"));
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -175,23 +177,23 @@ export const ModuleSectionTree: React.FC<Props> = ({
       <div className="flex justify-between items-center bg-surface p-4 rounded-xl border border-border shadow-sm">
         <div>
           <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            📚 Course Curriculum & Learning Content
+            📚 {t("learningContent.courseCurriculum")}
           </h3>
-          <p className="text-xs text-muted">Structured course modules, rich media lessons, and downloadable resources</p>
+          <p className="text-xs text-muted">{t("learningContent.curriculumDescription")}</p>
         </div>
         {isTeacher && (
           <button
             onClick={() => setShowAddModule(true)}
             className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm font-medium transition shadow-sm"
           >
-            <Plus className="w-4 h-4" /> Add Module
+            <Plus className="w-4 h-4" />{t("learningContent.addModule")}
           </button>
         )}
       </div>
 
       {modules.length === 0 ? (
         <div className="p-8 text-center bg-surface dark:bg-surface/40 rounded-xl border border-dashed border-border dark:border-border text-muted text-sm">
-          No learning modules created yet for this course.
+          {t("learningContent.noModules")}
         </div>
       ) : (
         <div className="space-y-4">
@@ -215,7 +217,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                         <span className="text-base font-bold text-text">{mod.title}</span>
                         {mod.status === 'draft' && (
                           <span className="text-[10px] px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20 uppercase font-semibold">
-                            Draft
+                            {t("ui.draft")}
                           </span>
                         )}
                       </div>
@@ -249,7 +251,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                         onClick={() => setActiveLessonModuleId(mod.id)}
                         className="text-xs px-2.5 py-1 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 rounded border border-indigo-500/30 font-medium"
                       >
-                        + Lesson
+                        {t("learningContent.addLesson")}
                       </button>
                       <button
                         onClick={() => {
@@ -258,7 +260,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                         }}
                         className="text-xs px-2.5 py-1 bg-surface hover:bg-surface-elevated text-slate-700 dark:bg-surface dark:hover:bg-surface-elevated dark:text-slate-300 rounded border border-border-strong"
                       >
-                        + Resource
+                        {t("learningContent.addResource")}
                       </button>
                       <button
                         onClick={() => handleDeleteModule(mod.id)}
@@ -276,14 +278,14 @@ export const ModuleSectionTree: React.FC<Props> = ({
                 {isExpanded && (
                   <div className="p-4 border-t border-border bg-surface dark:bg-surface/40 space-y-3">
                     {lessons.length === 0 && resources.length === 0 ? (
-                      <p className="text-xs text-slate-500 italic py-2">No lessons or resources added in this module yet.</p>
+                      <p className="text-xs text-slate-500 italic py-2">{t("learningContent.noModuleContent")}</p>
                     ) : (
                       <>
                         {/* Lessons List */}
                         {lessons.length > 0 && (
                           <div className="space-y-2">
                             <h4 className="text-xs font-semibold text-muted uppercase tracking-wider mb-2">
-                              📖 Lessons ({lessons.length})
+                              📖 {t("learningContent.moduleLessons", { total: lessons.length })}
                             </h4>
                             {lessons.map((lesson, lessonIdx) => (
                               <div
@@ -303,12 +305,12 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                       )}
                                     </Link>
                                     <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-0.5">
-                                      <span className="capitalize">{lesson.type}</span>
+                                      <span className="capitalize">{t("learningContent.lessonType_" + lesson.type, { defaultValue: lesson.type })}</span>
                                       {lesson.estimated_duration_minutes && (
-                                        <span>• {lesson.estimated_duration_minutes} mins</span>
+                                        <span>• {t("learningContent.minutes", { minutes: lesson.estimated_duration_minutes })}</span>
                                       )}
                                       {lesson.status === 'draft' && (
-                                        <span className="text-amber-600 dark:text-amber-400 font-medium">• Draft (Hidden from students)</span>
+                                        <span className="text-amber-600 dark:text-amber-400 font-medium">{t("learningContent.hiddenDraft")}</span>
                                       )}
                                     </div>
                                   </div>
@@ -319,7 +321,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                     to={`/courses/${courseId}/lessons/${lesson.id}`}
                                     className="px-2.5 py-1 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 rounded text-xs border border-indigo-500/30 font-medium"
                                   >
-                                    Open Lesson →
+                                    {t("learningContent.openLesson")}
                                   </Link>
 
                                   {isTeacher && (
@@ -368,7 +370,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                         {resources.length > 0 && (
                           <div className="space-y-2 border-t border-border/60 pt-3">
                             <h4 className="text-xs font-semibold text-muted uppercase tracking-wider mb-2">
-                              📎 Module Attachments & Resources ({resources.length})
+                              📎 {t("learningContent.moduleResources", { total: resources.length })}
                             </h4>
                             {resources.map((res) => (
                               <div
@@ -396,7 +398,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                       className="flex items-center gap-1 px-2.5 py-1 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 rounded text-xs border border-emerald-500/30"
                                     >
                                       <Download className="w-3.5 h-3.5" />
-                                      Download
+                                      {t("learningContent.download")}
                                     </button>
                                   )}
                                   {res.type === 'url' && res.external_url && (
@@ -407,7 +409,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                       className="flex items-center gap-1 px-2.5 py-1 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 rounded text-xs border border-blue-500/30"
                                     >
                                       <ExternalLink className="w-3.5 h-3.5" />
-                                      Open Link ↗
+                                      {t("learningContent.openLink")}
                                     </a>
                                   )}
                                   {res.type === 'page' && (
@@ -415,7 +417,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                       onClick={() => setSelectedPage(res)}
                                       className="px-2.5 py-1 bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 rounded text-xs border border-purple-500/30"
                                     >
-                                      Read Page
+                                      {t("learningContent.readPage")}
                                     </button>
                                   )}
                                   {isTeacher && (
@@ -480,7 +482,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                 onClick={() => setSelectedPage(null)}
                 className="text-slate-500 hover:text-slate-800 dark:text-muted dark:hover:text-text text-sm"
               >
-                ✕ Close
+                {t("learningContent.closePage")}
               </button>
             </div>
             <SafeHtml

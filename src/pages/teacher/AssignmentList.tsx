@@ -1,3 +1,4 @@
+import { assessmentLabel } from "../../i18n/assessmentLabels";
 import { formatDate } from "../../i18n/format";
 import { useTranslation } from "react-i18next";
 import { useMutation, useQueryClient } from '@tanstack/react-query';
@@ -172,7 +173,7 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
                 <p className="text-sm text-muted mt-1 line-clamp-1">{assignment.description}</p>
                 <div className="flex items-center gap-3 mt-2 text-xs text-muted">
                   <span className={`px-2 py-0.5 rounded border font-medium ${ assignment.status === 'published' ? 'bg-green-500/10 text-green-700 border-green-500/20' : assignment.status === 'draft' ? 'bg-amber-500/10 text-amber-700 border-amber-500/20' : 'bg-surface-active text-secondary border-border' }`}>
-                    {assignment.status}
+                    {assessmentLabel(t, assignment.status)}
                   </span>
                   {assignment.due_at && (
                     <span>{t("ui.due") + " "}{formatDate(new Date(assignment.due_at))}</span>

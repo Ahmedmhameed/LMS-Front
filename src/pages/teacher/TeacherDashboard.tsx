@@ -1,3 +1,4 @@
+import { assessmentLabel } from "../../i18n/assessmentLabels";
 import { useTranslation } from "react-i18next";
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
@@ -127,7 +128,7 @@ export function TeacherDashboard() {
                   <Link key={s.id} to={`/submissions/${s.id}/review`} className="flex items-center justify-between p-3 rounded-[8px] bg-surface border border-border-subtle hover:border-border-subtle transition-all">
                     <div>
                       <p className="text-xs font-semibold text-text">{s.student_name || `Submission #${s.id}`}</p>
-                      <p className="text-[10px] font-mono text-muted capitalize mt-0.5">{s.status}</p>
+                      <p className="text-[10px] font-mono text-muted capitalize mt-0.5">{assessmentLabel(t, s.status)}</p>
                     </div>
                     <SignalDot status={s.status === 'released' ? 'confirmed' : 'needs_review'} size="sm" />
                   </Link>

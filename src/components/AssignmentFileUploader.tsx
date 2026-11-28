@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useRef } from 'react';
 import { Upload, X, FileText } from 'lucide-react';
 import { toast } from 'sonner';
@@ -17,6 +18,7 @@ export const AssignmentFileUploader: React.FC<AssignmentFileUploaderProps> = ({
   maxSizeMb = 20,
   allowedTypes = [],
 }) => {
+  const { t } = useTranslation();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileAdd = (incoming: FileList | null) => {
@@ -66,10 +68,10 @@ export const AssignmentFileUploader: React.FC<AssignmentFileUploaderProps> = ({
       >
         <Upload className="w-8 h-8 text-indigo-600 dark:text-indigo-400 mx-auto mb-2" />
         <p className="text-sm font-semibold text-text">
-          Click or drag & drop files here
+          {t("learningContent.filePicker")}
         </p>
         <p className="text-xs text-muted mt-1">
-          Max {maxFiles} files, up to {maxSizeMb}MB each.
+          {t("learningContent.fileLimits", { files: maxFiles, size: maxSizeMb })}
         </p>
         <input
           ref={fileInputRef}
