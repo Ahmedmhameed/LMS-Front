@@ -174,9 +174,9 @@ export const ModuleSectionTree: React.FC<Props> = ({
 
   return (
     <div className="space-y-4 my-6">
-      <div className="flex justify-between items-center bg-surface p-4 rounded-xl border border-border shadow-sm">
+      <div className="flex flex-wrap justify-between items-center gap-2 bg-surface p-4 rounded-xl border border-border shadow-sm">
         <div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <h3 className="text-lg font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
             📚 {t("learningContent.courseCurriculum")}
           </h3>
           <p className="text-xs text-muted">{t("learningContent.curriculumDescription")}</p>
@@ -203,9 +203,9 @@ export const ModuleSectionTree: React.FC<Props> = ({
             const resources = mod.resources || [];
 
             return (
-              <div key={mod.id} className="bg-surface border border-border rounded-xl overflow-hidden shadow-sm dark:shadow-md">
+              <div key={mod.id} className="bg-surface border border-border rounded-xl shadow-sm dark:shadow-md">
                 {/* Module Header */}
-                <div className="flex items-center justify-between p-4 bg-surface dark:bg-surface hover:bg-surface-active/30 dark:hover:bg-surface-active/30 transition">
+                <div className="flex flex-wrap items-center justify-between gap-2 p-4 bg-surface dark:bg-surface hover:bg-surface-active/30 dark:hover:bg-surface-active/30 transition">
                   <button
                     onClick={() => toggleModule(mod.id)}
                     aria-expanded={expandedModules[mod.id] ? "true" : "false"}
@@ -213,7 +213,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                   >
                     <span>{isExpanded ? <ChevronDown className="w-5 h-5 text-indigo-400" /> : <ChevronRight className="w-5 h-5 text-slate-400 rtl:rotate-180" />}</span>
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <span className="text-base font-bold text-text">{mod.title}</span>
                         {mod.status === 'draft' && (
                           <span className="text-[10px] px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20 uppercase font-semibold">
@@ -228,7 +228,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                   </button>
 
                   {isTeacher && (
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <button
                         onClick={() => handleMoveModule(modIdx, 'up')}
                         disabled={modIdx === 0}
@@ -290,7 +290,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                             {lessons.map((lesson, lessonIdx) => (
                               <div
                                 key={lesson.id}
-                                className="flex items-center justify-between p-3 rounded-lg bg-surface dark:bg-surface border border-border/80 hover:border-border dark:hover:border-border transition"
+                                className="flex flex-wrap items-center justify-between gap-2 p-3 rounded-lg bg-surface dark:bg-surface border border-border/80 hover:border-border dark:hover:border-border transition"
                               >
                                 <div className="flex items-center gap-3">
                                   {getLessonIcon(lesson.type)}
@@ -316,7 +316,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                   </div>
                                 </div>
 
-                                <div className="flex items-center gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
                                   <Link
                                     to={`/courses/${courseId}/lessons/${lesson.id}`}
                                     className="px-2.5 py-1 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 rounded text-xs border border-indigo-500/30 font-medium"
@@ -375,7 +375,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                             {resources.map((res) => (
                               <div
                                 key={res.id}
-                                className="flex items-center justify-between p-2.5 rounded-lg bg-surface dark:bg-surface/60 border border-border/60 hover:border-border dark:hover:border-border transition"
+                                className="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg bg-surface dark:bg-surface/60 border border-border/60 hover:border-border dark:hover:border-border transition"
                               >
                                 <div className="flex items-center gap-3">
                                   <span className="text-lg">
@@ -391,7 +391,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                   </div>
                                 </div>
 
-                                <div className="flex items-center gap-2">
+                                <div className="flex flex-wrap items-center gap-2">
                                   {res.type === 'file' && (
                                     <button
                                       onClick={() => handleDownloadFile(res)}

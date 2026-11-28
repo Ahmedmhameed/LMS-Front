@@ -123,10 +123,10 @@ export function AppLayout() {
     <div className="min-h-screen bg-app text-text font-sans transition-colors duration-150">
       {/* Top Navigation Bar with Restricted Backdrop Blur */}
       <header className="bg-surface/90 dark:bg-surface/90 backdrop-blur-md border-b border-border sticky top-0 z-30 transition-colors duration-150">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16 items-center">
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8">
+          <div className="flex min-h-16 flex-wrap items-center justify-between gap-y-1 py-2 md:h-16 md:flex-nowrap md:py-0">
             {/* Left: Mobile Toggle & Branding */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1 sm:gap-3">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className="md:hidden p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 rounded-lg focus:outline-none"
@@ -229,7 +229,7 @@ export function AppLayout() {
             </nav>
 
             {/* Right: Role Badge & User Actions */}
-            <div className="flex items-center gap-2 sm:gap-3">
+            <div className="flex max-w-full flex-wrap items-center gap-1 sm:gap-3">
               <button
                 onClick={() => setShowMessaging(true)}
                 className="p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-surface-elevated rounded-lg transition-colors relative"
