@@ -53,7 +53,7 @@ export const Dialog: React.FC<DialogProps> = ({
     <div
       aria-modal="true"
       role="dialog"
-      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-surface-muted/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onClose();
@@ -69,7 +69,7 @@ export const Dialog: React.FC<DialogProps> = ({
             type="button"
             onClick={onClose}
             aria-label={t("admin.closeDialog")}
-            className="absolute top-4 end-4 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
+            className="absolute top-4 end-4 text-text-muted hover:text-text-muted dark:hover:text-tone-200 transition p-1 rounded-lg hover:bg-surface-muted dark:hover:bg-tone-800"
           >
             <X className="w-5 h-5" />
           </button>
@@ -77,14 +77,14 @@ export const Dialog: React.FC<DialogProps> = ({
 
         {(title || description) && (
           <div className="space-y-1 pr-6">
-            {title && <h3 className="text-xl font-bold text-slate-900 dark:text-white">{title}</h3>}
-            {description && <p className="text-sm text-slate-500 dark:text-slate-400">{description}</p>}
+            {title && <h3 className="text-xl font-bold text-text dark:text-white">{title}</h3>}
+            {description && <p className="text-sm text-text-muted dark:text-text-muted">{description}</p>}
           </div>
         )}
 
-        <div className="text-slate-700 dark:text-slate-300">{children}</div>
+        <div className="text-text-secondary dark:text-text-secondary">{children}</div>
 
-        {footer && <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-3">{footer}</div>}
+        {footer && <div className="pt-4 border-t border-tone-100 dark:border-tone-800 flex justify-end gap-3">{footer}</div>}
       </div>
     </div>
   );

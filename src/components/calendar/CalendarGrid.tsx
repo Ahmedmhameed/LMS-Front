@@ -24,7 +24,7 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
   return (
     <div className="bg-surface rounded-xl border border-border overflow-hidden shadow-sm">
       {/* Weekday Headers */}
-      <div className="grid grid-cols-7 border-b border-border bg-slate-50 dark:bg-surface-elevated">
+      <div className="grid grid-cols-7 border-b border-border bg-surface-muted dark:bg-surface-elevated">
         {WEEKDAY_DATES.map((day) => (
           <div key={day.getDay()} className="py-3 text-center text-xs font-semibold text-muted uppercase tracking-wider">
             {formatDate(day, { weekday: "short" })}
@@ -54,9 +54,9 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
             <div
               key={dayInfo.dateString + '-' + index}
               onClick={() => onSelectDate(dayInfo.date)}
-              className={`min-h-[80px] sm:min-h-[120px] p-1 sm:p-2 border-b border-e border-slate-100 dark:border-border transition-colors cursor-pointer sm:cursor-default flex flex-col focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500 ${
-                !dayInfo.isCurrentMonth ? 'bg-slate-50/50 dark:bg-surface-active/30' : 'bg-surface hover:bg-surface-hover'
-              } ${isSelected ? 'ring-2 ring-inset ring-indigo-500 dark:ring-indigo-400 bg-indigo-50/30 dark:bg-indigo-500/10' : ''}`}
+              className={`min-h-[80px] sm:min-h-[120px] p-1 sm:p-2 border-b border-e border-tone-100 dark:border-border transition-colors cursor-pointer sm:cursor-default flex flex-col focus:outline-none focus:ring-2 focus:ring-inset focus:ring-focus ${
+                !dayInfo.isCurrentMonth ? 'bg-surface-muted/50 dark:bg-surface-active/30' : 'bg-surface hover:bg-surface-hover'
+              } ${isSelected ? 'ring-2 ring-inset ring-focus dark:ring-focus bg-brand-50/30 dark:bg-brand-500/10' : ''}`}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {
@@ -71,9 +71,9 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                 <span
                   className={`w-7 h-7 flex items-center justify-center rounded-full text-sm font-medium ${
                     dayInfo.isToday
-                      ? 'bg-indigo-600 text-white shadow-md'
+                      ? 'bg-brand-600 text-white shadow-md'
                       : !dayInfo.isCurrentMonth
-                      ? 'text-slate-400 dark:text-slate-500'
+                      ? 'text-text-muted dark:text-text-muted'
                       : 'text-secondary'
                   }`}
                 >
@@ -84,9 +84,9 @@ export const CalendarGrid: React.FC<CalendarGridProps> = ({
                 {dayEvents.length > 0 && (
                   <div className="flex sm:hidden items-center gap-0.5 mt-1">
                     {dayEvents.slice(0, 3).map((_, i) => (
-                      <div key={i} className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+                      <div key={i} className="w-1.5 h-1.5 rounded-full bg-brand-500" />
                     ))}
-                    {dayEvents.length > 3 && <span className="text-[8px] text-slate-400 font-bold leading-none ms-0.5">+{dayEvents.length - 3}</span>}
+                    {dayEvents.length > 3 && <span className="text-[8px] text-text-muted font-bold leading-none ms-0.5">+{dayEvents.length - 3}</span>}
                   </div>
                 )}
               </div>

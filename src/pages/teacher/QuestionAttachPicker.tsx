@@ -92,7 +92,7 @@ export function QuestionAttachPicker({ assignmentId, courseId }: QuestionAttachP
 
             {questionsLoading ? (
               <div className="flex justify-center py-8">
-                <Loader2 className="w-6 h-6 animate-spin text-blue-500" />
+                <Loader2 className="w-6 h-6 animate-spin text-brand-500" />
               </div>
             ) : allQuestions.length === 0 ? (
               <div className="bg-surface-elevated border border-border rounded-xl p-6 text-center">
@@ -103,7 +103,7 @@ export function QuestionAttachPicker({ assignmentId, courseId }: QuestionAttachP
                 {allQuestions.map(q => (
                   <div
                     key={q.id}
-                    className={`p-4 border rounded-xl transition-colors ${ q.is_attached ? 'bg-surface-active border-border opacity-60 cursor-not-allowed' : selectedQuestions.includes(q.id) ? 'bg-blue-500/10 border-blue-500/30 cursor-pointer' : 'bg-surface-elevated border-border hover:border-border-alt cursor-pointer' }`}
+                    className={`p-4 border rounded-xl transition-colors ${ q.is_attached ? 'bg-surface-active border-border opacity-60 cursor-not-allowed' : selectedQuestions.includes(q.id) ? 'bg-brand-500/10 border-brand-500/30 cursor-pointer' : 'bg-surface-elevated border-border hover:border-border-alt cursor-pointer' }`}
                     onClick={() => toggleQuestion(q)}
                   >
                     <div className="flex items-start justify-between gap-4">
@@ -111,13 +111,13 @@ export function QuestionAttachPicker({ assignmentId, courseId }: QuestionAttachP
                         <div className="flex items-center gap-2">
                           <p className="font-medium text-text">{q.prompt}</p>
                           {q.is_attached && (
-                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-success-500/10 text-success-400 border border-success-500/20">
                               {t("ui.attached")}
                             </span>
                           )}
                         </div>
                         <div className="flex items-center gap-3 mt-2 text-xs text-muted">
-                          <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                          <span className="px-2 py-0.5 rounded bg-brand-500/10 text-action-link border border-brand-500/20">
                             {q.type}
                           </span>
                           <span>{q.points} {t("ui.pts")}</span>
@@ -131,7 +131,7 @@ export function QuestionAttachPicker({ assignmentId, courseId }: QuestionAttachP
                             placeholder={`pts (default ${q.points})`}
                             value={pointsOverrides[q.id] ?? ''}
                             onChange={e => setPointsOverrides(prev => ({ ...prev, [q.id]: e.target.value }))}
-                            className="w-32 bg-surface-elevated border border-border rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                            className="w-32 bg-surface-elevated border border-border rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
                           />
                         </div>
                       )}

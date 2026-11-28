@@ -1,3 +1,5 @@
+import { BrandLogo } from "../components/BrandMark";
+import { brand } from "../config/brand";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Outlet, NavLink, useNavigate, useLocation } from "react-router-dom";
@@ -111,11 +113,11 @@ export function AppLayout() {
   const getRoleBadgeStyle = (role: Role) => {
     switch (role) {
       case "admin":
-        return "bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/30";
+        return "bg-brand-500/15 text-brand-700 dark:text-brand-300 border-brand-500/30";
       case "teacher":
-        return "bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border-indigo-500/30";
+        return "bg-brand-500/15 text-action-link dark:text-brand-300 border-brand-500/30";
       default:
-        return "bg-teal-500/15 text-teal-700 dark:text-teal-300 border-teal-500/30";
+        return "bg-accent-500/15 text-accent-700 dark:text-accent-300 border-accent-500/30";
     }
   };
 
@@ -129,7 +131,7 @@ export function AppLayout() {
             <div className="flex items-center gap-1 sm:gap-3">
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="md:hidden p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 rounded-lg focus:outline-none"
+                className="md:hidden p-2 text-text-muted dark:text-text-secondary hover:text-text dark:hover:text-text rounded-lg focus:outline-none"
                 aria-label={t("ui.toggleNavigation")}
               >
                 {mobileMenuOpen ? (
@@ -143,12 +145,12 @@ export function AppLayout() {
                 onClick={() => navigate("/dashboard")}
                 className="flex items-center gap-2.5 cursor-pointer group"
               >
-                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 text-white font-display font-black text-lg flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
-                  m
+                <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-brand-600 to-brand-500 text-white font-display font-black text-lg flex items-center justify-center shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
+                  <BrandLogo className="w-7 h-7 invert" />
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-display font-extrabold text-xl tracking-tight text-slate-900 dark:text-white">
-                    LMS
+                  <span className="font-display font-extrabold text-xl tracking-tight text-text dark:text-white">
+                    {brand.shortName}
                   </span>
                 </div>
               </div>
@@ -163,15 +165,15 @@ export function AppLayout() {
                   className={({ isActive }) =>
                     `flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all ${
                       isActive
-                        ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-semibold border border-indigo-200 dark:border-indigo-800/60"
-                        : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-surface-elevated"
+                        ? "bg-brand-50 dark:bg-brand-950/40 text-action-link dark:text-action-link font-semibold border border-brand-200 dark:border-brand-800/60"
+                        : "text-text-muted dark:text-text-secondary hover:text-text dark:hover:text-text hover:bg-surface-muted dark:hover:bg-surface-elevated"
                     }`
                   }
                 >
                   <item.icon className="w-4 h-4 shrink-0" />
                   <span>{t(item.label)}</span>
                   {item.to === "/ai-review" && pendingCount > 0 && (
-                    <span className="ms-1 flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
+                    <span className="ms-1 flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-brand-500/15 text-action-link dark:text-brand-300 border border-brand-500/30">
                       <SignalDot
                         status="needs_review"
                         size="sm"
@@ -188,8 +190,8 @@ export function AppLayout() {
                     onClick={() => setAdminDropdownOpen(!adminDropdownOpen)}
                     className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs lg:text-sm font-medium transition-all ${
                       location.pathname.startsWith("/admin")
-                        ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-semibold border border-indigo-200 dark:border-indigo-800/60"
-                        : "text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-surface-elevated"
+                        ? "bg-brand-50 dark:bg-brand-950/40 text-action-link dark:text-action-link font-semibold border border-brand-200 dark:border-brand-800/60"
+                        : "text-text-muted dark:text-text-secondary hover:text-text dark:hover:text-text hover:bg-surface-muted dark:hover:bg-surface-elevated"
                     }`}
                   >
                     <ShieldAlert className="w-4 h-4 shrink-0" />
@@ -212,12 +214,12 @@ export function AppLayout() {
                             className={({ isActive }) =>
                               `flex items-center gap-2 px-4 py-2 text-xs font-medium transition-colors ${
                                 isActive
-                                  ? "bg-indigo-50/50 dark:bg-indigo-900/20 text-indigo-600 dark:text-indigo-400"
-                                  : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-surface-elevated"
+                                  ? "bg-brand-50/50 dark:bg-brand-900/20 text-action-link dark:text-action-link"
+                                  : "text-text-secondary dark:text-text-secondary hover:bg-surface-muted dark:hover:bg-surface-elevated"
                               }`
                             }
                           >
-                            <item.icon className="w-4 h-4 text-slate-400 dark:text-slate-500 shrink-0" />
+                            <item.icon className="w-4 h-4 text-text-muted dark:text-text-muted shrink-0" />
                             {t(item.label)}
                           </NavLink>
                         ))}
@@ -232,7 +234,7 @@ export function AppLayout() {
             <div className="flex max-w-full flex-wrap items-center gap-1 sm:gap-3">
               <button
                 onClick={() => setShowMessaging(true)}
-                className="p-2 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-surface-elevated rounded-lg transition-colors relative"
+                className="p-2 text-text-muted dark:text-text-secondary hover:text-text dark:hover:text-text hover:bg-surface-muted dark:hover:bg-surface-elevated rounded-lg transition-colors relative"
                 title={t("ui.academicMessages")}
               >
                 <MessageSquare className="w-5 h-5" />
@@ -253,9 +255,9 @@ export function AppLayout() {
               <div className="relative">
                 <button
                   onClick={() => setUserDropdownOpen(!userDropdownOpen)}
-                  className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-surface-elevated transition-colors"
+                  className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-surface-muted dark:hover:bg-surface-elevated transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-surface-hover text-slate-700 dark:text-slate-200 flex items-center justify-center font-bold text-xs border border-slate-300 dark:border-border">
+                  <div className="w-8 h-8 rounded-full bg-tone-200 dark:bg-surface-hover text-text-secondary dark:text-tone-200 flex items-center justify-center font-bold text-xs border border-tone-300 dark:border-border">
                     {user?.name ? user.name.charAt(0).toUpperCase() : "U"}
                   </div>
                   <ChevronDown className="w-3.5 h-3.5 text-muted hidden sm:block" />
@@ -263,8 +265,8 @@ export function AppLayout() {
 
                 {userDropdownOpen && (
                   <div className="absolute end-0 mt-2 w-56 bg-surface border border-border rounded-xl shadow-xl py-2 z-50 animate-in fade-in slide-in-from-top-2">
-                    <div className="px-4 py-2 border-b border-slate-100 dark:border-border">
-                      <p className="text-sm font-semibold text-slate-900 dark:text-white truncate">
+                    <div className="px-4 py-2 border-b border-tone-100 dark:border-border">
+                      <p className="text-sm font-semibold text-text dark:text-white truncate">
                         {user?.name || t("ui.user")}
                       </p>
                       <p className="text-xs text-muted truncate font-mono mt-0.5">
@@ -283,16 +285,16 @@ export function AppLayout() {
                         setUserDropdownOpen(false);
                         navigate("/profile");
                       }}
-                      className="w-full text-start px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-surface-elevated flex items-center gap-2"
+                      className="w-full text-start px-4 py-2 text-xs font-medium text-text-secondary dark:text-tone-200 hover:bg-surface-muted dark:hover:bg-surface-elevated flex items-center gap-2"
                     >
-                      <UserIcon className="w-4 h-4 text-slate-400" />
+                      <UserIcon className="w-4 h-4 text-text-muted" />
                       {t("ui.viewProfile")}</button>
                     <button
                       onClick={() => {
                         setUserDropdownOpen(false);
                         logout();
                       }}
-                      className="w-full text-start px-4 py-2 text-xs font-medium text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center gap-2"
+                      className="w-full text-start px-4 py-2 text-xs font-medium text-danger-600 dark:text-danger-400 hover:bg-danger-50 dark:hover:bg-danger-950/30 flex items-center gap-2"
                     >
                       <LogOut className="w-4 h-4" />
                       {t("ui.signOut")}</button>
@@ -314,15 +316,15 @@ export function AppLayout() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all ${
                     isActive
-                      ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-semibold"
-                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-surface-elevated"
+                      ? "bg-brand-50 dark:bg-brand-950/40 text-action-link dark:text-action-link font-semibold"
+                      : "text-text-muted dark:text-text-secondary hover:bg-surface-muted dark:hover:bg-surface-elevated"
                   }`
                 }
               >
                 <item.icon className="w-5 h-5 shrink-0" />
                 <span>{t(item.label)}</span>
                 {item.to === "/ai-review" && pendingCount > 0 && (
-                  <span className="ms-auto flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30">
+                  <span className="ms-auto flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-brand-500/15 text-action-link dark:text-brand-300 border border-brand-500/30">
                     <SignalDot
                       status="needs_review"
                       size="sm"
@@ -347,8 +349,8 @@ export function AppLayout() {
                     className={({ isActive }) =>
                       `flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all ${
                         isActive
-                          ? "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-600 dark:text-indigo-400 font-semibold"
-                          : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-surface-elevated"
+                          ? "bg-brand-50 dark:bg-brand-950/40 text-action-link dark:text-action-link font-semibold"
+                          : "text-text-muted dark:text-text-secondary hover:bg-surface-muted dark:hover:bg-surface-elevated"
                       }`
                     }
                   >

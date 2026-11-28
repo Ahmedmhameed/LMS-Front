@@ -28,7 +28,7 @@ export function AdminAnalytics() {
 
   if (error) {
     return (
-      <Panel variant="bordered" className="p-4 bg-rose-500/10 border-rose-500/20 text-rose-400 font-mono text-xs">
+      <Panel variant="bordered" className="p-4 bg-danger-500/10 border-danger-500/20 text-danger-400 font-mono text-xs">
         <AlertCircle className="w-4 h-4 inline-block me-2" />
         {t("ui.failedToLoadPlatformAnalyticsTelemetry")}
       </Panel>
@@ -137,7 +137,7 @@ export function AdminAnalytics() {
       )}
 
       {!hasTimeSeriesData && (
-        <div className="bg-amber-500/10 border border-amber-500/20 rounded-md p-3.5 text-xs font-mono text-amber-300 flex items-start gap-2.5">
+        <div className="bg-warning-500/10 border border-warning-500/20 rounded-md p-3.5 text-xs font-mono text-warning-300 flex items-start gap-2.5">
           <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
           <span>
             {t("ui.timeSeriesGraphTelemetryIsInitializingVisual")}

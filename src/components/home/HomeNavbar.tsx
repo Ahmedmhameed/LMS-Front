@@ -1,3 +1,4 @@
+import { BrandLogo, BrandWordmark } from "../BrandMark";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -23,14 +24,9 @@ export function HomeNavbar() {
           {/* Logo */}
           <div className="flex items-center gap-2">
             <div className="w-8 h-8 rounded bg-[var(--graphite-900)] dark:bg-surface text-white dark:text-[var(--graphite-900)] font-sans font-bold text-lg flex items-center justify-center shadow-xs">
-              L
+              <BrandLogo className="w-6 h-6 invert dark:invert-0" />
             </div>
-            <span className="text-xl font-display font-bold text-[var(--graphite-900)] tracking-tight">
-              LMS
-              <span className="text-[var(--signal-teal)] ms-1 font-mono text-xs">
-                AI
-              </span>
-            </span>
+            <BrandWordmark className="text-xl font-display font-bold text-[var(--graphite-900)] tracking-tight" badgeClassName="text-[var(--signal-teal)] ms-1 font-mono text-xs" />
           </div>
 
           {/* Desktop Nav */}

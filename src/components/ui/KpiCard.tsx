@@ -34,7 +34,7 @@ export function KpiCard({ title, label, value, icon, accent, trend, linkTo }: Kp
     emerald: "text-success-strong bg-success/10",
   };
 
-  const iconClass = accent ? accentStyles[accent] : "p-2 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg text-indigo-600 dark:text-indigo-400";
+  const iconClass = accent ? accentStyles[accent] : "p-2 bg-brand-50 dark:bg-brand-900/20 rounded-lg text-action-link dark:text-action-link";
 
   const content = (
     <>
@@ -59,7 +59,7 @@ export function KpiCard({ title, label, value, icon, accent, trend, linkTo }: Kp
     </>
   );
 
-  const wrapperClass = "block p-5 bg-surface border border-border rounded-xl hover:border-indigo-500/30 hover:shadow-sm transition-all";
+  const wrapperClass = "block p-5 bg-surface border border-border rounded-xl hover:border-brand-500/30 hover:shadow-sm transition-all";
 
   if (linkTo) {
     return (

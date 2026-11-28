@@ -16,23 +16,23 @@ export const CalendarEventChip: React.FC<CalendarEventChipProps> = ({ event }) =
   let bgClass: string;
   
   if (status === 'past') {
-    bgClass = 'bg-slate-50 dark:bg-surface text-muted border-border opacity-70';
+    bgClass = 'bg-surface-muted dark:bg-surface text-muted border-border opacity-70';
   } else {
     switch (event.event_type) {
       case 'assignment_due':
-        bgClass = 'bg-amber-100 dark:bg-amber-900/30 text-amber-900 dark:text-amber-400 border-amber-300 dark:border-amber-900/50';
+        bgClass = 'bg-warning-100 dark:bg-warning-900/30 text-warning-900 dark:text-warning-400 border-warning-300 dark:border-warning-900/50';
         break;
       case 'quiz_due':
-        bgClass = 'bg-red-100 dark:bg-red-900/30 text-red-900 dark:text-red-400 border-red-300 dark:border-red-900/50';
+        bgClass = 'bg-danger-100 dark:bg-danger-900/30 text-danger-900 dark:text-danger-400 border-danger-300 dark:border-danger-900/50';
         break;
       case 'quiz_start':
-        bgClass = 'bg-purple-100 dark:bg-purple-900/30 text-purple-900 dark:text-purple-400 border-purple-300 dark:border-purple-900/50';
+        bgClass = 'bg-brand-100 dark:bg-brand-900/30 text-brand-900 dark:text-brand-400 border-brand-300 dark:border-brand-900/50';
         break;
       case 'announcement':
-        bgClass = 'bg-blue-100 dark:bg-blue-900/30 text-blue-900 dark:text-blue-400 border-blue-300 dark:border-blue-900/50';
+        bgClass = 'bg-brand-100 dark:bg-brand-900/30 text-brand-900 dark:text-action-link border-brand-300 dark:border-brand-900/50';
         break;
       default:
-        bgClass = 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-400 border-emerald-300 dark:border-emerald-900/50';
+        bgClass = 'bg-success-100 dark:bg-success-900/30 text-success-900 dark:text-success-400 border-success-300 dark:border-success-900/50';
         break;
     }
   }
@@ -47,7 +47,7 @@ export const CalendarEventChip: React.FC<CalendarEventChipProps> = ({ event }) =
   return (
     <Link
       to={event.url}
-      className={`block px-1.5 py-1 mb-1 rounded text-xs font-medium border truncate transition hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-1 dark:focus:ring-offset-surface ${bgClass}`}
+      className={`block px-1.5 py-1 mb-1 rounded text-xs font-medium border truncate transition hover:opacity-80 focus:outline-none focus:ring-2 focus:ring-focus focus:ring-offset-1 dark:focus:ring-offset-surface ${bgClass}`}
       title={`${event.title} - ${timeString}`}
     >
       <div className="flex items-center gap-1">

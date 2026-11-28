@@ -47,7 +47,7 @@ export function TeacherAssignmentDetail() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
       </div>
     );
   }
@@ -55,7 +55,7 @@ export function TeacherAssignmentDetail() {
   if (error || !data?.data) {
     return (
       <div className="bg-surface-elevated border border-border rounded-xl p-8 text-center">
-        <p className="text-red-400">{t("ui.assignmentNotFoundOrYouDonT")}</p>
+        <p className="text-danger-400">{t("ui.assignmentNotFoundOrYouDonT")}</p>
       </div>
     );
   }
@@ -71,7 +71,7 @@ export function TeacherAssignmentDetail() {
             <p className="text-muted mt-1">{assignment.description}</p>
           </div>
           <span
-            className={`text-xs font-medium px-2 py-1 rounded border shrink-0 ${ assignment.status === 'published' ? 'bg-green-500/10 text-green-400 border-green-500/20' : assignment.status === 'draft' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' : 'bg-surface-active text-muted border-border-alt' }`}
+            className={`text-xs font-medium px-2 py-1 rounded border shrink-0 ${ assignment.status === 'published' ? 'bg-success-500/10 text-success-400 border-success-500/20' : assignment.status === 'draft' ? 'bg-warning-500/10 text-warning-400 border-warning-500/20' : 'bg-surface-active text-muted border-border-alt' }`}
           >
             {assessmentLabel(t, assignment.status)}
           </span>
@@ -96,7 +96,7 @@ export function TeacherAssignmentDetail() {
         <div className="flex items-center gap-3 mt-6">
           <Link
             to={`/courses/${assignment.course_id}`}
-            className="text-sm text-blue-400 hover:text-blue-300"
+            className="text-sm text-action-link hover:text-brand-300"
           >
             {t("ui.backToCourse2")}
           </Link>
@@ -115,13 +115,13 @@ export function TeacherAssignmentDetail() {
               onClick={() => setShowExtensionModal(true)}
               className="px-3 py-1.5 bg-surface-active hover:bg-surface-hover text-text rounded-lg text-xs font-semibold flex items-center gap-1.5 transition border border-border-alt"
             >
-              <Clock className="w-4 h-4 text-indigo-400" /> {t("ui.grantExtensions")}
+              <Clock className="w-4 h-4 text-action-link" /> {t("ui.grantExtensions")}
             </button>
             <button
               onClick={() => setShowRubricModal(true)}
               className="px-3 py-1.5 bg-surface-active hover:bg-surface-hover text-text rounded-lg text-xs font-semibold flex items-center gap-1.5 transition border border-border-alt"
             >
-              <Award className="w-4 h-4 text-indigo-400" /> {t("ui.rubricComposer")}
+              <Award className="w-4 h-4 text-action-link" /> {t("ui.rubricComposer")}
             </button>
             <QuestionAttachPicker assignmentId={assignment.id} courseId={assignment.course_id} />
             <PublishButton assignmentId={assignment.id} courseId={assignment.course_id} currentStatus={assignment.status} />

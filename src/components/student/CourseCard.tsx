@@ -60,19 +60,19 @@ export function CourseCard({ course, onCodeJoin }: CourseCardProps) {
   let enrollmentUI = null;
   if (isEnrolled) {
     enrollmentUI = (
-      <span className="px-3 py-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-lg text-xs font-semibold">
+      <span className="px-3 py-1.5 bg-success-500/10 text-success-600 dark:text-success-400 border border-success-500/20 rounded-lg text-xs font-semibold">
         {t("ui.enrolled")}
       </span>
     );
   } else if (isPending) {
     enrollmentUI = (
-      <span className="px-3 py-1.5 bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 rounded-lg text-xs font-semibold">
+      <span className="px-3 py-1.5 bg-warning-500/10 text-warning-600 dark:text-warning-400 border border-warning-500/20 rounded-lg text-xs font-semibold">
         {t("ui.pendingApproval")}
       </span>
     );
   } else if (isSuspended) {
     enrollmentUI = (
-      <span className="px-3 py-1.5 bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20 rounded-lg text-xs font-semibold">
+      <span className="px-3 py-1.5 bg-danger-500/10 text-danger-600 dark:text-danger-400 border border-danger-500/20 rounded-lg text-xs font-semibold">
         {t("ui.suspended")}
       </span>
     );
@@ -86,7 +86,7 @@ export function CourseCard({ course, onCodeJoin }: CourseCardProps) {
             e.preventDefault();
             joinMutation.mutate();
           }}
-          className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition disabled:opacity-50"
+          className="px-3 py-1.5 bg-brand-600 hover:bg-brand-500 text-white rounded-lg text-xs font-semibold transition disabled:opacity-50"
         >
           {joinMutation.isPending ? t("ui.joining") : t("ui.joinCourse")}
         </button>
@@ -99,7 +99,7 @@ export function CourseCard({ course, onCodeJoin }: CourseCardProps) {
             e.preventDefault();
             joinMutation.mutate();
           }}
-          className="px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-xs font-semibold transition disabled:opacity-50"
+          className="px-3 py-1.5 bg-brand-600 hover:bg-brand-500 text-white rounded-lg text-xs font-semibold transition disabled:opacity-50"
         >
           {joinMutation.isPending ? t("ui.requesting") : t("ui.requestEnrollment")}
         </button>
@@ -111,7 +111,7 @@ export function CourseCard({ course, onCodeJoin }: CourseCardProps) {
             e.preventDefault();
             onCodeJoin?.();
           }}
-          className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg text-xs font-semibold transition"
+          className="px-3 py-1.5 bg-tone-800 hover:bg-tone-700 text-text-secondary rounded-lg text-xs font-semibold transition"
         >
           {t("ui.joinWithCode")}
         </button>

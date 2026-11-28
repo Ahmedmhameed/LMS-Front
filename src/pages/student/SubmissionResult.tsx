@@ -103,7 +103,7 @@ export function SubmissionResult({ submissionId: propSubmissionId }: SubmissionR
           </div>
           <div className="text-end">
             <p className="text-xs font-mono uppercase tracking-wider text-muted">{t("ui.totalScore")}</p>
-            <p className="text-3xl font-bold font-mono text-indigo-600 dark:text-indigo-400">{submission?.total_score as number ?? '—'}</p>
+            <p className="text-3xl font-bold font-mono text-action-link dark:text-action-link">{submission?.total_score as number ?? '—'}</p>
           </div>
         </div>
       </Panel>
@@ -114,7 +114,7 @@ export function SubmissionResult({ submissionId: propSubmissionId }: SubmissionR
         </h3>
         {answers.length === 0 ? (
           <Panel variant="subtle" className="p-6 text-center">
-            <ClipboardList className="w-8 h-8 text-slate-400 dark:text-slate-500 mx-auto mb-2" />
+            <ClipboardList className="w-8 h-8 text-text-muted dark:text-text-muted mx-auto mb-2" />
             <p className="text-xs font-mono text-muted">{t("ui.noAnswersRecordedForThisSubmission")}</p>
           </Panel>
         ) : (
@@ -128,7 +128,7 @@ export function SubmissionResult({ submissionId: propSubmissionId }: SubmissionR
                   <div className="flex items-start justify-between gap-4">
                     <div className="flex-1 space-y-2">
                       <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-surface-active text-indigo-600 dark:text-indigo-300 border border-border">
+                        <span className="text-xs font-mono font-bold px-2 py-0.5 rounded bg-surface-active text-action-link dark:text-brand-300 border border-border">
                           Q{qId ?? answer.id}
                         </span>
                         <span className="text-xs font-mono text-muted">
@@ -136,13 +136,13 @@ export function SubmissionResult({ submissionId: propSubmissionId }: SubmissionR
                         </span>
                       </div>
                       {answer.answer_text && (
-                        <p className="text-sm text-text mt-1 bg-slate-50 dark:bg-slate-950 p-2.5 rounded-lg border border-border">{answer.answer_text}</p>
+                        <p className="text-sm text-text mt-1 bg-surface-muted dark:bg-surface-muted p-2.5 rounded-lg border border-border">{answer.answer_text}</p>
                       )}
                       {answer.selected_option && (
-                        <p className="text-sm text-text mt-1 bg-slate-50 dark:bg-slate-950 p-2.5 rounded-lg border border-border">{t("ui.selected") + " "}{answer.selected_option}</p>
+                        <p className="text-sm text-text mt-1 bg-surface-muted dark:bg-surface-muted p-2.5 rounded-lg border border-border">{t("ui.selected") + " "}{answer.selected_option}</p>
                       )}
                       {displayFeedback && (
-                        <p className="text-xs text-secondary mt-2 italic bg-teal-500/10 border border-teal-500/20 px-3 py-2 rounded-lg">
+                        <p className="text-xs text-secondary mt-2 italic bg-accent-500/10 border border-accent-500/20 px-3 py-2 rounded-lg">
                           &ldquo;{displayFeedback}&rdquo;
                         </p>
                       )}
@@ -150,7 +150,7 @@ export function SubmissionResult({ submissionId: propSubmissionId }: SubmissionR
                     <div className="text-end shrink-0 font-mono">
                       <p className="text-2xl font-bold text-text">{displayScore}</p>
                       {answer.ai_score !== null && answer.ai_score !== undefined && (
-                        <p className="text-xs text-teal-600 dark:text-teal-400">{t("ui.aiSignal") + " "}{answer.ai_score}</p>
+                        <p className="text-xs text-accent-600 dark:text-accent-400">{t("ui.aiSignal") + " "}{answer.ai_score}</p>
                       )}
                     </div>
                   </div>

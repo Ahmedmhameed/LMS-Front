@@ -67,13 +67,13 @@ export const AddModuleDialog: React.FC<AddModuleDialogProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-module-title"
-      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-surface-muted/60 backdrop-blur-sm flex items-center justify-center p-4"
     >
-      <form onSubmit={handleCreateModule} className="bg-slate-900 border border-slate-800 p-6 rounded-2xl max-w-md w-full space-y-4 shadow-2xl">
+      <form onSubmit={handleCreateModule} className="bg-surface-muted border border-tone-800 p-6 rounded-2xl max-w-md w-full space-y-4 shadow-2xl">
         <h3 id="add-module-title" className="text-lg font-bold text-white">Create Learning Module</h3>
-        {error && <div className="text-xs text-red-400 bg-red-500/10 p-2 rounded">{error}</div>}
+        {error && <div className="text-xs text-danger-400 bg-danger-500/10 p-2 rounded">{error}</div>}
         <div>
-          <label htmlFor="module-title" className="text-xs text-slate-400 block mb-1">Module Title</label>
+          <label htmlFor="module-title" className="text-xs text-text-muted block mb-1">Module Title</label>
           <input
             id="module-title"
             type="text"
@@ -81,31 +81,31 @@ export const AddModuleDialog: React.FC<AddModuleDialogProps> = ({
             value={moduleTitle}
             onChange={(e) => setModuleTitle(e.target.value)}
             placeholder="e.g. Module 1: Introduction to Web Architecture"
-            className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+            className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
           />
         </div>
         <div>
-          <label htmlFor="module-desc" className="text-xs text-slate-400 block mb-1">Description (Optional)</label>
+          <label htmlFor="module-desc" className="text-xs text-text-muted block mb-1">Description (Optional)</label>
           <textarea
             id="module-desc"
             value={moduleDesc}
             onChange={(e) => setModuleDesc(e.target.value)}
             placeholder="Brief summary of module objectives and learning outcomes"
-            className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+            className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
           />
         </div>
         <div className="flex justify-end gap-2 pt-2">
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="px-4 py-2 bg-slate-800 text-slate-300 rounded-lg text-sm"
+            className="px-4 py-2 bg-tone-800 text-text-secondary rounded-lg text-sm"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm font-medium"
+            className="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg text-sm font-medium"
           >
             {isSubmitting ? 'Saving...' : 'Create Module'}
           </button>

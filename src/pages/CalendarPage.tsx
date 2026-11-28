@@ -129,7 +129,7 @@ export const CalendarPage: React.FC = () => {
   if (isTeacher && loadingCourses) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-brand-600"></div>
       </div>
     );
   }
@@ -145,7 +145,7 @@ export const CalendarPage: React.FC = () => {
         {isTeacher && (
           <button
             onClick={() => setShowModal(true)}
-            className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold flex items-center gap-1.5 transition shadow-sm"
+            className="px-4 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-semibold flex items-center gap-1.5 transition shadow-sm"
           >
             <Plus className="w-4 h-4" /> {t("ui.addEvent")}
           </button>
@@ -162,7 +162,7 @@ export const CalendarPage: React.FC = () => {
 
       {loadingEvents ? (
         <div className="flex items-center justify-center min-h-[40vh] bg-surface rounded-xl border border-border shadow-sm">
-          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
+          <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-brand-600"></div>
         </div>
       ) : (
         <>
@@ -181,7 +181,7 @@ export const CalendarPage: React.FC = () => {
 
       {/* Teacher Create Event Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-surface-muted/60 backdrop-blur-sm flex items-center justify-center p-4">
           <form onSubmit={handleCreateEvent} className="bg-surface-elevated rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4 border dark:border-border">
             <h3 className="text-xl font-bold text-text">{t("ui.addCustomCourseEvent")}</h3>
 
@@ -191,7 +191,7 @@ export const CalendarPage: React.FC = () => {
                 <select
                   value={activeCourseId}
                   onChange={e => setCourseId(e.target.value)}
-                  className="w-full p-2.5 border border-slate-300 dark:border-border rounded-lg text-sm bg-surface-active dark:text-text"
+                  className="w-full p-2.5 border border-tone-300 dark:border-border rounded-lg text-sm bg-surface-active dark:text-text"
                 >
                   <option value="" disabled>{t("ui.selectACourse2")}</option>
                   {teacherCourses.map(c => (
@@ -210,7 +210,7 @@ export const CalendarPage: React.FC = () => {
                   value={title}
                   onChange={e => setTitle(e.target.value)}
                   placeholder={t("ui.eGLiveQAWebinar")}
-                  className="w-full p-2.5 border border-slate-300 dark:border-border rounded-lg text-sm bg-surface-active dark:text-text placeholder-slate-400 dark:placeholder-slate-500"
+                  className="w-full p-2.5 border border-tone-300 dark:border-border rounded-lg text-sm bg-surface-active dark:text-text placeholder-tone-400 dark:placeholder-tone-500"
                 />
               </div>
 
@@ -221,7 +221,7 @@ export const CalendarPage: React.FC = () => {
                   required
                   value={startsAt}
                   onChange={e => setStartsAt(e.target.value)}
-                  className="w-full p-2.5 border border-slate-300 dark:border-border rounded-lg text-sm bg-surface-active dark:text-text"
+                  className="w-full p-2.5 border border-tone-300 dark:border-border rounded-lg text-sm bg-surface-active dark:text-text"
                 />
               </div>
 
@@ -232,23 +232,23 @@ export const CalendarPage: React.FC = () => {
                   value={description}
                   onChange={e => setDescription(e.target.value)}
                   placeholder={t("ui.eventDetails")}
-                  className="w-full p-2.5 border border-slate-300 dark:border-border rounded-lg text-sm bg-surface-active dark:text-text placeholder-slate-400 dark:placeholder-slate-500"
+                  className="w-full p-2.5 border border-tone-300 dark:border-border rounded-lg text-sm bg-surface-active dark:text-text placeholder-tone-400 dark:placeholder-tone-500"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 dark:border-border">
+            <div className="flex justify-end gap-3 pt-4 border-t border-tone-100 dark:border-border">
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="px-4 py-2 border border-slate-300 dark:border-border text-slate-600 dark:text-slate-300 rounded-lg text-xs font-medium hover:bg-surface-hover"
+                className="px-4 py-2 border border-tone-300 dark:border-border text-text-muted dark:text-text-secondary rounded-lg text-xs font-medium hover:bg-surface-hover"
               >
                 {t("ui.cancel")}
               </button>
               <button
                 type="submit"
                 disabled={createEventMut.isPending}
-                className="px-5 py-2 bg-indigo-600 text-white rounded-lg text-xs font-medium hover:bg-indigo-700 disabled:opacity-50"
+                className="px-5 py-2 bg-brand-600 text-white rounded-lg text-xs font-medium hover:bg-brand-700 disabled:opacity-50"
               >
                 {createEventMut.isPending ? t("ui.saving") : t("ui.addEvent")}
               </button>

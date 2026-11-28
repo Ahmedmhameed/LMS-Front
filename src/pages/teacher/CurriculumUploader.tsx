@@ -70,7 +70,7 @@ export function CurriculumUploader({ topicId, courseId, onUploaded }: Curriculum
           </p>
         )}
         {isPdf && (
-          <div className="mt-3 flex items-start gap-2 bg-amber-500/10 border border-amber-500/20 text-amber-300 px-3.5 py-2.5 rounded-md text-xs font-mono">
+          <div className="mt-3 flex items-start gap-2 bg-warning-500/10 border border-warning-500/20 text-warning-300 px-3.5 py-2.5 rounded-md text-xs font-mono">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>
               {t("ui.pdfExtractionIsCurrentlyMockedServerSide")}
@@ -80,7 +80,7 @@ export function CurriculumUploader({ topicId, courseId, onUploaded }: Curriculum
       </div>
 
       {error && (
-        <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-3.5 py-2.5 rounded-md text-xs font-mono">
+        <div className="bg-danger-500/10 border border-danger-500/20 text-danger-400 px-3.5 py-2.5 rounded-md text-xs font-mono">
           {error}
         </div>
       )}

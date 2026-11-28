@@ -51,7 +51,7 @@ export function AiHealthBadge() {
   }
 
   return (
-    <div className="flex items-center gap-2 px-2.5 py-1 rounded bg-amber-500/10 text-amber-500 border border-amber-500/30 text-xs font-mono">
+    <div className="flex items-center gap-2 px-2.5 py-1 rounded bg-warning-500/10 text-warning-500 border border-warning-500/30 text-xs font-mono">
       <SignalDot status="needs_review" size="sm" pulse />
       <span>{health?.error ? t("ui.degradedSignal") : t("ui.gatewayStatusUnknown")}</span>
       {health?.error && <span className="truncate max-w-[120px]">({health.error})</span>}

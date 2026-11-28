@@ -1,3 +1,4 @@
+import { brand } from "../../config/brand";
 import { formatDate } from "../../i18n/format";
 import { useTranslation } from "react-i18next";
 import { useState } from "react";
@@ -60,7 +61,7 @@ export function CertificateViewModal({
     <Dialog
       isOpen={isOpen}
       onClose={onClose}
-      title={t("ui.officialCourseCertificate")}
+      title={t("ui.officialCourseCertificate", { brandName: brand.name })}
       maxWidth="2xl"
       footer={
         <div className="flex flex-wrap justify-end gap-3">
@@ -75,7 +76,7 @@ export function CertificateViewModal({
         </div>
       }
     >
-      <div className="space-y-4 rounded-xl border border-amber-500/30 bg-surface p-5 text-center sm:p-8">
+      <div className="space-y-4 rounded-xl border border-warning-500/30 bg-surface p-5 text-center sm:p-8">
         <h4 className="text-xl font-bold text-text">{t("ui.certificateOfCompletion")}</h4>
         <p className="text-sm text-muted">{t("ui.thisIsToCertifyThat")}</p>
         <p className="text-xl font-bold text-text"><bdi>{certificate.student_name || t("shared.notAvailable")}</bdi></p>

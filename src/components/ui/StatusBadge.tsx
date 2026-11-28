@@ -119,7 +119,7 @@ export function StatusBadge({ status, className = "" }: StatusBadgeProps) {
     success: "bg-success/15 text-success-strong border-success/30",
     warning: "bg-warning/15 text-warning-strong border-warning/30",
     danger: "bg-danger/15 text-danger-strong border-danger/30",
-    info: "bg-indigo-500/15 text-indigo-700 dark:text-indigo-400 border-indigo-500/30",
+    info: "bg-brand-500/15 text-action-link dark:text-action-link border-brand-500/30",
     neutral: "bg-surface-elevated text-muted border-border"
   };
 

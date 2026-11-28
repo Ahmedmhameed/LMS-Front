@@ -186,7 +186,7 @@ export function AiDraftQueue({ topicId }: { topicId: number }) {
         <div className="flex items-center justify-between">
           <h4 className="font-display font-semibold text-base text-text flex items-center gap-2">
             <span>{t("ui.draftSignalQueue")}</span>
-            <span className="text-xs font-mono font-medium text-amber-600 dark:text-amber-400 bg-amber-500/10 dark:bg-amber-500/20 px-2 py-0.5 rounded border border-amber-500/20 dark:border-amber-500/30">
+            <span className="text-xs font-mono font-medium text-warning-600 dark:text-warning-400 bg-warning-500/10 dark:bg-warning-500/20 px-2 py-0.5 rounded border border-warning-500/20 dark:border-warning-500/30">
               {pendingCount} {t("ui.uncalibrated")}
             </span>
           </h4>
@@ -247,7 +247,7 @@ export function AiDraftQueue({ topicId }: { topicId: number }) {
                       <button
                         onClick={() => approveMutation.mutate(draft.id)}
                         disabled={approveMutation.isPending || rejectMutation.isPending}
-                        className="px-3 py-1.5 rounded text-xs font-sans font-semibold bg-green-500/10 dark:bg-green-500/20 text-green-600 dark:text-green-400 hover:bg-green-500/20 dark:hover:bg-green-500/30 border border-green-500/30 dark:border-green-500/40 transition-all flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="px-3 py-1.5 rounded text-xs font-sans font-semibold bg-success-500/10 dark:bg-success-500/20 text-success-600 dark:text-success-400 hover:bg-success-500/20 dark:hover:bg-success-500/30 border border-success-500/30 dark:border-success-500/40 transition-all flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
                         title={t("ui.confirmApproveToQuestionBank")}
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />

@@ -64,9 +64,9 @@ export const AssignmentFileUploader: React.FC<AssignmentFileUploaderProps> = ({
     <div className="space-y-3">
       <div
         onClick={() => fileInputRef.current?.click()}
-        className="border-2 border-dashed border-border-strong hover:border-indigo-500 rounded-xl p-6 text-center cursor-pointer transition bg-slate-50/50 dark:bg-slate-900/50"
+        className="border-2 border-dashed border-border-strong hover:border-brand-500 rounded-xl p-6 text-center cursor-pointer transition bg-surface-muted/50 dark:bg-surface-muted/50"
       >
-        <Upload className="w-8 h-8 text-indigo-600 dark:text-indigo-400 mx-auto mb-2" />
+        <Upload className="w-8 h-8 text-action-link dark:text-action-link mx-auto mb-2" />
         <p className="text-sm font-semibold text-text">
           {t("learningContent.filePicker")}
         </p>
@@ -90,16 +90,16 @@ export const AssignmentFileUploader: React.FC<AssignmentFileUploaderProps> = ({
               className="flex justify-between items-center p-3 bg-surface rounded-lg border border-border text-xs shadow-sm"
             >
               <div className="flex items-center gap-2 truncate">
-                <FileText className="w-4 h-4 text-indigo-600 shrink-0" />
+                <FileText className="w-4 h-4 text-action-link shrink-0" />
                 <span className="font-semibold text-text truncate">{file.name}</span>
-                <span className="text-slate-400 text-[10px]">
+                <span className="text-text-muted text-[10px]">
                   ({(file.size / (1024 * 1024)).toFixed(2)} MB)
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => handleRemove(idx)}
-                className="p-1 text-slate-400 hover:text-red-600 rounded transition"
+                className="p-1 text-text-muted hover:text-danger-600 rounded transition"
               >
                 <X className="w-4 h-4" />
               </button>

@@ -15,7 +15,7 @@ export const MobileSelectedDayList: React.FC<MobileSelectedDayListProps> = ({ da
   const { t } = useTranslation();
   if (events.length === 0) {
     return (
-      <div className="p-6 text-center bg-surface rounded-xl border border-dashed border-slate-300 dark:border-border mt-4">
+      <div className="p-6 text-center bg-surface rounded-xl border border-dashed border-tone-300 dark:border-border mt-4">
         <p className="text-muted text-sm">{t("communication.noEventsOn", { date: formatDate(date, { month: "long", day: "numeric" }) })}</p>
       </div>
     );
@@ -31,15 +31,15 @@ export const MobileSelectedDayList: React.FC<MobileSelectedDayListProps> = ({ da
           const status = getEventStatus(evt.starts_at);
           const eventDate = new Date(evt.starts_at);
           
-          let badgeStyle = 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-900 dark:text-emerald-400 border-emerald-300 dark:border-emerald-900/50';
+          let badgeStyle = 'bg-success-100 dark:bg-success-900/30 text-success-900 dark:text-success-400 border-success-300 dark:border-success-900/50';
           if (evt.event_type === 'assignment_due') {
-            badgeStyle = 'bg-amber-100 dark:bg-amber-900/30 text-amber-900 dark:text-amber-400 border-amber-300 dark:border-amber-900/50';
+            badgeStyle = 'bg-warning-100 dark:bg-warning-900/30 text-warning-900 dark:text-warning-400 border-warning-300 dark:border-warning-900/50';
           } else if (evt.event_type === 'quiz_due') {
-            badgeStyle = 'bg-red-100 dark:bg-red-900/30 text-red-900 dark:text-red-400 border-red-300 dark:border-red-900/50';
+            badgeStyle = 'bg-danger-100 dark:bg-danger-900/30 text-danger-900 dark:text-danger-400 border-danger-300 dark:border-danger-900/50';
           } else if (evt.event_type === 'quiz_start') {
-            badgeStyle = 'bg-purple-100 dark:bg-purple-900/30 text-purple-900 dark:text-purple-400 border-purple-300 dark:border-purple-900/50';
+            badgeStyle = 'bg-brand-100 dark:bg-brand-900/30 text-brand-900 dark:text-brand-400 border-brand-300 dark:border-brand-900/50';
           } else if (evt.event_type === 'announcement') {
-            badgeStyle = 'bg-blue-100 dark:bg-blue-900/30 text-blue-900 dark:text-blue-400 border-blue-300 dark:border-blue-900/50';
+            badgeStyle = 'bg-brand-100 dark:bg-brand-900/30 text-brand-900 dark:text-action-link border-brand-300 dark:border-brand-900/50';
           }
 
           const EventIcon =
@@ -51,7 +51,7 @@ export const MobileSelectedDayList: React.FC<MobileSelectedDayListProps> = ({ da
             <Link
               key={evt.id}
               to={evt.url}
-              className={`block bg-surface rounded-xl border p-4 shadow-sm hover:border-indigo-400 transition focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+              className={`block bg-surface rounded-xl border p-4 shadow-sm hover:border-brand-400 transition focus:outline-none focus:ring-2 focus:ring-focus ${
                 status === 'past' ? 'opacity-75 border-border' : 'border-border'
               }`}
             >
@@ -67,7 +67,7 @@ export const MobileSelectedDayList: React.FC<MobileSelectedDayListProps> = ({ da
                 </div>
               </div>
               <h4 className="font-bold text-text">{evt.title}</h4>
-              <p className="text-xs text-indigo-600 dark:text-indigo-400 font-medium mt-1">{evt.course_name}</p>
+              <p className="text-xs text-action-link dark:text-action-link font-medium mt-1">{evt.course_name}</p>
             </Link>
           );
         })}

@@ -1,9 +1,11 @@
+import { brand, brandText } from "../../config/brand";
+import { BrandLogo, BrandWordmark } from "../BrandMark";
 import { useTranslation } from "react-i18next";
 import React from 'react';
 import { Link } from 'react-router-dom';
 
 export const HomeFooter: React.FC = () => {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   return (
     <footer className="bg-lp-surface border-t border-lp-border py-12">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -16,17 +18,12 @@ export const HomeFooter: React.FC = () => {
           <div className="md:col-span-2">
             <div className="flex items-center gap-2 mb-3">
               <div className="w-6 h-6 rounded bg-lp-text text-lp-canvas font-bold text-xs flex items-center justify-center">
-                m
+                <BrandLogo className="w-5 h-5 invert dark:invert-0" />
               </div>
-              <span className="font-bold tracking-tight text-lp-text">
-                LMS
-                <span className="text-lp-ai ms-1 text-[10px] px-1.5 py-0.5 rounded bg-lp-ai-soft font-medium">
-                  AI
-                </span>
-              </span>
+              <BrandWordmark className="font-bold tracking-tight text-lp-text" badgeClassName="text-lp-ai ms-1 text-[10px] px-1.5 py-0.5 rounded bg-lp-ai-soft font-medium" />
             </div>
             <p className="text-sm text-lp-muted">
-              {t("ui.learningManagementMadeSimple")}</p>
+              {brandText("tagline", i18n.language)}</p>
           </div>
 
           <div>
@@ -79,7 +76,7 @@ export const HomeFooter: React.FC = () => {
 
         <div className="border-t border-lp-border pt-8">
           <p className="text-sm text-lp-muted">
-            {t("ui.2026LmsAiAllRightsReserved")}</p>
+            {t("ui.2026LmsAiAllRightsReserved", { brandName: brand.name })}</p>
         </div>
       </div>
     </footer>

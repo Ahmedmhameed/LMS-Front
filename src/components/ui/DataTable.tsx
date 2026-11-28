@@ -93,7 +93,7 @@ export function DataTable<T>({
                     type="checkbox"
                     checked={allSelected}
                     onChange={toggleAll}
-                    className="w-4 h-4 rounded border-border text-indigo-600 focus:ring-indigo-500 bg-canvas"
+                    className="w-4 h-4 rounded border-border text-action-link focus:ring-focus bg-canvas"
                     aria-label={t("ui.selectAllRows")}
                   />
                 </th>
@@ -110,7 +110,7 @@ export function DataTable<T>({
                   <div className="flex items-center gap-1.5">
                     {col.header}
                     {col.sortable && sort === col.key && (
-                      <span className="text-indigo-500">
+                      <span className="text-brand-500">
                         {dir === "asc" ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                       </span>
                     )}
@@ -154,7 +154,7 @@ export function DataTable<T>({
                     key={idStr}
                     className={`group transition-colors ${
                       onRowClick ? "cursor-pointer hover:bg-surface-elevated/50" : ""
-                    } ${isSelected ? "bg-indigo-50/30 dark:bg-indigo-900/10" : ""}`}
+                    } ${isSelected ? "bg-brand-50/30 dark:bg-brand-900/10" : ""}`}
                     onClick={(e) => {
                       if ((e.target as HTMLElement).closest('button, input, a')) return;
                       onRowClick?.(row);
@@ -166,7 +166,7 @@ export function DataTable<T>({
                           type="checkbox"
                           checked={isSelected}
                           onChange={() => toggleRow(idStr)}
-                          className="w-4 h-4 rounded border-border text-indigo-600 focus:ring-indigo-500 bg-canvas"
+                          className="w-4 h-4 rounded border-border text-action-link focus:ring-focus bg-canvas"
                           aria-label={t("admin.selectRow", { id: idStr })}
                         />
                       </td>
@@ -226,7 +226,7 @@ export function DataTable<T>({
                     onClick={() => setParam("page", String(pageNum))}
                     className={`w-8 h-8 flex items-center justify-center text-sm font-medium rounded-lg transition-colors ${
                       meta.current_page === pageNum
-                        ? "bg-indigo-50 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400 font-bold border border-indigo-200 dark:border-indigo-800"
+                        ? "bg-brand-50 text-action-link dark:bg-brand-900/30 dark:text-action-link font-bold border border-brand-200 dark:border-brand-800"
                         : "text-muted hover:text-text hover:bg-surface-elevated border border-transparent"
                     }`}
                   >

@@ -58,8 +58,8 @@ export function UserProfileEditor() {
         <div
           className={`p-3 rounded-md text-xs font-mono flex items-center gap-2 ${
             message.type === 'success'
-              ? 'bg-emerald-500/10 border border-emerald-500/20 text-emerald-400'
-              : 'bg-rose-500/10 border border-rose-500/20 text-rose-400'
+              ? 'bg-success-500/10 border border-success-500/20 text-success-400'
+              : 'bg-danger-500/10 border border-danger-500/20 text-danger-400'
           }`}
         >
           {message.type === 'success' ? (

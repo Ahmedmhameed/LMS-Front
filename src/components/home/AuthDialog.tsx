@@ -1,3 +1,4 @@
+import { BrandLogo, BrandWordmark } from "../BrandMark";
 import { LanguageToggle } from "../LanguageToggle";
 import { useTranslation } from "react-i18next";
 import { useState, useRef, useEffect } from 'react';
@@ -154,11 +155,9 @@ export function AuthDialog({ mode }: AuthDialogProps) {
 
         <div className="flex items-center gap-2 mb-6 [@media(max-height:720px)]:mb-4">
           <div className="w-8 h-8 rounded bg-lp-text text-lp-canvas font-bold flex items-center justify-center text-sm">
-            m
+            <BrandLogo className="w-6 h-6 invert dark:invert-0" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-lp-text">
-            LMS<span className="text-lp-ai ms-1 text-[10px] px-1.5 py-0.5 rounded bg-lp-ai-soft font-medium">AI</span>
-          </span>
+          <BrandWordmark className="text-lg font-bold tracking-tight text-lp-text" badgeClassName="text-lp-ai ms-1 text-[10px] px-1.5 py-0.5 rounded bg-lp-ai-soft font-medium" />
         </div>
 
         <LanguageToggle className="absolute end-16 top-4 min-h-10 rounded-lg px-2 text-sm font-semibold text-lp-muted hover:bg-lp-surface-2" />

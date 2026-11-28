@@ -148,7 +148,7 @@ export function TeacherAssignments() {
         <Panel variant="bordered" className="p-6 bg-surface-elevated space-y-4">
           <h3 className="text-base font-semibold text-text">{t("ui.createAssignment")}</h3>
           {error && (
-            <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-4 py-3 rounded-md text-xs font-mono">
+            <div className="bg-danger-500/10 border border-danger-500/20 text-danger-400 px-4 py-3 rounded-md text-xs font-mono">
               {error}
             </div>
           )}
@@ -282,7 +282,7 @@ export function TeacherAssignments() {
               </Link>
               <button
                 onClick={() => setDeleteId(assignment.id)}
-                className="p-2 text-muted hover:text-rose-400 transition-colors rounded-md hover:bg-rose-500/10 ms-2"
+                className="p-2 text-muted hover:text-danger-400 transition-colors rounded-md hover:bg-danger-500/10 ms-2"
                 title={t("ui.deleteAssignment")}
               >
                 <Trash2 className="w-4 h-4" />

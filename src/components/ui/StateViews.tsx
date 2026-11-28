@@ -13,7 +13,7 @@ export function LoadingState({ message, className = 'py-12' }: LoadingStateProps
   const { t } = useTranslation();
   return (
     <div className={`flex flex-col items-center justify-center gap-3 ${className}`}>
-      <Loader2 className="w-7 h-7 animate-spin text-indigo-600 dark:text-indigo-400" />
+      <Loader2 className="w-7 h-7 animate-spin text-action-link dark:text-action-link" />
       <span className="text-xs font-mono text-muted">{message ?? t("shared.loading")}</span>
     </div>
   );
@@ -34,9 +34,9 @@ export function ErrorState({
 }: ErrorStateProps) {
   const { t } = useTranslation();
   return (
-    <Panel variant="bordered" className={`border-red-500/20 text-red-700 dark:text-red-300 font-sans space-y-3 ${className}`}>
+    <Panel variant="bordered" className={`border-danger-500/20 text-danger-700 dark:text-danger-300 font-sans space-y-3 ${className}`}>
       <div className="flex items-start gap-3">
-        <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+        <AlertCircle className="w-5 h-5 text-danger-500 shrink-0 mt-0.5" />
         <div className="space-y-1">
           <h4 className="text-sm font-semibold text-text">{title ?? t("shared.loadFailed")}</h4>
           <p className="text-xs font-mono text-muted">{message ?? t("shared.errorMessage")}</p>
@@ -78,7 +78,7 @@ export function EmptyState({
     if (!Icon) return null;
     if (typeof Icon === 'function' || (typeof Icon === 'object' && Icon !== null && 'render' in (Icon as object))) {
       const IconComponent = Icon as React.ComponentType<{ className?: string }>;
-      return <IconComponent className="w-8 h-8 text-slate-400 dark:text-slate-500 mx-auto mb-2" />;
+      return <IconComponent className="w-8 h-8 text-text-muted dark:text-text-muted mx-auto mb-2" />;
     }
     return <div className="mx-auto mb-2 flex items-center justify-center">{Icon}</div>;
   };

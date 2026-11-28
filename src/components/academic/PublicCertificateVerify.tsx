@@ -1,3 +1,4 @@
+import { brand } from "../../config/brand";
 import { useId, useState, type FormEvent } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
@@ -69,7 +70,7 @@ function CertificateLookup({ certificateNumber }: { certificateNumber: string })
       <Panel variant="bordered" className="space-y-6 p-5 sm:p-8">
         <header className="space-y-1">
           <h1 className="text-2xl font-bold text-text">{t("ui.publicCertificateVerification")}</h1>
-          <p className="text-sm text-muted">{t("ui.verifyTheAuthenticityOfALmsAi")}</p>
+          <p className="text-sm text-muted">{t("ui.verifyTheAuthenticityOfALmsAi", { brandName: brand.name })}</p>
         </header>
 
         <form onSubmit={verify} className="space-y-2">

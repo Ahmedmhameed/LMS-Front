@@ -4,6 +4,24 @@ import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
 import { loadEnv, type Plugin } from 'vite'
+import brand from './src/config/brand.json' with { type: 'json' }
+
+function brandMetadata(): Plugin {
+  const fields: Record<string, string> = {
+    __BRAND_NAME__: brand.name,
+    __BRAND_TAGLINE__: brand.tagline.ar,
+    __BRAND_FAVICON__: brand.favicon,
+  }
+  const escaped: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }
+  return {
+    name: 'moodls-brand',
+    transformIndexHtml: {
+      order: 'pre',
+      handler: (html) => html.replace(/__BRAND_(?:NAME|TAGLINE|FAVICON)__/g, (field) =>
+        fields[field].replace(/[&<>"]/g, (character) => escaped[character])),
+    },
+  }
+}
 
 // https://vite.dev/config/
 function contentSecurityPolicy(apiBase: string): { policy: string; plugin: Plugin } {
@@ -50,6 +68,7 @@ export default defineConfig(({ mode }) => {
       headers: { 'Content-Security-Policy': `${policy}; frame-ancestors 'none'` },
     },
     plugins: [
+      brandMetadata(),
       plugin,
       tailwindcss(),
       react(),

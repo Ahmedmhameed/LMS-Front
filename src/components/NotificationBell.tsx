@@ -72,12 +72,12 @@ export const NotificationBell: React.FC = () => {
     <div className="relative" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen(prev => !prev)}
-        className="relative p-2 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition"
+        className="relative p-2 text-text-muted dark:text-text-secondary hover:bg-surface-muted dark:hover:bg-tone-800 rounded-lg transition"
         title={t("ui.notifications")}
       >
         <Bell className="w-5 h-5" />
         {unreadCount > 0 && (
-          <span className="absolute top-1 end-1 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white">
+          <span className="absolute top-1 end-1 flex h-4 w-4 items-center justify-center rounded-full bg-danger-500 text-[10px] font-bold text-white">
             {unreadCount > 9 ? '9+' : unreadCount}
           </span>
         )}
@@ -90,16 +90,16 @@ export const NotificationBell: React.FC = () => {
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllRead}
-                className="text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 font-semibold"
+                className="text-action-link dark:text-action-link hover:underline flex items-center gap-1 font-semibold"
               >
                 <CheckCheck className="w-3.5 h-3.5" /> {t("ui.markAllRead")}
               </button>
             )}
           </div>
 
-          <div className="max-h-72 overflow-y-auto divide-y divide-slate-100 dark:divide-slate-800">
+          <div className="max-h-72 overflow-y-auto divide-y divide-tone-100 dark:divide-tone-800">
             {notifications.length === 0 ? (
-              <div className="p-6 text-center text-slate-400">{t("ui.noNotifications")}</div>
+              <div className="p-6 text-center text-text-muted">{t("ui.noNotifications")}</div>
             ) : (
               notifications.map(n => {
                 const isUnread = !n.read_at;
@@ -109,7 +109,7 @@ export const NotificationBell: React.FC = () => {
                     key={n.id}
                     onClick={() => handleMarkAsRead(n.id, n.url)}
                     className={`p-3 cursor-pointer hover:bg-surface-hover/60 transition ${
-                      isUnread ? 'bg-indigo-50/40 dark:bg-indigo-950/20 font-semibold' : ''
+                      isUnread ? 'bg-brand-50/40 dark:bg-brand-950/20 font-semibold' : ''
                     }`}
                   >
                     {n.title && (
@@ -118,7 +118,7 @@ export const NotificationBell: React.FC = () => {
                       </p>
                     )}
                     <p className="text-text leading-snug">{safeMessage}</p>
-                    <span className="text-[10px] text-slate-400 mt-1 block">
+                    <span className="text-[10px] text-text-muted mt-1 block">
                       {formatDateTime(new Date(n.created_at))}
                     </span>
                   </div>

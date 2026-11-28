@@ -26,7 +26,7 @@ export const QuizSubmissionDialog: React.FC<QuizSubmissionDialogProps> = ({
       isOpen={isOpen}
       onClose={onClose}
       title={
-        <div className="flex items-center gap-3 text-amber-600">
+        <div className="flex items-center gap-3 text-warning-600">
           <ShieldAlert className="w-8 h-8 shrink-0" />
           <span>{t("ui.submitQuizAttempt2")}</span>
         </div>
@@ -40,7 +40,7 @@ export const QuizSubmissionDialog: React.FC<QuizSubmissionDialogProps> = ({
             variant="primary"
             onClick={onConfirm}
             isLoading={isSubmitting}
-            className="bg-emerald-600 hover:bg-emerald-700"
+            className="bg-success-600 hover:bg-success-700"
           >
             {t("ui.confirmSubmission")}
           </Button>
@@ -48,11 +48,11 @@ export const QuizSubmissionDialog: React.FC<QuizSubmissionDialogProps> = ({
       }
     >
       {unansweredCount > 0 ? (
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-text-muted">
           {t("student.unanswered", { remaining: formatNumber(unansweredCount) })}
         </p>
       ) : (
-        <p className="text-sm text-slate-600">
+        <p className="text-sm text-text-muted">
           {t("ui.allQuestionsHaveBeenAnsweredOnceSubmitted")}
         </p>
       )}

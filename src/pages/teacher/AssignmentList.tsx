@@ -91,7 +91,7 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
         <form onSubmit={handleCreate} className="bg-surface-elevated border border-border rounded-xl p-5 space-y-4 shadow-sm">
           <h4 className="font-medium text-text">{t("ui.createAssignment")}</h4>
           {error && (
-            <div className="bg-red-500/10 border border-red-500/20 text-red-600 px-4 py-3 rounded-lg text-sm">
+            <div className="bg-danger-500/10 border border-danger-500/20 text-danger-600 px-4 py-3 rounded-lg text-sm">
               {error}
             </div>
           )}
@@ -102,7 +102,7 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
               value={title}
               onChange={e => setTitle(e.target.value)}
               required
-              className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+              className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
             />
           </div>
           <div>
@@ -111,7 +111,7 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
               value={description}
               onChange={e => setDescription(e.target.value)}
               rows={3}
-              className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+              className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
             />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -121,7 +121,7 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
                 type="datetime-local"
                 value={dueAt}
                 onChange={e => setDueAt(e.target.value)}
-                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
               />
             </div>
             <div>
@@ -129,7 +129,7 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
               <select
                 value={aiGradingMode}
                 onChange={e => setAiGradingMode(e.target.value)}
-                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
               >
                 <option value="review_required">{t("ui.reviewRequired")}</option>
                 <option value="auto_release">{t("ui.autoRelease")}</option>
@@ -172,7 +172,7 @@ export function AssignmentList({ courseId, assignments }: AssignmentListProps) {
                 <p className="font-medium text-text">{assignment.title}</p>
                 <p className="text-sm text-muted mt-1 line-clamp-1">{assignment.description}</p>
                 <div className="flex items-center gap-3 mt-2 text-xs text-muted">
-                  <span className={`px-2 py-0.5 rounded border font-medium ${ assignment.status === 'published' ? 'bg-green-500/10 text-green-700 border-green-500/20' : assignment.status === 'draft' ? 'bg-amber-500/10 text-amber-700 border-amber-500/20' : 'bg-surface-active text-secondary border-border' }`}>
+                  <span className={`px-2 py-0.5 rounded border font-medium ${ assignment.status === 'published' ? 'bg-success-500/10 text-success-700 border-success-500/20' : assignment.status === 'draft' ? 'bg-warning-500/10 text-warning-700 border-warning-500/20' : 'bg-surface-active text-secondary border-border' }`}>
                     {assessmentLabel(t, assignment.status)}
                   </span>
                   {assignment.due_at && (

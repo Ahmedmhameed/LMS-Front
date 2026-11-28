@@ -128,13 +128,13 @@ export function EnrollmentManager({ courseId, courseName }: EnrollmentManagerPro
       )}
 
       {error && (
-        <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-4 py-3 rounded-md text-xs font-mono">
+        <div className="bg-danger-500/10 border border-danger-500/20 text-danger-400 px-4 py-3 rounded-md text-xs font-mono">
           {error}
         </div>
       )}
 
-      <div className="bg-amber-500/10 border border-amber-500/20 rounded-md p-3.5 text-xs text-amber-300 font-mono flex items-start gap-2.5">
-        <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+      <div className="bg-warning-500/10 border border-warning-500/20 rounded-md p-3.5 text-xs text-warning-300 font-mono flex items-start gap-2.5">
+        <AlertCircle className="w-4 h-4 text-warning-400 shrink-0 mt-0.5" />
         <div>
           <strong>{t("ui.note")}</strong> {t("ui.enrollmentRequiresASpecificStudent") + " "}<code className="bg-surface px-1.5 py-0.5 rounded text-text">user_id</code>{t("ui.obtainTheIdFromTheAdminDirectory")}
         </div>
@@ -168,7 +168,7 @@ export function EnrollmentManager({ courseId, courseName }: EnrollmentManagerPro
               </div>
               <button
                 onClick={() => handleRemove(studentId)}
-                className="p-2 text-muted hover:text-rose-400 transition-colors rounded-md hover:bg-rose-500/10"
+                className="p-2 text-muted hover:text-danger-400 transition-colors rounded-md hover:bg-danger-500/10"
                 title={t("ui.removeStudent2")}
               >
                 <Trash2 className="w-4 h-4" />

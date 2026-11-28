@@ -67,7 +67,7 @@ export function UserEditForm({ user, currentPage, onClose, onSaved }: UserEditFo
           </button>
         </div>
         {error && (
-          <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-4 py-3 rounded-md text-xs font-mono">
+          <div className="bg-danger-500/10 border border-danger-500/20 text-danger-400 px-4 py-3 rounded-md text-xs font-mono">
             {error}
           </div>
         )}
@@ -92,8 +92,8 @@ export function UserEditForm({ user, currentPage, onClose, onSaved }: UserEditFo
               className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-sm text-text focus:outline-none focus:border-primary transition-colors font-mono"
             />
           </div>
-          <div className="bg-amber-500/10 border border-amber-500/20 rounded-md p-3 text-xs font-mono text-amber-300 flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+          <div className="bg-warning-500/10 border border-warning-500/20 rounded-md p-3 text-xs font-mono text-warning-300 flex items-start gap-2">
+            <AlertCircle className="w-4 h-4 text-warning-400 shrink-0 mt-0.5" />
             <span>
               {t("ui.roleModificationIsManagedThroughAdministrativePolicy")}
             </span>

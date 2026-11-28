@@ -63,7 +63,7 @@ export function TeacherAnalytics({ courseId }: TeacherAnalyticsProps) {
 
   if (error) {
     return (
-      <Panel variant="bordered" className="p-4 bg-rose-500/10 border-rose-500/20 text-rose-400 font-mono text-xs">
+      <Panel variant="bordered" className="p-4 bg-danger-500/10 border-danger-500/20 text-danger-400 font-mono text-xs">
         <AlertCircle className="w-4 h-4 inline-block me-2" />
         {t("ui.failedToLoadAnalyticsData")}
       </Panel>
@@ -99,7 +99,7 @@ export function TeacherAnalytics({ courseId }: TeacherAnalyticsProps) {
         </Panel>
         <Panel variant="bordered" className="p-4 bg-surface-elevated">
           <p className="text-xs font-mono uppercase tracking-wider text-muted">{t("ui.atRiskStudents")}</p>
-          <p className={`text-2xl font-mono font-bold ${atRiskStudents.length > 0 ? 'text-amber-400' : 'text-emerald-400'} mt-2`}>
+          <p className={`text-2xl font-mono font-bold ${atRiskStudents.length > 0 ? 'text-warning-400' : 'text-success-400'} mt-2`}>
             {atRiskStudents.length}
           </p>
         </Panel>
@@ -109,7 +109,7 @@ export function TeacherAnalytics({ courseId }: TeacherAnalyticsProps) {
       <Panel variant="bordered" className="p-5 bg-surface-elevated">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <AlertTriangle className="w-5 h-5 text-amber-400" />
+            <AlertTriangle className="w-5 h-5 text-warning-400" />
             <h4 className="text-sm font-semibold text-text">{t("ui.atRiskAcademicAlerts")}</h4>
           </div>
           <span className="text-xs font-mono text-muted">{atRiskStudents.length} {t("ui.studentsFlagged")}</span>
@@ -117,16 +117,16 @@ export function TeacherAnalytics({ courseId }: TeacherAnalyticsProps) {
 
         {atRiskStudents.length === 0 ? (
           <div className="py-6 text-center text-xs text-muted flex items-center justify-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 text-success-400" />
             {t("ui.noStudentsCurrentlyMeetAtRiskThresholds")}
           </div>
         ) : (
           <div className="space-y-3">
             {atRiskStudents.map((s) => (
-              <div key={s.student_id} className="p-3 bg-surface-deep rounded border border-amber-500/20 text-xs space-y-1">
+              <div key={s.student_id} className="p-3 bg-surface-deep rounded border border-warning-500/20 text-xs space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="font-semibold text-text">{s.student_name} ({s.student_email})</span>
-                  <span className={`px-2 py-0.5 rounded text-[10px] uppercase font-mono font-bold ${s.risk_level === 'high' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-amber-500/20 text-amber-300 border border-amber-500/30'}`}>
+                  <span className={`px-2 py-0.5 rounded text-[10px] uppercase font-mono font-bold ${s.risk_level === 'high' ? 'bg-danger-500/20 text-danger-300 border border-danger-500/30' : 'bg-warning-500/20 text-warning-300 border border-warning-500/30'}`}>
                     {s.risk_level} {t("ui.risk")}
                   </span>
                 </div>
@@ -171,7 +171,7 @@ export function TeacherAnalytics({ courseId }: TeacherAnalyticsProps) {
                     <td className="py-2.5 px-3 text-end">{a.completion_rate}%</td>
                     <td className="py-2.5 px-3 text-end text-primary font-bold">{a.avg_score}</td>
                     <td className="py-2.5 px-3 text-end">{a.min_score} / {a.max_score}</td>
-                    <td className="py-2.5 px-3 text-end text-amber-400">{a.late_count}</td>
+                    <td className="py-2.5 px-3 text-end text-warning-400">{a.late_count}</td>
                   </tr>
                 ))}
               </tbody>

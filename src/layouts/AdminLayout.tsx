@@ -1,3 +1,5 @@
+import { BrandLogo } from "../components/BrandMark";
+import { brand } from "../config/brand";
 import { useTranslation } from "react-i18next";
 import { LanguageToggle } from "../components/LanguageToggle";
 import { useState, useEffect } from "react";
@@ -87,7 +89,7 @@ export function AdminLayout() {
         >
           <Menu className="w-5 h-5" />
         </button>
-        <div className="font-semibold text-text">{t("ui.lmsAdmin")}</div>
+        <div className="font-semibold text-text">{t("ui.lmsAdmin", { brandName: brand.shortName })}</div>
         <div className="w-9" /> {/* Spacer */}
       </div>
 
@@ -99,8 +101,8 @@ export function AdminLayout() {
       >
         <div className="p-4 flex items-center justify-between border-b border-border">
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center text-white font-bold">
-              M
+            <div className="w-8 h-8 rounded-lg bg-brand-600 flex items-center justify-center text-white font-bold">
+              <BrandLogo className="w-6 h-6 invert" />
             </div>
             <span className="font-semibold text-text">{t("ui.adminConsole")}</span>
           </div>
@@ -127,7 +129,7 @@ export function AdminLayout() {
                     className={({ isActive }) =>
                       `flex items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium transition-colors ${
                         isActive
-                          ? "bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-400"
+                          ? "bg-brand-50 dark:bg-brand-900/20 text-action-link dark:text-action-link"
                           : "text-text hover:bg-surface-elevated"
                       }`
                     }
@@ -223,7 +225,7 @@ export function AdminLayout() {
                     <span className="text-success font-medium">{t("ui.connected")}</span>
                   </div>
                   <div className="mt-2 pt-2 border-t border-border text-center">
-                    <button className="text-[10px] uppercase font-bold tracking-wider text-indigo-600 hover:text-indigo-700 flex items-center justify-center gap-1 w-full">
+                    <button className="text-[10px] uppercase font-bold tracking-wider text-action-link hover:text-action-link flex items-center justify-center gap-1 w-full">
                       <RefreshCw className="w-3 h-3" /> {t("ui.checkNow")}
                     </button>
                   </div>

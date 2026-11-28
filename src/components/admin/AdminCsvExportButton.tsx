@@ -48,7 +48,7 @@ export function AdminCsvExportButton({ resource, filters }: {
         {!pending && <Download className="size-4" aria-hidden="true" />}
         {t("admin.exportCsv")}
       </Button>
-      {failed && <p role="alert" className="mt-1 text-xs text-rose-600 dark:text-rose-400">{t("admin.exportCsvFailed")}</p>}
+      {failed && <p role="alert" className="mt-1 text-xs text-danger-600 dark:text-danger-400">{t("admin.exportCsvFailed")}</p>}
     </div>
   );
 }

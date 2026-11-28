@@ -96,13 +96,13 @@ export const AddResourceDialog: React.FC<AddResourceDialogProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-resource-title"
-      className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-surface-muted/60 backdrop-blur-sm flex items-center justify-center p-4"
     >
-      <form onSubmit={handleCreateResource} className="bg-slate-900 border border-slate-800 p-6 rounded-2xl max-w-md w-full space-y-4 shadow-2xl">
+      <form onSubmit={handleCreateResource} className="bg-surface-muted border border-tone-800 p-6 rounded-2xl max-w-md w-full space-y-4 shadow-2xl">
         <h3 id="add-resource-title" className="text-lg font-bold text-white">Add Attachment Resource</h3>
-        {error && <div className="text-xs text-red-400 bg-red-500/10 p-2 rounded">{error}</div>}
+        {error && <div className="text-xs text-danger-400 bg-danger-500/10 p-2 rounded">{error}</div>}
         <div>
-          <label htmlFor="resource-title" className="text-xs text-slate-400 block mb-1">Title</label>
+          <label htmlFor="resource-title" className="text-xs text-text-muted block mb-1">Title</label>
           <input
             id="resource-title"
             type="text"
@@ -110,16 +110,16 @@ export const AddResourceDialog: React.FC<AddResourceDialogProps> = ({
             value={resourceTitle}
             onChange={(e) => setResourceTitle(e.target.value)}
             placeholder="e.g. Lecture Slides PDF"
-            className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+            className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
           />
         </div>
         <div>
-          <label htmlFor="resource-type" className="text-xs text-slate-400 block mb-1">Resource Type</label>
+          <label htmlFor="resource-type" className="text-xs text-text-muted block mb-1">Resource Type</label>
           <select
             id="resource-type"
             value={resourceType}
             onChange={(e) => setResourceType(e.target.value as 'file' | 'url' | 'page')}
-            className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+            className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
           >
             <option value="page">Native HTML Page</option>
             <option value="url">External Web Link</option>
@@ -129,20 +129,20 @@ export const AddResourceDialog: React.FC<AddResourceDialogProps> = ({
 
         {resourceType === 'file' && (
           <div>
-            <label htmlFor="upload-file" className="text-xs text-slate-400 block mb-1">Upload File (Max 20MB)</label>
+            <label htmlFor="upload-file" className="text-xs text-text-muted block mb-1">Upload File (Max 20MB)</label>
             <input
               id="upload-file"
               type="file"
               required
               onChange={(e) => setFileObj(e.target.files?.[0] || null)}
-              className="w-full text-xs text-slate-400 file:me-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:bg-indigo-600/20 file:text-indigo-300 hover:file:bg-indigo-600/30"
+              className="w-full text-xs text-text-muted file:me-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:bg-brand-600/20 file:text-brand-300 hover:file:bg-brand-600/30"
             />
           </div>
         )}
 
         {resourceType === 'url' && (
           <div>
-            <label htmlFor="external-url" className="text-xs text-slate-400 block mb-1">External URL</label>
+            <label htmlFor="external-url" className="text-xs text-text-muted block mb-1">External URL</label>
             <input
               id="external-url"
               type="url"
@@ -150,14 +150,14 @@ export const AddResourceDialog: React.FC<AddResourceDialogProps> = ({
               value={externalUrl}
               onChange={(e) => setExternalUrl(e.target.value)}
               placeholder="https://example.com/docs"
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
             />
           </div>
         )}
 
         {resourceType === 'page' && (
           <div>
-            <label htmlFor="page-content" className="text-xs text-slate-400 block mb-1">Page Content</label>
+            <label htmlFor="page-content" className="text-xs text-text-muted block mb-1">Page Content</label>
             <textarea
               id="page-content"
               rows={4}
@@ -165,7 +165,7 @@ export const AddResourceDialog: React.FC<AddResourceDialogProps> = ({
               value={contentHtml}
               onChange={(e) => setContentHtml(e.target.value)}
               placeholder="<p>Supplementary reading content...</p>"
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
             />
           </div>
         )}
@@ -174,14 +174,14 @@ export const AddResourceDialog: React.FC<AddResourceDialogProps> = ({
           <button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="px-4 py-2 bg-slate-800 text-slate-300 rounded-lg text-sm"
+            className="px-4 py-2 bg-tone-800 text-text-secondary rounded-lg text-sm"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={isSubmitting}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm font-medium"
+            className="px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white rounded-lg text-sm font-medium"
           >
             {isSubmitting ? 'Saving...' : 'Add Resource'}
           </button>

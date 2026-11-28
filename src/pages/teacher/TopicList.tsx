@@ -113,7 +113,7 @@ export function TopicList({ courseId, topics }: TopicListProps) {
         <Panel variant="bordered" className="p-5 bg-surface-elevated space-y-4 border-border">
           <h4 className="font-medium text-sm text-text">{editingTopic.id ? t("ui.editTopic") : t("ui.newTopic")}</h4>
           {error && (
-            <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-4 py-3 rounded-md text-xs font-mono">
+            <div className="bg-danger-500/10 border border-danger-500/20 text-danger-400 px-4 py-3 rounded-md text-xs font-mono">
               {error}
             </div>
           )}
@@ -180,7 +180,7 @@ export function TopicList({ courseId, topics }: TopicListProps) {
                   <span className="text-xs font-mono text-accent-teal mt-1 block capitalize">{t("ui.status2") + " "}{topic.extraction_status}</span>
                 )}
                 {topic.extraction_error && (
-                  <p className="text-xs font-mono text-rose-400 mt-1">{topic.extraction_error}</p>
+                  <p className="text-xs font-mono text-danger-400 mt-1">{topic.extraction_error}</p>
                 )}
               </div>
               <div className="flex items-center gap-2">
@@ -216,7 +216,7 @@ export function TopicList({ courseId, topics }: TopicListProps) {
                       deleteMutation.mutate(topic.id);
                     }
                   }}
-                  className="p-2 text-muted hover:text-rose-400 transition-colors rounded-md hover:bg-rose-500/10"
+                  className="p-2 text-muted hover:text-danger-400 transition-colors rounded-md hover:bg-danger-500/10"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>

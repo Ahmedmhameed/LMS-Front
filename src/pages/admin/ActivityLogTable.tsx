@@ -118,7 +118,7 @@ export function ActivityLogTable() {
                     log.category === 'AI'
                       ? 'bg-accent-teal/10 text-accent-teal border-accent-teal/20'
                       : log.category === 'SECURITY'
-                      ? 'bg-rose-500/10 text-rose-400 border-rose-500/20'
+                      ? 'bg-danger-500/10 text-danger-400 border-danger-500/20'
                       : 'bg-primary/10 text-primary border-primary/20'
                   }`}>
                     {log.category}

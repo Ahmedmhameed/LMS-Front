@@ -29,7 +29,7 @@ export function QuestionRenderer({ question, answer, onChange, disabled }: Quest
       <div className="flex items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-2">
-            <span className="text-xs font-medium px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 dark:text-blue-400 border border-blue-500/20">
+            <span className="text-xs font-medium px-2 py-0.5 rounded bg-brand-500/10 text-action-link dark:text-action-link border border-brand-500/20">
               {assessmentLabel(t, question.type)}
             </span>
             <span className="text-xs text-muted">{question.points} {" " + t("ui.pts")}</span>
@@ -55,8 +55,8 @@ export function QuestionRenderer({ question, answer, onChange, disabled }: Quest
                     onClick={() => handleSelectOption(optionKey)}
                     className={`w-full text-start px-4 py-3 rounded-lg border text-sm transition-colors ${
                       currentAnswer.selected_option === optionKey
-                        ? 'bg-blue-500/10 border-blue-500/40 text-blue-700 dark:text-blue-300 font-medium'
-                        : 'bg-slate-50 dark:bg-slate-950 border-border text-secondary hover:border-slate-300 dark:hover:border-slate-700'
+                        ? 'bg-brand-500/10 border-brand-500/40 text-action-link dark:text-brand-300 font-medium'
+                        : 'bg-surface-muted dark:bg-surface-muted border-border text-secondary hover:border-tone-300 dark:hover:border-tone-700'
                     } ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                   >
                     <span className="font-mono font-bold me-2">{optionKey}.</span>
@@ -77,8 +77,8 @@ export function QuestionRenderer({ question, answer, onChange, disabled }: Quest
                   onClick={() => handleSelectOption(key)}
                   className={`w-full text-start px-4 py-3 rounded-lg border text-sm transition-colors ${
                     currentAnswer.selected_option === key
-                      ? 'bg-blue-500/10 border-blue-500/40 text-blue-700 dark:text-blue-300 font-medium'
-                      : 'bg-slate-50 dark:bg-slate-950 border-border text-secondary hover:border-slate-300 dark:hover:border-slate-700'
+                      ? 'bg-brand-500/10 border-brand-500/40 text-action-link dark:text-brand-300 font-medium'
+                      : 'bg-surface-muted dark:bg-surface-muted border-border text-secondary hover:border-tone-300 dark:hover:border-tone-700'
                   } ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
                 >
                   <span className="font-mono font-bold me-2">{key}.</span>
@@ -102,8 +102,8 @@ export function QuestionRenderer({ question, answer, onChange, disabled }: Quest
               onClick={() => handleSelectOption(option)}
               className={`px-4 py-2 rounded-lg border text-sm transition-colors ${
                 currentAnswer.selected_option === option
-                  ? 'bg-blue-500/10 border-blue-500/40 text-blue-700 dark:text-blue-300 font-medium'
-                  : 'bg-slate-50 dark:bg-slate-950 border-border text-secondary hover:border-slate-300 dark:hover:border-slate-700'
+                  ? 'bg-brand-500/10 border-brand-500/40 text-action-link dark:text-brand-300 font-medium'
+                  : 'bg-surface-muted dark:bg-surface-muted border-border text-secondary hover:border-tone-300 dark:hover:border-tone-700'
               } ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}`}
             >
               {option}
@@ -119,7 +119,7 @@ export function QuestionRenderer({ question, answer, onChange, disabled }: Quest
           disabled={disabled}
           rows={question.type === 'essay' ? 6 : 3}
           placeholder={t("ui.typeYourAnswerHere")}
-          className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 rounded-lg px-4 py-3 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 disabled:opacity-50"
+          className="w-full bg-surface-muted dark:bg-surface-muted border border-tone-300 dark:border-tone-800 rounded-lg px-4 py-3 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500 disabled:opacity-50"
         />
       )}
     </div>

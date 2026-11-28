@@ -1,3 +1,4 @@
+import { BrandLogo, BrandWordmark } from "../BrandMark";
 import { useTranslation } from "react-i18next";
 import { LanguageToggle } from "../LanguageToggle";
 import React, { useState } from 'react';
@@ -15,14 +16,9 @@ export const HomeHeader: React.FC = () => {
       <div className="max-w-7xl mx-auto px-5 sm:px-8 h-full flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded bg-lp-text text-lp-canvas font-bold flex items-center justify-center">
-            m
+            <BrandLogo className="w-6 h-6 invert dark:invert-0" />
           </div>
-          <span className="text-xl font-bold tracking-tight">
-            LMS
-            <span className="text-lp-ai ms-1 text-xs px-1.5 py-0.5 rounded bg-lp-ai-soft font-medium">
-              AI
-            </span>
-          </span>
+          <BrandWordmark className="text-xl font-bold tracking-tight" badgeClassName="text-lp-ai ms-1 text-xs px-1.5 py-0.5 rounded bg-lp-ai-soft font-medium" />
         </div>
 
         <nav className="hidden md:flex items-center gap-8">

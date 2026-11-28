@@ -102,7 +102,7 @@ export function SubmissionReviewDetail() {
           </div>
           <p className="text-xs font-mono text-muted mt-1">
             {t("ui.submitted2") + " "}{submission.submitted_at ? formatDateTime(new Date(submission.submitted_at)) : '—'} ·{' '}
-            <span className={`capitalize font-semibold ${ submission.status === 'released' ? 'text-green-600 dark:text-green-400' : 'text-amber-600 dark:text-amber-400' }`}>
+            <span className={`capitalize font-semibold ${ submission.status === 'released' ? 'text-success-600 dark:text-success-400' : 'text-warning-600 dark:text-warning-400' }`}>
               {assessmentLabel(t, submission.status)}
             </span>
           </p>
@@ -124,7 +124,7 @@ export function SubmissionReviewDetail() {
       </div>
 
       {submission.answers_pending_ai > 0 && (
-        <div className="bg-amber-500/10 dark:bg-amber-500/20 border border-amber-500/30 dark:border-amber-500/40 text-amber-600 dark:text-amber-400 px-4 py-2.5 rounded text-xs font-mono flex items-center gap-2">
+        <div className="bg-warning-500/10 dark:bg-warning-500/20 border border-warning-500/30 dark:border-warning-500/40 text-warning-600 dark:text-warning-400 px-4 py-2.5 rounded text-xs font-mono flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           {submission.answers_pending_ai} {t("ui.answerSAwaitingAiSignalCalculation")}
         </div>

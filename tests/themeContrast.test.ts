@@ -4,9 +4,10 @@ import { readFileSync } from "node:fs";
 
 const css = readFileSync("src/index.css", "utf8");
 
-const darkRules = css.match(/^\.dark \{([^}]+)\}/m)?.[1] ?? "";
+const palette = css.match(/^@theme static \{([^}]+)\}/m)?.[1] ?? "";
+const darkRules = css.match(/^:root\[data-theme="dark"\] \{([^}]+)\}/m)?.[1] ?? "";
 const colors = new Map(
-  Array.from(darkRules.matchAll(/(--[\w-]+):\s*([^;]+);/g), ([, name, value]) => [name, value.trim()]),
+  Array.from((palette + darkRules).matchAll(/(--[\w-]+):\s*([^;]+);/g), ([, name, value]) => [name, value.trim()]),
 );
 
 function luminance(token: string): number {
@@ -25,13 +26,13 @@ function luminance(token: string): number {
 describe("dark theme contrast", () => {
   it.each([
     ["--graphite-100", "--surface-1", 3],
-    ["--graphite-100", "--color-surface-val", 4.5],
-    ["--graphite-200", "--color-surface-val", 4.5],
-    ["--graphite-300", "--color-surface-val", 4.5],
+    ["--graphite-100", "--theme-surface", 4.5],
+    ["--graphite-200", "--theme-surface", 4.5],
+    ["--graphite-300", "--theme-surface", 4.5],
     ["--graphite-400", "--surface-1", 4.5],
-    ["--graphite-500", "--color-surface-elevated-val", 4.5],
-    ["--color-text-subtle-val", "--color-surface-elevated-val", 4.5],
-    ["--color-action-link-val", "--color-surface-val", 4.5],
+    ["--graphite-500", "--theme-surface-elevated", 4.5],
+    ["--theme-text-subtle", "--theme-surface-elevated", 4.5],
+    ["--theme-action-link", "--theme-surface", 4.5],
   ])("%s meets the contrast threshold on %s", (text, background, minimum) => {
     const levels = [luminance(text), luminance(background)].sort((a, b) => b - a);
     expect((levels[0] + 0.05) / (levels[1] + 0.05)).toBeGreaterThanOrEqual(minimum);

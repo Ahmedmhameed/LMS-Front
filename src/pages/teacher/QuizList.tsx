@@ -158,19 +158,19 @@ export const QuizList: React.FC = () => {
 
                 <div className="grid grid-cols-2 gap-2 text-xs text-muted bg-surface-elevated p-3 rounded-lg border border-border-subtle">
                   <div className="flex items-center gap-1.5">
-                    <Clock className="w-4 h-4 text-indigo-500" />
+                    <Clock className="w-4 h-4 text-brand-500" />
                     <span>{t("ui.duration") + " "}{quiz.duration_minutes} {t("ui.mins")}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle className="w-4 h-4 text-emerald-500" />
+                    <CheckCircle className="w-4 h-4 text-success-500" />
                     <span>{t("ui.passing") + " "}{quiz.passing_grade_percent}%</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <HelpCircle className="w-4 h-4 text-purple-500" />
+                    <HelpCircle className="w-4 h-4 text-brand-500" />
                     <span>{t("ui.questions3") + " "}{qCount} {t("ui.attached2")}</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <Shuffle className="w-4 h-4 text-amber-500" />
+                    <Shuffle className="w-4 h-4 text-warning-500" />
                     <span>{t("ui.shuffle") + " "}{quiz.shuffle_questions ? t("ui.yes") : t("ui.no")}</span>
                   </div>
                 </div>
@@ -315,7 +315,7 @@ export const QuizList: React.FC = () => {
                   <label
                     key={q.id}
                     onClick={() => setSelectedQuestionId(q.id)}
-                    className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer text-xs transition ${ selectedQuestionId === q.id ? 'bg-indigo-50 /20 border-indigo-500 font-semibold text-indigo-900 ' : 'bg-surface-elevated border-border text-secondary hover:bg-surface-hover ' }`}
+                    className={`flex items-center gap-3 p-3 rounded-lg border cursor-pointer text-xs transition ${ selectedQuestionId === q.id ? 'bg-brand-50 /20 border-brand-500 font-semibold text-brand-900 ' : 'bg-surface-elevated border-border text-secondary hover:bg-surface-hover ' }`}
                   >
                     <input
                       type="radio"

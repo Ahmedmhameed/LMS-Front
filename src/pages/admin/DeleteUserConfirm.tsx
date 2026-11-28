@@ -67,11 +67,11 @@ export function DeleteUserConfirm({ user, currentPage, onClose, onDeleted }: Del
       <p className="text-xs text-muted leading-relaxed">
         {t("ui.areYouSureYouWantToPermanently") + " "}<span className="text-text font-medium">{user.name}</span> ({user.email}{t("ui.thisActionWillRevokeAllPermissionsImmediately")}
       </p>
-      <div className="bg-amber-500/10 border border-amber-500/20 rounded-md p-3 text-xs font-mono text-amber-300">
+      <div className="bg-warning-500/10 border border-warning-500/20 rounded-md p-3 text-xs font-mono text-warning-300">
         <strong>{t("ui.warning")}</strong> {t("ui.deletingAccountsMayCauseOrphanedCourseEnrollments")}
       </div>
       {error && (
-        <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-4 py-3 rounded-md text-xs font-mono">
+        <div className="bg-danger-500/10 border border-danger-500/20 text-danger-400 px-4 py-3 rounded-md text-xs font-mono">
           {error}
         </div>
       )}
@@ -84,7 +84,7 @@ export function DeleteUserConfirm({ user, currentPage, onClose, onDeleted }: Del
           value={confirmText}
           onChange={e => setConfirmText(e.target.value)}
           placeholder={user.email}
-          className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-xs text-text font-mono focus:outline-none focus:border-rose-400 transition-colors"
+          className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-xs text-text font-mono focus:outline-none focus:border-danger-400 transition-colors"
         />
       </div>
     </ConfirmDialog>

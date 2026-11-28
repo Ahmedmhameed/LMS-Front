@@ -35,7 +35,7 @@ export function TeacherSubmissions() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -43,7 +43,7 @@ export function TeacherSubmissions() {
   if (error) {
     return (
       <div className="bg-surface-elevated border border-border rounded-xl p-8 text-center">
-        <p className="text-red-400">{t("ui.failedToLoadSubmissions")}</p>
+        <p className="text-danger-400">{t("ui.failedToLoadSubmissions")}</p>
       </div>
     );
   }
@@ -73,14 +73,14 @@ export function TeacherSubmissions() {
                   {submission.assignment_title ?? t("shared.assignmentReference", { id: submission.assignment_id })}
                 </p>
                 <div className="flex items-center gap-3 mt-2 text-xs text-muted">
-                  <span className={`px-2 py-0.5 rounded border ${ submission.status === 'released' ? 'bg-green-500/10 text-green-400 border-green-500/20' : submission.status === 'submitted' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' : 'bg-surface-active text-muted border-border-alt' }`}>
+                  <span className={`px-2 py-0.5 rounded border ${ submission.status === 'released' ? 'bg-success-500/10 text-success-400 border-success-500/20' : submission.status === 'submitted' ? 'bg-warning-500/10 text-warning-400 border-warning-500/20' : 'bg-surface-active text-muted border-border-alt' }`}>
                     {assessmentLabel(t, submission.status)}
                   </span>
                   {submission.submitted_at && (
                     <span>{formatDate(new Date(submission.submitted_at))}</span>
                   )}
                   {submission.answers_pending_ai > 0 && (
-                    <span className="text-amber-400">{t("ui.processing")}</span>
+                    <span className="text-warning-400">{t("ui.processing")}</span>
                   )}
                 </div>
               </div>

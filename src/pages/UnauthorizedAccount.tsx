@@ -11,8 +11,8 @@ export function UnauthorizedAccount() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-surface p-4">
       <Panel variant="bordered" className="w-full max-w-md p-8 text-center bg-surface-elevated border-border space-y-4">
-        <div className="w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mx-auto">
-          <ShieldAlert className="w-6 h-6 text-rose-400" />
+        <div className="w-12 h-12 rounded-full bg-danger-500/10 border border-danger-500/20 flex items-center justify-center mx-auto">
+          <ShieldAlert className="w-6 h-6 text-danger-400" />
         </div>
         <div>
           <h1 className="text-base font-semibold text-text mb-1">{t("ui.unauthorizedAccount")}</h1>

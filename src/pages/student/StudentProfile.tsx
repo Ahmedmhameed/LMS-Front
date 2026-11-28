@@ -44,11 +44,11 @@ export function StudentProfile() {
             </div>
           </Panel>
 
-          <Panel variant="default" className="p-6 bg-emerald-500/5 border-emerald-500/20">
+          <Panel variant="default" className="p-6 bg-success-500/5 border-success-500/20">
             <div className="flex items-start gap-3">
-              <CheckCircle className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
+              <CheckCircle className="w-5 h-5 text-success-400 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <h4 className="text-xs font-mono font-bold uppercase text-emerald-400">{t("ui.selfServiceProfileEnabled")}</h4>
+                <h4 className="text-xs font-mono font-bold uppercase text-success-400">{t("ui.selfServiceProfileEnabled")}</h4>
                 <p className="text-xs text-text-secondary leading-relaxed">
                   {t("ui.youCanEditYourNameInstitutionDepartment")}
                 </p>

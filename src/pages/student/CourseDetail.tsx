@@ -57,7 +57,7 @@ export function CourseDetail() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -65,7 +65,7 @@ export function CourseDetail() {
   if (error || !course) {
     return (
       <div className="bg-surface border border-border rounded-xl p-8 text-center shadow-sm">
-        <p className="text-red-600 dark:text-red-400">{t("ui.courseNotFoundOrYouDonT")}</p>
+        <p className="text-danger-600 dark:text-danger-400">{t("ui.courseNotFoundOrYouDonT")}</p>
       </div>
     );
   }
@@ -76,15 +76,15 @@ export function CourseDetail() {
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="text-xl font-bold text-text">{course.name}</h2>
-            <p className="text-slate-600 dark:text-muted mt-1">{course.description}</p>
+            <p className="text-text-muted dark:text-muted mt-1">{course.description}</p>
           </div>
-          <span className="text-xs font-medium px-2 py-1 rounded bg-slate-100 dark:bg-surface-active text-secondary border border-border shrink-0">
+          <span className="text-xs font-medium px-2 py-1 rounded bg-surface-muted dark:bg-surface-active text-secondary border border-border shrink-0">
             {course.ai_grading_mode === 'review_required' ? t("ui.reviewRequired") : t("ui.autoRelease")}
           </span>
         </div>
 
         <div className="flex items-center justify-between mt-4 pt-4 border-t border-border">
-          <div className="flex items-center gap-6 text-sm text-slate-600 dark:text-muted">
+          <div className="flex items-center gap-6 text-sm text-text-muted dark:text-muted">
             <span className="flex items-center gap-2">
               <Users className="w-4 h-4" />
               {course.students_count} {" " + t("ui.students2")}
@@ -101,7 +101,7 @@ export function CourseDetail() {
 
           <Link
             to={`/courses/${courseId}/gradebook`}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-semibold transition"
+            className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-sm font-semibold transition"
           >
             {t("ui.viewMyGradebook")}
           </Link>
@@ -114,8 +114,8 @@ export function CourseDetail() {
           onClick={() => setActiveTab('modules')}
           className={`flex items-center gap-2 py-3 px-4 text-sm font-medium border-b-2 transition ${
             activeTab === 'modules'
-              ? 'border-indigo-600 dark:border-indigo-500 text-indigo-600 dark:text-indigo-400 bg-surface-active'
-              : 'border-transparent text-muted hover:text-slate-800 dark:hover:text-slate-200'
+              ? 'border-brand-600 dark:border-brand-500 text-action-link dark:text-action-link bg-surface-active'
+              : 'border-transparent text-muted hover:text-tone-800 dark:hover:text-tone-200'
           }`}
         >
           <FolderTree className="w-4 h-4" />
@@ -126,8 +126,8 @@ export function CourseDetail() {
           onClick={() => setActiveTab('announcements')}
           className={`flex items-center gap-2 py-3 px-4 text-sm font-medium border-b-2 transition ${
             activeTab === 'announcements'
-              ? 'border-indigo-600 dark:border-indigo-500 text-indigo-600 dark:text-indigo-400 bg-surface-active'
-              : 'border-transparent text-muted hover:text-slate-800 dark:hover:text-slate-200'
+              ? 'border-brand-600 dark:border-brand-500 text-action-link dark:text-action-link bg-surface-active'
+              : 'border-transparent text-muted hover:text-tone-800 dark:hover:text-tone-200'
           }`}
         >
           <Megaphone className="w-4 h-4" />
@@ -138,8 +138,8 @@ export function CourseDetail() {
           onClick={() => setActiveTab('forums')}
           className={`flex items-center gap-2 py-3 px-4 text-sm font-medium border-b-2 transition ${
             activeTab === 'forums'
-              ? 'border-indigo-600 dark:border-indigo-500 text-indigo-600 dark:text-indigo-400 bg-surface-active'
-              : 'border-transparent text-muted hover:text-slate-800 dark:hover:text-slate-200'
+              ? 'border-brand-600 dark:border-brand-500 text-action-link dark:text-action-link bg-surface-active'
+              : 'border-transparent text-muted hover:text-tone-800 dark:hover:text-tone-200'
           }`}
         >
           <MessageSquare className="w-4 h-4" />
@@ -172,20 +172,20 @@ export function CourseDetail() {
                   <Link
                     key={assignment.id as number}
                     to={`/assignments/${assignment.id as number}`}
-                    className="block bg-surface border border-border rounded-xl p-5 hover:border-slate-300 dark:hover:border-slate-700 transition-colors shadow-sm"
+                    className="block bg-surface border border-border rounded-xl p-5 hover:border-tone-300 dark:hover:border-tone-700 transition-colors shadow-sm"
                   >
                     <h4 className="font-semibold text-text">{assignment.title as string}</h4>
-                    <p className="text-sm text-slate-600 dark:text-muted mt-1 line-clamp-2">
+                    <p className="text-sm text-text-muted dark:text-muted mt-1 line-clamp-2">
                       {assignment.description as string}
                     </p>
                     <div className="flex items-center gap-3 mt-3 text-xs text-muted">
                       <span
                         className={`px-2 py-0.5 rounded border ${
                           assignment.status === 'published'
-                            ? 'bg-green-100 dark:bg-green-500/10 text-green-700 dark:text-green-400 border-green-200 dark:border-green-500/20'
+                            ? 'bg-success-100 dark:bg-success-500/10 text-success-700 dark:text-success-400 border-success-200 dark:border-success-500/20'
                             : assignment.status === 'draft'
-                            ? 'bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/20'
-                            : 'bg-slate-100 dark:bg-surface-active text-slate-600 dark:text-muted border-border'
+                            ? 'bg-warning-100 dark:bg-warning-500/10 text-warning-700 dark:text-warning-400 border-warning-200 dark:border-warning-500/20'
+                            : 'bg-surface-muted dark:bg-surface-active text-text-muted dark:text-muted border-border'
                         }`}
                       >
                         {assignment.status as string}

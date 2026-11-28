@@ -1,3 +1,4 @@
+import { brand } from "../config/brand";
 import { createInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
 import { safeStorage } from "../lib/safeStorage";
@@ -18,7 +19,7 @@ function applyLanguage(language: string) {
   const locale: Locale = language === "en" ? "en" : "ar";
   document.documentElement.lang = locale;
   document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
-  document.title = i18n.t("appTitle", { lng: locale });
+  document.title = i18n.t("appTitle", { lng: locale, brandName: brand.name });
 }
 
 void i18n.use(initReactI18next).init({

@@ -226,7 +226,7 @@ export function TakeAssignment() {
   if (createMutation.isPending || assignmentLoading) {
     return (
       <div className="flex flex-col items-center justify-center py-16 space-y-3">
-        <div className="w-8 h-8 border-3 border-teal-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-3 border-accent-500 border-t-transparent rounded-full animate-spin" />
         <span className="text-xs font-mono text-muted">{t("ui.initializingExamSession")}</span>
       </div>
     );
@@ -242,7 +242,7 @@ export function TakeAssignment() {
     return (
       <div className="max-w-xl mx-auto font-sans pt-8">
         <Panel variant="bordered" className="p-8 text-center space-y-4">
-          <p className="text-red-600 dark:text-red-400 font-mono text-xs font-semibold">
+          <p className="text-danger-600 dark:text-danger-400 font-mono text-xs font-semibold">
             {displayErr}
           </p>
           <Button variant="outline" size="sm" onClick={() => navigate('/assignments')}>
@@ -303,7 +303,7 @@ export function TakeAssignment() {
           <button
             type="button"
             onClick={() => setShowHistoryModal(true)}
-            className="text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 font-semibold"
+            className="text-action-link dark:text-action-link hover:underline flex items-center gap-1 font-semibold"
           >
             <History className="w-3.5 h-3.5" /> {" " + t("ui.viewAttemptHistory")}
           </button>
@@ -320,7 +320,7 @@ export function TakeAssignment() {
       {/* File Attachments Upload Section */}
       <Panel variant="bordered" className="p-5 space-y-3">
         <h3 className="font-bold text-sm text-[var(--graphite-900)] dark:text-[var(--graphite-100)] flex items-center gap-2">
-          <Upload className="w-4 h-4 text-indigo-600" /> {" " + t("ui.fileAttachmentsWorkSubmission")}
+          <Upload className="w-4 h-4 text-action-link" /> {" " + t("ui.fileAttachmentsWorkSubmission")}
         </h3>
         <AssignmentFileUploader
           files={uploadedFiles}

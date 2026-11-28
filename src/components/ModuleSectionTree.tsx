@@ -158,17 +158,17 @@ export const ModuleSectionTree: React.FC<Props> = ({
   const getLessonIcon = (type: string) => {
     switch (type) {
       case 'video':
-        return <Video className="w-4 h-4 text-indigo-400" />;
+        return <Video className="w-4 h-4 text-action-link" />;
       case 'audio':
-        return <Volume2 className="w-4 h-4 text-purple-400" />;
+        return <Volume2 className="w-4 h-4 text-brand-400" />;
       case 'document':
-        return <FileText className="w-4 h-4 text-emerald-400" />;
+        return <FileText className="w-4 h-4 text-success-400" />;
       case 'embed':
-        return <Code className="w-4 h-4 text-amber-400" />;
+        return <Code className="w-4 h-4 text-warning-400" />;
       case 'link':
-        return <LinkIcon className="w-4 h-4 text-blue-400" />;
+        return <LinkIcon className="w-4 h-4 text-action-link" />;
       default:
-        return <BookOpen className="w-4 h-4 text-slate-400" />;
+        return <BookOpen className="w-4 h-4 text-text-muted" />;
     }
   };
 
@@ -176,7 +176,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
     <div className="space-y-4 my-6">
       <div className="flex flex-wrap justify-between items-center gap-2 bg-surface p-4 rounded-xl border border-border shadow-sm">
         <div>
-          <h3 className="text-lg font-bold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+          <h3 className="text-lg font-bold text-text dark:text-white flex flex-wrap items-center gap-2">
             📚 {t("learningContent.courseCurriculum")}
           </h3>
           <p className="text-xs text-muted">{t("learningContent.curriculumDescription")}</p>
@@ -184,7 +184,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
         {isTeacher && (
           <button
             onClick={() => setShowAddModule(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-lg text-sm font-medium transition shadow-sm"
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-600 hover:bg-brand-500 text-white rounded-lg text-sm font-medium transition shadow-sm"
           >
             <Plus className="w-4 h-4" />{t("learningContent.addModule")}
           </button>
@@ -209,14 +209,14 @@ export const ModuleSectionTree: React.FC<Props> = ({
                   <button
                     onClick={() => toggleModule(mod.id)}
                     aria-expanded={expandedModules[mod.id] ? "true" : "false"}
-                    className="flex items-center gap-3 text-start font-semibold text-slate-800 hover:text-indigo-600 dark:text-slate-100 dark:hover:text-white"
+                    className="flex items-center gap-3 text-start font-semibold text-tone-800 hover:text-action-link dark:text-text dark:hover:text-white"
                   >
-                    <span>{isExpanded ? <ChevronDown className="w-5 h-5 text-indigo-400" /> : <ChevronRight className="w-5 h-5 text-slate-400 rtl:rotate-180" />}</span>
+                    <span>{isExpanded ? <ChevronDown className="w-5 h-5 text-action-link" /> : <ChevronRight className="w-5 h-5 text-text-muted rtl:rotate-180" />}</span>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="text-base font-bold text-text">{mod.title}</span>
                         {mod.status === 'draft' && (
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/20 uppercase font-semibold">
+                          <span className="text-[10px] px-2 py-0.5 rounded bg-warning-100 dark:bg-warning-500/10 text-warning-700 dark:text-warning-400 border border-warning-200 dark:border-warning-500/20 uppercase font-semibold">
                             {t("ui.draft")}
                           </span>
                         )}
@@ -233,7 +233,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                         onClick={() => handleMoveModule(modIdx, 'up')}
                         disabled={modIdx === 0}
                         aria-label="Move module up"
-                        className="p-1 text-slate-400 hover:text-white disabled:opacity-30"
+                        className="p-1 text-text-muted hover:text-white disabled:opacity-30"
                         title="Move Up"
                       >
                         <ArrowUp className="w-4 h-4" aria-hidden="true" />
@@ -242,14 +242,14 @@ export const ModuleSectionTree: React.FC<Props> = ({
                         onClick={() => handleMoveModule(modIdx, 'down')}
                         disabled={modIdx === modules.length - 1}
                         aria-label="Move module down"
-                        className="p-1 text-slate-400 hover:text-white disabled:opacity-30"
+                        className="p-1 text-text-muted hover:text-white disabled:opacity-30"
                         title="Move Down"
                       >
                         <ArrowDown className="w-4 h-4" aria-hidden="true" />
                       </button>
                       <button
                         onClick={() => setActiveLessonModuleId(mod.id)}
-                        className="text-xs px-2.5 py-1 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 rounded border border-indigo-500/30 font-medium"
+                        className="text-xs px-2.5 py-1 bg-brand-600/20 hover:bg-brand-600/30 text-brand-300 rounded border border-brand-500/30 font-medium"
                       >
                         {t("learningContent.addLesson")}
                       </button>
@@ -258,14 +258,14 @@ export const ModuleSectionTree: React.FC<Props> = ({
                           setActiveResourceModuleId(mod.id);
                           setActiveResourceLessonId(null);
                         }}
-                        className="text-xs px-2.5 py-1 bg-surface hover:bg-surface-elevated text-slate-700 dark:bg-surface dark:hover:bg-surface-elevated dark:text-slate-300 rounded border border-border-strong"
+                        className="text-xs px-2.5 py-1 bg-surface hover:bg-surface-elevated text-text-secondary dark:bg-surface dark:hover:bg-surface-elevated dark:text-text-secondary rounded border border-border-strong"
                       >
                         {t("learningContent.addResource")}
                       </button>
                       <button
                         onClick={() => handleDeleteModule(mod.id)}
                         aria-label="Delete module"
-                        className="text-xs p-1 text-red-400 hover:bg-red-500/10 rounded"
+                        className="text-xs p-1 text-danger-400 hover:bg-danger-500/10 rounded"
                         title="Delete Module"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -278,7 +278,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                 {isExpanded && (
                   <div className="p-4 border-t border-border bg-surface dark:bg-surface/40 space-y-3">
                     {lessons.length === 0 && resources.length === 0 ? (
-                      <p className="text-xs text-slate-500 italic py-2">{t("learningContent.noModuleContent")}</p>
+                      <p className="text-xs text-text-muted italic py-2">{t("learningContent.noModuleContent")}</p>
                     ) : (
                       <>
                         {/* Lessons List */}
@@ -297,20 +297,20 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                   <div>
                                     <Link
                                       to={`/courses/${courseId}/lessons/${lesson.id}`}
-                                      className="text-sm font-semibold text-text hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-2"
+                                      className="text-sm font-semibold text-text hover:text-action-link dark:hover:text-action-link flex items-center gap-2"
                                     >
                                       {lesson.title}
                                       {lesson.is_completed && (
-                                        <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
+                                        <CheckCircle className="w-3.5 h-3.5 text-success-400" />
                                       )}
                                     </Link>
-                                    <div className="flex items-center gap-3 text-[11px] text-slate-400 mt-0.5">
+                                    <div className="flex items-center gap-3 text-[11px] text-text-muted mt-0.5">
                                       <span className="capitalize">{t("learningContent.lessonType_" + lesson.type, { defaultValue: lesson.type })}</span>
                                       {lesson.estimated_duration_minutes && (
                                         <span>• {t("learningContent.minutes", { minutes: lesson.estimated_duration_minutes })}</span>
                                       )}
                                       {lesson.status === 'draft' && (
-                                        <span className="text-amber-600 dark:text-amber-400 font-medium">{t("learningContent.hiddenDraft")}</span>
+                                        <span className="text-warning-600 dark:text-warning-400 font-medium">{t("learningContent.hiddenDraft")}</span>
                                       )}
                                     </div>
                                   </div>
@@ -319,7 +319,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                 <div className="flex flex-wrap items-center gap-2">
                                   <Link
                                     to={`/courses/${courseId}/lessons/${lesson.id}`}
-                                    className="px-2.5 py-1 bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 rounded text-xs border border-indigo-500/30 font-medium"
+                                    className="px-2.5 py-1 bg-brand-600/20 hover:bg-brand-600/30 text-brand-300 rounded text-xs border border-brand-500/30 font-medium"
                                   >
                                     {t("learningContent.openLesson")}
                                   </Link>
@@ -330,7 +330,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                         onClick={() => handleMoveLesson(mod, lessonIdx, 'up')}
                                         disabled={lessonIdx === 0}
                                         aria-label="Move lesson up"
-                                        className="p-1 text-slate-400 hover:text-white disabled:opacity-30"
+                                        className="p-1 text-text-muted hover:text-white disabled:opacity-30"
                                       >
                                         <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
                                       </button>
@@ -338,22 +338,22 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                         onClick={() => handleMoveLesson(mod, lessonIdx, 'down')}
                                         disabled={lessonIdx === lessons.length - 1}
                                         aria-label="Move lesson down"
-                                        className="p-1 text-slate-400 hover:text-white disabled:opacity-30"
+                                        className="p-1 text-text-muted hover:text-white disabled:opacity-30"
                                       >
                                         <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
                                       </button>
                                       <button
                                         onClick={() => handleToggleLessonPublish(lesson)}
                                         aria-label={lesson.status === 'published' ? 'Unpublish lesson' : 'Publish lesson'}
-                                        className="p-1 text-slate-400 hover:text-white"
+                                        className="p-1 text-text-muted hover:text-white"
                                         title={lesson.status === 'published' ? 'Unpublish Lesson' : 'Publish Lesson'}
                                       >
-                                        {lesson.status === 'published' ? <Eye className="w-4 h-4 text-emerald-400" /> : <EyeOff className="w-4 h-4 text-amber-400" />}
+                                        {lesson.status === 'published' ? <Eye className="w-4 h-4 text-success-400" /> : <EyeOff className="w-4 h-4 text-warning-400" />}
                                       </button>
                                       <button
                                         onClick={() => handleDeleteLesson(lesson.id)}
                                         aria-label="Delete lesson"
-                                        className="p-1 text-red-400 hover:text-red-300"
+                                        className="p-1 text-danger-400 hover:text-danger-300"
                                         title="Delete Lesson"
                                       >
                                         <Trash2 className="w-4 h-4" />
@@ -395,7 +395,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                   {res.type === 'file' && (
                                     <button
                                       onClick={() => handleDownloadFile(res)}
-                                      className="flex items-center gap-1 px-2.5 py-1 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 rounded text-xs border border-emerald-500/30"
+                                      className="flex items-center gap-1 px-2.5 py-1 bg-success-600/20 hover:bg-success-600/30 text-success-300 rounded text-xs border border-success-500/30"
                                     >
                                       <Download className="w-3.5 h-3.5" />
                                       {t("learningContent.download")}
@@ -406,7 +406,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                       href={res.external_url}
                                       target="_blank"
                                       rel="noopener noreferrer"
-                                      className="flex items-center gap-1 px-2.5 py-1 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 rounded text-xs border border-blue-500/30"
+                                      className="flex items-center gap-1 px-2.5 py-1 bg-brand-600/20 hover:bg-brand-600/30 text-brand-300 rounded text-xs border border-brand-500/30"
                                     >
                                       <ExternalLink className="w-3.5 h-3.5" />
                                       {t("learningContent.openLink")}
@@ -415,7 +415,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                   {res.type === 'page' && (
                                     <button
                                       onClick={() => setSelectedPage(res)}
-                                      className="px-2.5 py-1 bg-purple-600/20 hover:bg-purple-600/30 text-purple-300 rounded text-xs border border-purple-500/30"
+                                      className="px-2.5 py-1 bg-brand-600/20 hover:bg-brand-600/30 text-brand-300 rounded text-xs border border-brand-500/30"
                                     >
                                       {t("learningContent.readPage")}
                                     </button>
@@ -424,7 +424,7 @@ export const ModuleSectionTree: React.FC<Props> = ({
                                     <button
                                       onClick={() => handleDeleteResource(res.id)}
                                       aria-label="Delete resource"
-                                      className="text-xs text-red-400 hover:text-red-300 px-1.5"
+                                      className="text-xs text-danger-400 hover:text-danger-300 px-1.5"
                                     >
                                       ✕
                                     </button>
@@ -474,19 +474,19 @@ export const ModuleSectionTree: React.FC<Props> = ({
 
       {/* Page Content Reader Modal */}
       {selectedPage && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-surface-muted/60 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-surface-elevated border border-border p-6 rounded-2xl max-w-2xl w-full space-y-4 max-h-[80vh] flex flex-col shadow-2xl">
             <div className="flex justify-between items-center border-b border-border pb-3">
               <h3 className="text-lg font-bold text-text">📰 {selectedPage.title}</h3>
               <button
                 onClick={() => setSelectedPage(null)}
-                className="text-slate-500 hover:text-slate-800 dark:text-muted dark:hover:text-text text-sm"
+                className="text-text-muted hover:text-tone-800 dark:text-muted dark:hover:text-text text-sm"
               >
                 {t("learningContent.closePage")}
               </button>
             </div>
             <SafeHtml
-              className="prose prose-invert text-slate-300 text-sm overflow-y-auto pe-2 flex-1"
+              className="prose prose-invert text-text-secondary text-sm overflow-y-auto pe-2 flex-1"
               html={selectedPage.content_html || '<p>No content.</p>'}
             />
           </div>

@@ -125,7 +125,7 @@ export function TeacherCourseDetail() {
   if (courseLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -133,7 +133,7 @@ export function TeacherCourseDetail() {
   if (!course) {
     return (
       <div className="bg-surface border border-border rounded-xl p-8 text-center shadow-sm">
-        <p className="text-red-600">{t("ui.courseNotFoundOrYouDonT")}</p>
+        <p className="text-danger-600">{t("ui.courseNotFoundOrYouDonT")}</p>
       </div>
     );
   }
@@ -287,7 +287,7 @@ export function TeacherCourseDetail() {
               deleteMutation.mutate(courseIdNum);
             }
           }}
-          className="flex items-center gap-2 text-red-600 hover:text-red-700 text-sm font-medium px-4 py-2 rounded-lg border border-border hover:border-red-500/40 transition-colors shadow-sm"
+          className="flex items-center gap-2 text-danger-600 hover:text-danger-700 text-sm font-medium px-4 py-2 rounded-lg border border-border hover:border-danger-500/40 transition-colors shadow-sm"
         >
           <Trash2 className="w-4 h-4" />
           {t("ui.deleteCourse")}

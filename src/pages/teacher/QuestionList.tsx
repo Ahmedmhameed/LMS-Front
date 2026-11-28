@@ -151,7 +151,7 @@ export function QuestionList({ topicId }: QuestionListProps) {
         <form onSubmit={handleSubmit} className="bg-surface-elevated border border-border rounded-xl p-5 space-y-4 shadow-sm">
           <h4 className="font-medium text-text">{editingQuestion.id ? t("ui.editQuestion") : t("ui.newQuestion")}</h4>
           {error && (
-            <div className="bg-red-500/10 border border-red-500/20 text-red-600 px-4 py-3 rounded-lg text-sm">
+            <div className="bg-danger-500/10 border border-danger-500/20 text-danger-600 px-4 py-3 rounded-lg text-sm">
               {error}
             </div>
           )}
@@ -162,7 +162,7 @@ export function QuestionList({ topicId }: QuestionListProps) {
               onChange={e => setPrompt(e.target.value)}
               required
               rows={3}
-              className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+              className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -171,7 +171,7 @@ export function QuestionList({ topicId }: QuestionListProps) {
               <select
                 value={type}
                 onChange={e => setType(e.target.value)}
-                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
               >
                 <option value="mcq">{t("ui.multipleChoice")}</option>
                 <option value="true_false">{t("ui.trueFalse")}</option>
@@ -186,7 +186,7 @@ export function QuestionList({ topicId }: QuestionListProps) {
                 min={1}
                 value={points}
                 onChange={e => setPoints(Number(e.target.value))}
-                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
               />
             </div>
           </div>
@@ -201,13 +201,13 @@ export function QuestionList({ topicId }: QuestionListProps) {
                   value={options}
                   onChange={e => setOptions(e.target.value)}
                   rows={4}
-                  className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 font-mono"
+                  className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500 font-mono"
                 />
               ) : (
                 <select
                   value={correctOption}
                   onChange={e => setCorrectOption(e.target.value)}
-                  className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                  className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
                 >
                   <option value="">{t("ui.select")}</option>
                   <option value="True">{t("ui.true")}</option>
@@ -226,7 +226,7 @@ export function QuestionList({ topicId }: QuestionListProps) {
                 onChange={e => setCorrectOption(e.target.value)}
                 required
                 placeholder={type === 'true_false' ? t("ui.trueOrFalse") : 'e.g. A'}
-                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
               />
             </div>
           )}
@@ -238,7 +238,7 @@ export function QuestionList({ topicId }: QuestionListProps) {
                 value={modelAnswer}
                 onChange={e => setModelAnswer(e.target.value)}
                 rows={3}
-                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
               />
             </div>
           )}
@@ -250,7 +250,7 @@ export function QuestionList({ topicId }: QuestionListProps) {
                 value={rubric}
                 onChange={e => setRubric(e.target.value)}
                 rows={3}
-                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
               />
             </div>
           )}
@@ -289,7 +289,7 @@ export function QuestionList({ topicId }: QuestionListProps) {
               <div className="flex-1">
                 <p className="font-medium text-text line-clamp-2">{q.prompt}</p>
                 <div className="flex items-center gap-3 mt-2 text-xs text-muted">
-                  <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 border border-blue-500/20 font-medium">
+                  <span className="px-2 py-0.5 rounded bg-brand-500/10 text-action-link border border-brand-500/20 font-medium">
                     {q.type}
                   </span>
                   <span>{q.points} {t("ui.pts")}</span>
@@ -316,7 +316,7 @@ export function QuestionList({ topicId }: QuestionListProps) {
                       deleteMutation.mutate(q.id);
                     }
                   }}
-                  className="p-2 text-red-600 hover:text-red-700 transition-colors"
+                  className="p-2 text-danger-600 hover:text-danger-700 transition-colors"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>

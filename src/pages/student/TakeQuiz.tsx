@@ -183,14 +183,14 @@ export const TakeQuiz: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-600"></div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="max-w-3xl mx-auto p-6 bg-red-50 border border-red-200 rounded-xl text-red-700 my-8">
+      <div className="max-w-3xl mx-auto p-6 bg-danger-50 border border-danger-200 rounded-xl text-danger-700 my-8">
         <div className="flex items-center gap-3">
           <AlertCircle className="w-6 h-6 shrink-0" />
           <div>
@@ -200,7 +200,7 @@ export const TakeQuiz: React.FC = () => {
         </div>
         <button
           onClick={() => navigate(-1)}
-          className="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm font-medium transition"
+          className="mt-4 px-4 py-2 bg-danger-600 text-white rounded-lg hover:bg-danger-700 text-sm font-medium transition"
         >
           {t("ui.returnToCourse")}
         </button>
@@ -230,23 +230,23 @@ export const TakeQuiz: React.FC = () => {
 
       {/* Main Attempt Body */}
       {isCompleted ? (
-        <div className="bg-surface-elevated border dark:border-border rounded-2xl shadow-sm border border-slate-200 p-8 text-center space-y-4">
-          <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+        <div className="bg-surface-elevated border dark:border-border rounded-2xl shadow-sm border border-tone-200 p-8 text-center space-y-4">
+          <div className="w-16 h-16 bg-success-100 text-success-600 rounded-full flex items-center justify-center mx-auto">
             <Lock className="w-8 h-8" />
           </div>
-          <h2 className="text-2xl font-bold text-slate-900">{t("ui.attemptSubmittedLocked")}</h2>
-          <p className="text-slate-600 max-w-md mx-auto">
-            {t("ui.yourAnswersHaveBeenSecurelyRecordedScore") + " "}<span className="font-bold text-slate-900">{attempt.total_score} {" " + t("ui.points2")}</span>.
+          <h2 className="text-2xl font-bold text-text">{t("ui.attemptSubmittedLocked")}</h2>
+          <p className="text-text-muted max-w-md mx-auto">
+            {t("ui.yourAnswersHaveBeenSecurelyRecordedScore") + " "}<span className="font-bold text-text">{attempt.total_score} {" " + t("ui.points2")}</span>.
           </p>
           {attempt.answers_pending_ai > 0 && (
-            <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg text-blue-800 text-sm max-w-md mx-auto">
+            <div className="p-4 bg-brand-50 border border-brand-200 rounded-lg text-brand-800 text-sm max-w-md mx-auto">
               {t("ui.openEndedAnswersAreCurrentlyBeingEvaluated")}
             </div>
           )}
           <div className="pt-4">
             <button
               onClick={() => navigate(`/courses/${quiz.course_id}`)}
-              className="px-6 py-2.5 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition"
+              className="px-6 py-2.5 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition"
             >
               {t("ui.returnToCourse")}
             </button>

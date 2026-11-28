@@ -56,7 +56,7 @@ export const SelfEnrollmentModal: React.FC<Props> = ({
     >
       <form onSubmit={handleSubmit} className="space-y-4">
         {error && (
-          <div className="text-xs text-red-400 bg-red-500/10 p-2.5 rounded-lg border border-red-500/20">
+          <div className="text-xs text-danger-400 bg-danger-500/10 p-2.5 rounded-lg border border-danger-500/20">
             {error}
           </div>
         )}
@@ -74,11 +74,11 @@ export const SelfEnrollmentModal: React.FC<Props> = ({
             value={code}
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             placeholder="e.g. PHYS2026"
-            className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm font-mono text-white tracking-widest focus:outline-none focus:border-indigo-500 uppercase"
+            className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm font-mono text-white tracking-widest focus:outline-none focus:border-brand-500 uppercase"
           />
         </FormField>
 
-        <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
+        <div className="flex justify-end gap-2 pt-2 border-t border-tone-800">
           <Button
             type="button"
             variant="secondary"

@@ -50,7 +50,7 @@ export function FilterBar({ filters = [], searchPlaceholder, searchMaxLength, sh
             maxLength={searchMaxLength}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder={searchPlaceholder ?? t("admin.search")}
-            className="w-full ps-9 pe-4 py-2 bg-canvas border border-border rounded-lg text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all text-text placeholder-muted"
+            className="w-full ps-9 pe-4 py-2 bg-canvas border border-border rounded-lg text-sm focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-focus transition-all text-text placeholder-muted"
           />
         </div>
       )}
@@ -73,7 +73,7 @@ export function FilterBar({ filters = [], searchPlaceholder, searchMaxLength, sh
               onChange={(e) => setParam(filter.key, e.target.value || null)}
               className={`shrink-0 bg-[position:right_0.5rem_center] rtl:bg-[position:left_0.5rem_center] py-2 ps-3 pe-8 rounded-lg text-sm font-medium border appearance-none bg-canvas transition-colors ${
                 activeValue 
-                  ? "border-indigo-500/50 bg-indigo-50/50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-400" 
+                  ? "border-brand-500/50 bg-brand-50/50 dark:bg-brand-900/20 text-action-link dark:text-action-link"
                   : "border-border text-text hover:bg-surface-elevated"
               }`}
               style={{

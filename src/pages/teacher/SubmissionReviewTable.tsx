@@ -60,14 +60,14 @@ export function SubmissionReviewTable({ assignmentId }: { assignmentId: number }
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-8">
-        <Loader2 className="w-6 h-6 animate-spin text-blue-500" />
+        <Loader2 className="w-6 h-6 animate-spin text-brand-500" />
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-lg text-sm">
+      <div className="bg-danger-500/10 border border-danger-500/20 text-danger-400 px-4 py-3 rounded-lg text-sm">
         {t("ui.failedToLoadSubmissions")}
       </div>
     );
@@ -94,14 +94,14 @@ export function SubmissionReviewTable({ assignmentId }: { assignmentId: number }
                   {submission.student_name || t("shared.studentReference", { id: submission.student_id })}
                 </p>
                 <div className="flex items-center gap-3 mt-1 text-xs text-muted">
-                  <span className={`px-2 py-0.5 rounded border ${ submission.status === 'released' ? 'bg-green-500/10 text-green-400 border-green-500/20' : submission.status === 'submitted' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' : 'bg-surface-active text-muted border-border-alt' }`}>
+                  <span className={`px-2 py-0.5 rounded border ${ submission.status === 'released' ? 'bg-success-500/10 text-success-400 border-success-500/20' : submission.status === 'submitted' ? 'bg-warning-500/10 text-warning-400 border-warning-500/20' : 'bg-surface-active text-muted border-border-alt' }`}>
                     {assessmentLabel(t, submission.status)}
                   </span>
                   {submission.submitted_at && (
                     <span>{formatDate(new Date(submission.submitted_at))}</span>
                   )}
                   {submission.answers_pending_ai > 0 && (
-                    <span className="text-amber-400">{t("ui.processing")}</span>
+                    <span className="text-warning-400">{t("ui.processing")}</span>
                   )}
                 </div>
               </div>

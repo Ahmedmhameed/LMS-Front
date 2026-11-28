@@ -15,10 +15,10 @@ export function ScoreBanner({ score, maxScore, title = "Total Score", className 
           <Award className="w-5 h-5" />
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-600 dark:text-slate-400">{title}</p>
-          <p className="text-2xl font-bold font-mono text-ink-900 dark:text-slate-100">
+          <p className="text-xs font-semibold uppercase tracking-wider text-ink-600 dark:text-text-muted">{title}</p>
+          <p className="text-2xl font-bold font-mono text-ink-900 dark:text-text">
             {score !== null && score !== undefined ? score : '—'}
-            {maxScore ? <span className="text-base text-ink-600 dark:text-slate-400 font-normal"> / {maxScore} pts</span> : ''}
+            {maxScore ? <span className="text-base text-ink-600 dark:text-text-muted font-normal"> / {maxScore} pts</span> : ''}
           </p>
         </div>
       </div>

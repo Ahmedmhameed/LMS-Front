@@ -28,7 +28,7 @@ export function PublishButton({ assignmentId, courseId, currentStatus }: Publish
 
   if (currentStatus === 'published') {
     return (
-      <span className="flex items-center gap-2 text-green-400 text-sm font-medium">
+      <span className="flex items-center gap-2 text-success-400 text-sm font-medium">
         <CheckCircle2 className="w-4 h-4" />
         {t("ui.published")}
       </span>
@@ -49,7 +49,7 @@ export function PublishButton({ assignmentId, courseId, currentStatus }: Publish
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
           <div className="bg-surface-elevated border border-border rounded-xl p-6 w-full max-w-md space-y-4">
             <div className="flex items-center gap-3">
-              <AlertTriangle className="w-6 h-6 text-amber-400 shrink-0" />
+              <AlertTriangle className="w-6 h-6 text-warning-400 shrink-0" />
               <h3 className="text-lg font-semibold text-text">{t("ui.publishAssignment2")}</h3>
             </div>
             <p className="text-sm text-muted">

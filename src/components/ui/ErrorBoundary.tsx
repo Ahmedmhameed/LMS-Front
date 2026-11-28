@@ -63,14 +63,14 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
     if (scope === 'widget') {
       return (
-        <div className="p-4 rounded-[8px] bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-mono flex items-center justify-between gap-3">
+        <div className="p-4 rounded-[8px] bg-danger-500/10 border border-danger-500/20 text-danger-300 text-xs font-mono flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-danger-400 shrink-0" />
             <span>{fallbackMessage || i18n.t("shared.widgetFailure")}</span>
           </div>
           <button
             onClick={this.handleReset}
-            className="px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 transition-colors"
+            className="px-2 py-1 rounded bg-danger-500/20 hover:bg-danger-500/30 text-danger-200 transition-colors"
           >
             {i18n.t("shared.retry")}
           </button>
@@ -82,8 +82,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <Panel variant="bordered" className="p-6 bg-surface-elevated border-border space-y-4">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-md bg-rose-500/10 border border-rose-500/20 flex items-center justify-center shrink-0">
-              <AlertCircle className="w-5 h-5 text-rose-400" />
+            <div className="w-9 h-9 rounded-md bg-danger-500/10 border border-danger-500/20 flex items-center justify-center shrink-0">
+              <AlertCircle className="w-5 h-5 text-danger-400" />
             </div>
             <div>
               <h4 className="text-sm font-semibold text-text">
@@ -108,8 +108,8 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     return (
       <div className="min-h-screen bg-surface flex items-center justify-center p-6 font-sans">
         <Panel variant="bordered" className="max-w-md w-full p-8 bg-surface-elevated border-border space-y-6 text-center">
-          <div className="w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mx-auto">
-            <AlertCircle className="w-6 h-6 text-rose-400" />
+          <div className="w-12 h-12 rounded-full bg-danger-500/10 border border-danger-500/20 flex items-center justify-center mx-auto">
+            <AlertCircle className="w-6 h-6 text-danger-400" />
           </div>
           <div className="space-y-2">
             <h2 className="text-xl font-display font-bold text-text">

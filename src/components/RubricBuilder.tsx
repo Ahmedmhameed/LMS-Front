@@ -102,14 +102,14 @@ export const RubricBuilder: React.FC<RubricBuilderProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-surface-muted/60 backdrop-blur-sm flex items-center justify-center p-4">
       <form onSubmit={handleSubmit} className="bg-surface rounded-2xl max-w-3xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
         <div className="flex justify-between items-center border-b border-border-subtle pb-3">
           <div className="flex items-center gap-2">
-            <Award className="w-5 h-5 text-indigo-600" />
+            <Award className="w-5 h-5 text-action-link" />
             <h3 className="text-lg font-bold text-text">Rubric Composer</h3>
           </div>
-          <button type="button" onClick={onClose} className="text-slate-400 hover:text-slate-600">
+          <button type="button" onClick={onClose} className="text-text-muted hover:text-text-muted">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -145,7 +145,7 @@ export const RubricBuilder: React.FC<RubricBuilderProps> = ({
             <button
               type="button"
               onClick={handleAddCriterion}
-              className="px-3 py-1.5 bg-indigo-50 text-indigo-600 dark:bg-indigo-950/40 dark:text-indigo-400 rounded-lg text-xs font-semibold flex items-center gap-1 hover:bg-indigo-100 transition"
+              className="px-3 py-1.5 bg-brand-50 text-action-link dark:bg-brand-950/40 dark:text-action-link rounded-lg text-xs font-semibold flex items-center gap-1 hover:bg-brand-100 transition"
             >
               <Plus className="w-4 h-4" /> Add Criterion
             </button>
@@ -166,7 +166,7 @@ export const RubricBuilder: React.FC<RubricBuilderProps> = ({
                 />
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold text-slate-500">Weight:</span>
+                  <span className="text-xs font-semibold text-text-muted">Weight:</span>
                   <input
                     type="number"
                     step="0.1"
@@ -181,7 +181,7 @@ export const RubricBuilder: React.FC<RubricBuilderProps> = ({
                   <button
                     type="button"
                     onClick={() => handleRemoveCriterion(cIdx)}
-                    className="p-1.5 text-red-500 hover:bg-red-50 rounded transition"
+                    className="p-1.5 text-danger-500 hover:bg-danger-50 rounded transition"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -190,12 +190,12 @@ export const RubricBuilder: React.FC<RubricBuilderProps> = ({
 
               {/* Levels grid */}
               <div className="space-y-2 pt-2">
-                <div className="flex justify-between items-center text-xs text-slate-500">
+                <div className="flex justify-between items-center text-xs text-text-muted">
                   <span className="font-semibold">Performance Levels</span>
                   <button
                     type="button"
                     onClick={() => handleAddLevel(cIdx)}
-                    className="text-indigo-600 hover:underline flex items-center gap-1 text-[11px] font-semibold"
+                    className="text-action-link hover:underline flex items-center gap-1 text-[11px] font-semibold"
                   >
                     <Plus className="w-3 h-3" /> Add Level
                   </button>
@@ -221,7 +221,7 @@ export const RubricBuilder: React.FC<RubricBuilderProps> = ({
                         className="w-full text-xs font-semibold p-1 border border-border rounded bg-transparent"
                       />
                       <div className="flex justify-between items-center text-xs">
-                        <span className="text-[10px] text-slate-400 font-mono">Pts:</span>
+                        <span className="text-[10px] text-text-muted font-mono">Pts:</span>
                         <input
                           type="number"
                           step="0.5"
@@ -241,7 +241,7 @@ export const RubricBuilder: React.FC<RubricBuilderProps> = ({
                         <button
                           type="button"
                           onClick={() => handleRemoveLevel(cIdx, lIdx)}
-                          className="text-slate-400 hover:text-red-500"
+                          className="text-text-muted hover:text-danger-500"
                         >
                           <X className="w-3 h-3" />
                         </button>
@@ -258,14 +258,14 @@ export const RubricBuilder: React.FC<RubricBuilderProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 border border-slate-300 text-slate-600 rounded-lg text-xs font-medium hover:bg-slate-50"
+            className="px-4 py-2 border border-tone-300 text-text-muted rounded-lg text-xs font-medium hover:bg-surface-muted"
           >
             Cancel
           </button>
           <button
             type="submit"
             disabled={submitting || criteria.length === 0}
-            className="px-5 py-2 bg-indigo-600 text-white rounded-lg text-xs font-semibold hover:bg-indigo-700 disabled:opacity-50"
+            className="px-5 py-2 bg-brand-600 text-white rounded-lg text-xs font-semibold hover:bg-brand-700 disabled:opacity-50"
           >
             {submitting ? 'Saving...' : 'Save Rubric'}
           </button>
