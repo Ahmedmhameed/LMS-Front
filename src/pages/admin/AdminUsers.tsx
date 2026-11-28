@@ -16,7 +16,7 @@ import { DetailDrawer } from "../../components/admin/DetailDrawer";
 import { UserEditForm } from "./UserEditForm";
 import { DeleteUserConfirm } from "./DeleteUserConfirm";
 import { Button } from "../../components/ui/Button";
-import { Plus, Pencil, Trash2, Shield, Mail, Calendar } from "lucide-react";
+import { Pencil, Trash2, Shield, Mail, Calendar } from "lucide-react";
 
 export function AdminUsers() {
   const { t } = useTranslation();
@@ -103,10 +103,6 @@ export function AdminUsers() {
         />
         <div className="flex flex-wrap items-center gap-2">
           <AdminCsvExportButton resource="users" filters={exportFilters} />
-          <Button onClick={() => setEditingUser({} as unknown)} variant="primary" size="sm">
-            <Plus className="w-4 h-4 me-2" />
-            {t("ui.createUser")}
-          </Button>
         </div>
       </div>
       
