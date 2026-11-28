@@ -937,6 +937,7 @@
     "down": "Down"
   },
   "student": {
+    "viewSubmissionResult": "View result",
     "due": "Due: {{date}}",
     "unanswered": "Unanswered questions: {{remaining}}. Are you sure you want to finalize and lock your submission now?",
     "enrolledIn": "Successfully enrolled in {{courseName}}!",

@@ -30,3 +30,11 @@ it("displays the API assignment title and a fallback for a blank title", async (
   expect(await screen.findByText("Database design")).toBeInTheDocument();
   expect(screen.getByText("Assignment #4")).toBeInTheDocument();
 });
+
+it("links to results only for a released submission", async () => {
+  renderSubmissions();
+  const links = await screen.findAllByRole("link", { name: "View result" });
+  expect(links).toHaveLength(1);
+  expect(links[0]).toHaveAttribute("href", "/submissions/12/results");
+  expect(screen.queryByRole("link", { name: /assignment #4/i })).not.toBeInTheDocument();
+});

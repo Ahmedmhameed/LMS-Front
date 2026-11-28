@@ -937,6 +937,7 @@
     "down": "متوقف"
   },
   "student": {
+    "viewSubmissionResult": "عرض النتيجة",
     "due": "الموعد: {{date}}",
     "unanswered": "عدد الأسئلة بلا إجابة: {{remaining}}. هل تريد إنهاء المحاولة وتسليمها الآن؟",
     "enrolledIn": "تم تسجيلك في مقرر {{courseName}}.",

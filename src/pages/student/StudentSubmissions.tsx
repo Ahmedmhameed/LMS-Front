@@ -106,17 +106,16 @@ export function StudentSubmissions() {
               </div>
             ) : (
               submissions.map(submission => (
-                <Link
+                <div
                   key={submission.id}
-                  to={`/submissions/${submission.id}/results`}
-                  className="flex items-center justify-between p-4 rounded-[8px] bg-surface border border-border-subtle hover:border-primary-light/40 transition-all group"
+                  className="flex items-center justify-between p-4 rounded-[8px] bg-surface border border-border-subtle gap-3"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <StatusBadge status={submission.status} />
                       <span className="text-xs font-mono text-muted">{t("ui.submission")}{submission.id}</span>
                     </div>
-                    <p className="font-semibold text-sm text-text group-hover:text-primary-light transition-colors">
+                    <p className="font-semibold text-sm text-text">
                       {submission.assignment_title?.trim() || t("shared.assignmentReference", { id: submission.assignment_id })}
                     </p>
                     {submission.submitted_at && (
@@ -133,9 +132,17 @@ export function StudentSubmissions() {
                       </p>
                       <p className="text-[10px] text-muted uppercase">{t("ui.finalScore")}</p>
                     </div>
-                    <ChevronRight className="w-4 h-4 text-subtle group-hover:text-primary-light transition-colors rtl:rotate-180" />
+                    {submission.status === "released" && (
+                      <Link
+                        to={`/submissions/${submission.id}/results`}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-action-link hover:underline"
+                      >
+                        {t("student.viewSubmissionResult")}
+                        <ChevronRight className="w-4 h-4 shrink-0 rtl:rotate-180" aria-hidden="true" />
+                      </Link>
+                    )}
                   </div>
-                </Link>
+                </div>
               ))
             )}
           </PanelContent>
