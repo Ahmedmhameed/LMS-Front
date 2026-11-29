@@ -1021,6 +1021,7 @@
     "nextLesson": "Next: {{title}}",
     "audioPlayer": "Audio Lecture Player",
     "unsupportedAudio": "Your browser does not support HTML5 audio.",
+    "unsupportedEmbed": "This video embed is not supported.",
     "unsupportedVideo": "Your browser does not support HTML5 video.",
     "videoMissing": "No video stream URL configured for this lesson.",
     "externalLink": "External Link ↗",

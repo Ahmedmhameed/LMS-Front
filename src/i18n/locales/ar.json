@@ -1021,6 +1021,7 @@
     "nextLesson": "التالي: {{title}}",
     "audioPlayer": "مشغّل المحاضرة الصوتية",
     "unsupportedAudio": "متصفحك لا يدعم صوت HTML5.",
+    "unsupportedEmbed": "تضمين هذا الفيديو غير مدعوم.",
     "unsupportedVideo": "متصفحك لا يدعم فيديو HTML5.",
     "videoMissing": "لم يُضبط رابط الفيديو لهذا الدرس.",
     "externalLink": "رابط خارجي ↗",

@@ -17,6 +17,7 @@ import {
   Tv,
   Check,
 } from 'lucide-react';
+import { parseEmbedUrl } from '../lib/embeds';
 import { SafeHtml } from './ui/SafeHtml';
 import type { LMSLesson, LMSResource } from '../types';
 
@@ -24,6 +25,37 @@ interface NavigationData {
   current_lesson_id: number;
   previous_lesson: { id: number; title: string; module_id: number } | null;
   next_lesson: { id: number; title: string; module_id: number } | null;
+}
+
+function firstIframeSrc(html?: string | null): string | null {
+  if (!html) return null;
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const iframe = template.content.querySelector('iframe');
+  return iframe ? (iframe.getAttribute('src') ?? '') : null;
+}
+
+function LessonEmbed({ input, title }: { input: string; title: string }) {
+  const { t } = useTranslation();
+  const embed = parseEmbedUrl(input);
+
+  if (!embed) {
+    return <p className="p-8 text-center text-muted text-sm">{t("learningContent.unsupportedEmbed")}</p>;
+  }
+
+  return (
+    <div className="aspect-video w-full rounded-xl overflow-hidden bg-surface-deep border border-border">
+      <iframe
+        src={embed.src}
+        title={title}
+        className="w-full h-full border-0"
+        sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+        referrerPolicy="strict-origin-when-cross-origin"
+        loading="lazy"
+        allow="accelerometer; encrypted-media; picture-in-picture"
+      />
+    </div>
+  );
 }
 
 export const LessonViewer: React.FC = () => {
@@ -106,6 +138,7 @@ export const LessonViewer: React.FC = () => {
 
   const isCompleted = lesson.is_completed || completeSuccess;
   const isStudent = user?.roles.includes('student');
+  const legacyEmbed = firstIframeSrc(lesson.embed_code) ?? firstIframeSrc(lesson.content) ?? lesson.embed_code;
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 py-4">
@@ -148,27 +181,9 @@ export const LessonViewer: React.FC = () => {
         {/* Media Player / Video View */}
         {lesson.type === 'video' && (
           <div className="space-y-4">
-            {lesson.video_url && (lesson.video_url.includes('youtube') || lesson.video_url.includes('vimeo')) ? (
-              <div className="aspect-video w-full rounded-xl overflow-hidden bg-surface-deep border border-border">
-                <iframe
-                  src={
-                    lesson.video_url.includes('youtube.com/watch?v=')
-                      ? lesson.video_url.replace('watch?v=', 'embed/')
-                      : lesson.video_url
-                  }
-                  title={lesson.title}
-                  className="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            ) : lesson.video_url ? (
-              <div className="aspect-video w-full rounded-xl overflow-hidden bg-surface-deep border border-border flex items-center justify-center">
-                <video controls className="w-full h-full" src={lesson.video_url}>
-                  {t("learningContent.unsupportedVideo")}
-                </video>
-              </div>
-            ) : (
+            {lesson.video_url ? (
+              <LessonEmbed input={lesson.video_url} title={lesson.title} />
+            ) : !legacyEmbed && (
               <div className="p-8 text-center bg-surface-deep/60 rounded-xl border border-border text-muted text-sm flex items-center justify-center gap-2">
                 <Tv className="w-5 h-5 text-action-link" />
                 {t("learningContent.videoMissing")}
@@ -191,12 +206,8 @@ export const LessonViewer: React.FC = () => {
         )}
 
         {/* Embed Code */}
-        {lesson.embed_code && (
-          <SafeHtml
-            className="aspect-video w-full rounded-xl overflow-hidden bg-surface-deep border border-border"
-            html={lesson.embed_code}
-            allowIframe={true}
-          />
+        {legacyEmbed != null && (lesson.type !== 'video' || !lesson.video_url) && (
+          <LessonEmbed input={legacyEmbed} title={lesson.title} />
         )}
 
         {/* Rich HTML / Text Content */}

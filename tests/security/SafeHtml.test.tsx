@@ -21,16 +21,11 @@ describe('SafeHtml (Security)', () => {
     expect(container.innerHTML).not.toContain('onclick')
   })
 
-  it('allows iframes only when explicitly requested', () => {
-    const embed = '<iframe src="https://example.com"></iframe>'
-    const { container, rerender } = render(<SafeHtml html={embed} allowIframe={false} />)
-    
-    // iframe stripped by default
-    expect(container.innerHTML).not.toContain('iframe')
-    
-    rerender(<SafeHtml html={embed} allowIframe={true} />)
-    
-    // iframe allowed when explicitly enabled
-    expect(container.innerHTML).toContain('iframe')
+  it('removes iframes even when the source is an approved video provider', () => {
+    const html = '<p>Lesson notes</p><iframe src="https://player.vimeo.com/video/1234"></iframe>'
+    const { container } = render(<SafeHtml html={html} />)
+
+    expect(container.querySelector('iframe')).toBeNull()
+    expect(container).toHaveTextContent('Lesson notes')
   })
 })

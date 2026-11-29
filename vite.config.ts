@@ -4,6 +4,7 @@ import babel from '@rolldown/plugin-babel'
 import tailwindcss from '@tailwindcss/vite'
 import path from 'path'
 import { loadEnv, type Plugin } from 'vite'
+import { embedHostnames } from './src/lib/embeds.js'
 import brand from './src/config/brand.json' with { type: 'json' }
 
 function brandMetadata(): Plugin {
@@ -23,6 +24,8 @@ function brandMetadata(): Plugin {
   }
 }
 
+const framePolicy = `frame-src ${embedHostnames.map((host) => `https://${host}`).join(' ')}`
+
 // https://vite.dev/config/
 function contentSecurityPolicy(apiBase: string): { policy: string; plugin: Plugin } {
   const api = new URL(apiBase, 'https://same-origin.invalid')
@@ -37,6 +40,7 @@ function contentSecurityPolicy(apiBase: string): { policy: string; plugin: Plugi
     'font-src https://fonts.gstatic.com',
     "img-src 'self' data: blob:",
     `connect-src 'self'${apiOrigin}`,
+    framePolicy,
     "base-uri 'self'",
     "form-action 'self'",
   ].join('; ')
@@ -63,6 +67,7 @@ export default defineConfig(({ mode }) => {
       host: '127.0.0.1',
       port: 5173,
       strictPort: true,
+      headers: { 'Content-Security-Policy': framePolicy },
     },
     preview: {
       headers: { 'Content-Security-Policy': `${policy}; frame-ancestors 'none'` },
