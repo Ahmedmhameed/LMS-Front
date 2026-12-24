@@ -75,3 +75,15 @@ export default defineConfig([
 ])
 
 ```
+
+### How to change the brand
+
+1. Edit the name, short name, bilingual tagline and logo text in `src/config/brand.json`.
+2. Put the logo and favicon in `public/brand/` and set their paths in the same file.
+3. Set the backend `APP_NAME` to the JSON `name` for email and certificates, then rebuild the frontend.
+
+### How to change the palette
+
+1. Edit the palette values in the `@theme static` block of `src/index.css`.
+2. Choose light and dark palette entries through the root semantic variables and use their utilities in components.
+3. Run `npm run test -- --run tests/themeContrast.test.ts` and `npm run build` after palette changes.

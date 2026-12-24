@@ -1,3 +1,5 @@
+import { formatDate } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { callApi } from '../../api/client';
@@ -34,6 +36,7 @@ interface Course {
 }
 
 export function TeacherAssignments() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [showForm, setShowForm] = useState(false);
@@ -109,14 +112,14 @@ export function TeacherAssignments() {
   };
 
   if (isLoading) {
-    return <LoadingState message="Loading teacher assignments..." />;
+    return <LoadingState message={t("ui.loadingTeacherAssignments")} />;
   }
 
   if (fetchError) {
     return (
       <ErrorState
-        title="Assignment Load Error"
-        message="Failed to load assignments database."
+        title={t("ui.assignmentLoadError")}
+        message={t("ui.failedToLoadAssignmentsDatabase")}
         onRetry={refetch}
       />
     );
@@ -125,8 +128,8 @@ export function TeacherAssignments() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto px-4">
       <PageHeader
-        title="My Assignments"
-        description="Manage and create course assessments"
+        title={t("ui.myAssignments")}
+        description={t("ui.manageAndCreateCourseAssessments")}
         action={
           !showForm ? (
             <Button
@@ -135,7 +138,7 @@ export function TeacherAssignments() {
               size="sm"
             >
               <Plus className="w-4 h-4 me-1.5 inline-block" />
-              New Assignment
+              {t("ui.newAssignment")}
             </Button>
           ) : undefined
         }
@@ -143,22 +146,22 @@ export function TeacherAssignments() {
 
       {showForm && (
         <Panel variant="bordered" className="p-6 bg-surface-elevated space-y-4">
-          <h3 className="text-base font-semibold text-text">Create Assignment</h3>
+          <h3 className="text-base font-semibold text-text">{t("ui.createAssignment")}</h3>
           {error && (
-            <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-4 py-3 rounded-md text-xs font-mono">
+            <div className="bg-danger-500/10 border border-danger-500/20 text-danger-400 px-4 py-3 rounded-md text-xs font-mono">
               {error}
             </div>
           )}
           <form onSubmit={handleCreate} className="space-y-4">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">Course</label>
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">{t("ui.course2")}</label>
               <select
                 value={courseId}
                 onChange={e => setCourseId(e.target.value)}
                 required
                 className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-sm text-text focus:outline-none focus:border-primary transition-colors"
               >
-                <option value="">Select a course</option>
+                <option value="">{t("ui.selectACourse")}</option>
                 {courses.map(course => (
                   <option key={course.id} value={course.id}>
                     {course.name}
@@ -167,29 +170,29 @@ export function TeacherAssignments() {
               </select>
             </div>
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">Title</label>
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">{t("ui.title")}</label>
               <input
                 type="text"
                 value={title}
                 onChange={e => setTitle(e.target.value)}
                 required
                 className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-sm text-text focus:outline-none focus:border-primary transition-colors"
-                placeholder="e.g. Midterm Practical Exam"
+                placeholder={t("ui.eGMidtermPracticalExam")}
               />
             </div>
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">Description</label>
+              <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">{t("ui.description")}</label>
               <textarea
                 value={description}
                 onChange={e => setDescription(e.target.value)}
                 rows={3}
                 className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-sm text-text focus:outline-none focus:border-primary transition-colors resize-none"
-                placeholder="Assignment guidelines and instructions..."
+                placeholder={t("ui.assignmentGuidelinesAndInstructions")}
               />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">Due Date</label>
+                <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">{t("ui.dueDate")}</label>
                 <input
                   type="datetime-local"
                   value={dueAt}
@@ -198,14 +201,14 @@ export function TeacherAssignments() {
                 />
               </div>
               <div>
-                <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">AI Grading Mode</label>
+                <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">{t("ui.aiGradingMode")}</label>
                 <select
                   value={aiGradingMode}
                   onChange={e => setAiGradingMode(e.target.value)}
                   className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-sm text-text focus:outline-none focus:border-primary transition-colors"
                 >
-                  <option value="review_required">Review Required (Human Oversight)</option>
-                  <option value="auto_release">Auto Release (Instant Feedback)</option>
+                  <option value="review_required">{t("ui.reviewRequiredHumanOversight")}</option>
+                  <option value="auto_release">{t("ui.autoReleaseInstantFeedback")}</option>
                 </select>
               </div>
             </div>
@@ -216,7 +219,7 @@ export function TeacherAssignments() {
                 size="sm"
                 onClick={() => setShowForm(false)}
               >
-                Cancel
+                {t("ui.cancel")}
               </Button>
               <Button
                 type="submit"
@@ -224,7 +227,7 @@ export function TeacherAssignments() {
                 size="sm"
                 disabled={saving || !courseId}
               >
-                {saving ? 'Creating...' : 'Create Assignment'}
+                {saving ? t("ui.creating") : t("ui.createAssignment")}
               </Button>
             </div>
           </form>
@@ -233,8 +236,8 @@ export function TeacherAssignments() {
 
       {assignments.length === 0 ? (
         <EmptyState
-          title="No assignments created"
-          message="Create your first course assignment to begin adding questions and receiving student submissions."
+          title={t("ui.noAssignmentsCreated")}
+          message={t("ui.createYourFirstCourseAssignmentToBegin")}
         />
       ) : (
         <div className="space-y-3">
@@ -260,27 +263,27 @@ export function TeacherAssignments() {
                     {assignment.due_at && (
                       <span className="flex items-center gap-1">
                         <Calendar className="w-3.5 h-3.5 text-disabled" />
-                        Due: {new Date(assignment.due_at).toLocaleDateString()}
+                        {t("ui.due") + " "}{formatDate(new Date(assignment.due_at))}
                       </span>
                     )}
                     <span className="flex items-center gap-1">
                       <FileQuestion className="w-3.5 h-3.5 text-disabled" />
-                      {assignment.questions_count} questions
+                      {assignment.questions_count} {t("ui.questions")}
                     </span>
                     <span className="flex items-center gap-1">
                       <Users className="w-3.5 h-3.5 text-disabled" />
-                      {assignment.submissions_count} submissions
+                      {assignment.submissions_count} {t("ui.submissions2")}
                     </span>
                     <span className="text-accent-teal">
-                      {assignment.ai_grading_mode === 'auto_release' ? 'Auto Release' : 'Review Required'}
+                      {assignment.ai_grading_mode === 'auto_release' ? t("ui.autoRelease") : t("ui.reviewRequired")}
                     </span>
                   </div>
                 </div>
               </Link>
               <button
                 onClick={() => setDeleteId(assignment.id)}
-                className="p-2 text-muted hover:text-rose-400 transition-colors rounded-md hover:bg-rose-500/10 ms-2"
-                title="Delete assignment"
+                className="p-2 text-muted hover:text-danger-400 transition-colors rounded-md hover:bg-danger-500/10 ms-2"
+                title={t("ui.deleteAssignment")}
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -291,10 +294,10 @@ export function TeacherAssignments() {
 
       <ConfirmDialog
         isOpen={deleteId !== null}
-        title="Delete Assignment"
-        description="Are you sure you want to delete this assignment? All associated questions, student submissions, and AI grading records will be permanently removed."
-        confirmLabel="Delete Assignment"
-        cancelLabel="Cancel"
+        title={t("ui.deleteAssignment2")}
+        description={t("ui.areYouSureYouWantToDelete2")}
+        confirmLabel={t("ui.deleteAssignment2")}
+        cancelLabel={t("ui.cancel")}
         isDestructive
         isLoading={deleteMutation.isPending}
         onConfirm={handleDelete}

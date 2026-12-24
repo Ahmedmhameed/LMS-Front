@@ -46,7 +46,7 @@ export function SignalDot({
       break;
     default:
       // Solid neutral dot
-      dotStyle += ' bg-[var(--graphite-600)]/40 border-[var(--graphite-600)]/40 dark:bg-slate-500/40';
+      dotStyle += ' bg-[var(--graphite-600)]/40 border-[var(--graphite-600)]/40 dark:bg-tone-500/40';
       break;
   }
 

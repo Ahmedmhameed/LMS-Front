@@ -120,28 +120,28 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ courseId, isTeacher 
   if (loading) {
     return (
       <div className="flex justify-center p-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600"></div>
       </div>
     );
   }
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center bg-surface p-5 rounded-xl border border-slate-200 shadow-sm">
+      <div className="flex justify-between items-center bg-surface p-5 rounded-xl border border-tone-200 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-indigo-50 text-indigo-600 rounded-lg">
+          <div className="p-2 bg-brand-50 text-action-link rounded-lg">
             <Users className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-slate-900 text-lg">Course Student Groups</h3>
-            <p className="text-xs text-slate-500">Collaborative study teams and group assignment sets.</p>
+            <h3 className="font-bold text-text text-lg">Course Student Groups</h3>
+            <p className="text-xs text-text-muted">Collaborative study teams and group assignment sets.</p>
           </div>
         </div>
 
         {isTeacher && (
           <button
             onClick={() => setShowModal(true)}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition"
+            className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition"
           >
             <Plus className="w-4 h-4" /> Create Student Group
           </button>
@@ -149,24 +149,24 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ courseId, isTeacher 
       </div>
 
       {groups.length === 0 ? (
-        <div className="text-center p-12 bg-surface rounded-xl border border-dashed border-slate-300">
-          <Users className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-          <p className="text-slate-600 font-medium text-sm">No student groups created for this course yet.</p>
+        <div className="text-center p-12 bg-surface rounded-xl border border-dashed border-tone-300">
+          <Users className="w-10 h-10 text-text-secondary mx-auto mb-2" />
+          <p className="text-text-muted font-medium text-sm">No student groups created for this course yet.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {groups.map(grp => (
-            <div key={grp.id} className="bg-surface-elevated border dark:border-border rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+            <div key={grp.id} className="bg-surface-elevated border dark:border-border rounded-2xl border border-tone-200 p-5 shadow-sm space-y-4">
               <div className="flex justify-between items-start">
                 <div>
-                  <h4 className="font-bold text-slate-900 text-lg">{grp.name}</h4>
-                  <p className="text-xs text-slate-500">{grp.description || 'Student collaborative team'}</p>
+                  <h4 className="font-bold text-text text-lg">{grp.name}</h4>
+                  <p className="text-xs text-text-muted">{grp.description || 'Student collaborative team'}</p>
                 </div>
 
                 {isTeacher && (
                   <button
                     onClick={() => handleDeleteGroup(grp.id)}
-                    className="p-1.5 text-slate-400 hover:text-red-600 rounded transition"
+                    className="p-1.5 text-text-muted hover:text-danger-600 rounded transition"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -174,23 +174,23 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ courseId, isTeacher 
               </div>
 
               {/* Members stream */}
-              <div className="space-y-2 border-t border-slate-100 pt-3">
-                <div className="flex justify-between items-center text-xs text-slate-500 font-semibold">
+              <div className="space-y-2 border-t border-tone-100 pt-3">
+                <div className="flex justify-between items-center text-xs text-text-muted font-semibold">
                   <span>Group Members ({grp.members?.length || 0})</span>
                 </div>
 
                 {grp.members && grp.members.length > 0 ? (
                   <div className="space-y-1.5">
                     {grp.members.map(m => (
-                      <div key={m.id} className="flex justify-between items-center p-2 bg-slate-50 rounded-lg text-xs">
+                      <div key={m.id} className="flex justify-between items-center p-2 bg-surface-muted rounded-lg text-xs">
                         <div>
-                          <span className="font-bold text-slate-800 block">{m.name}</span>
-                          <span className="text-[10px] text-slate-400">{m.email}</span>
+                          <span className="font-bold text-tone-800 block">{m.name}</span>
+                          <span className="text-[10px] text-text-muted">{m.email}</span>
                         </div>
                         {isTeacher && (
                           <button
                             onClick={() => handleRemoveMember(grp.id, m.id)}
-                            className="text-slate-400 hover:text-red-500"
+                            className="text-text-muted hover:text-danger-500"
                           >
                             <UserMinus className="w-3.5 h-3.5" />
                           </button>
@@ -199,17 +199,17 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ courseId, isTeacher 
                     ))}
                   </div>
                 ) : (
-                  <p className="text-xs text-slate-400 italic">No members assigned yet.</p>
+                  <p className="text-xs text-text-muted italic">No members assigned yet.</p>
                 )}
               </div>
 
               {/* Add member for teacher */}
               {isTeacher && (
-                <div className="flex items-center gap-2 pt-2 border-t border-slate-100">
+                <div className="flex items-center gap-2 pt-2 border-t border-tone-100">
                   <select
                     value={selectedStudentMap[grp.id] || ''}
                     onChange={e => setSelectedStudentMap(prev => ({ ...prev, [grp.id]: e.target.value }))}
-                    className="flex-1 p-2 border border-slate-300 rounded-lg text-xs"
+                    className="flex-1 p-2 border border-tone-300 rounded-lg text-xs"
                   >
                     <option value="">Select student to add...</option>
                     {courseStudents.map(s => (
@@ -219,7 +219,7 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ courseId, isTeacher 
                   <button
                     onClick={() => handleAddMember(grp.id)}
                     disabled={!selectedStudentMap[grp.id]}
-                    className="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1 disabled:opacity-50"
+                    className="px-3 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1 disabled:opacity-50"
                   >
                     <UserPlus className="w-3.5 h-3.5" /> Add
                   </button>
@@ -232,47 +232,47 @@ export const GroupManager: React.FC<GroupManagerProps> = ({ courseId, isTeacher 
 
       {/* Create Group Modal */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-surface-muted/60 backdrop-blur-sm flex items-center justify-center p-4">
           <form onSubmit={handleCreateGroup} className="bg-surface-elevated border dark:border-border rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
-            <h3 className="text-xl font-bold text-slate-900">Create Course Group</h3>
+            <h3 className="text-xl font-bold text-text">Create Course Group</h3>
 
             <div className="space-y-3">
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">Group Name</label>
+                <label className="text-xs font-semibold text-text-secondary block mb-1">Group Name</label>
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={e => setName(e.target.value)}
                   placeholder="e.g. Group Alpha, Team 1"
-                  className="w-full p-2.5 border border-slate-300 rounded-lg text-sm"
+                  className="w-full p-2.5 border border-tone-300 rounded-lg text-sm"
                 />
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-slate-700 block mb-1">Description</label>
+                <label className="text-xs font-semibold text-text-secondary block mb-1">Description</label>
                 <textarea
                   rows={3}
                   value={description}
                   onChange={e => setDescription(e.target.value)}
                   placeholder="Group focus or member instructions..."
-                  className="w-full p-2.5 border border-slate-300 rounded-lg text-sm"
+                  className="w-full p-2.5 border border-tone-300 rounded-lg text-sm"
                 />
               </div>
             </div>
 
-            <div className="flex justify-end gap-3 pt-4 border-t border-slate-100">
+            <div className="flex justify-end gap-3 pt-4 border-t border-tone-100">
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="px-4 py-2 border border-slate-300 text-slate-600 rounded-lg text-xs font-medium hover:bg-slate-50"
+                className="px-4 py-2 border border-tone-300 text-text-muted rounded-lg text-xs font-medium hover:bg-surface-muted"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={createGroupMut.isPending}
-                className="px-5 py-2 bg-indigo-600 text-white rounded-lg text-xs font-medium hover:bg-indigo-700 disabled:opacity-50"
+                className="px-5 py-2 bg-brand-600 text-white rounded-lg text-xs font-medium hover:bg-brand-700 disabled:opacity-50"
               >
                 {createGroupMut.isPending ? 'Creating...' : 'Create Group'}
               </button>

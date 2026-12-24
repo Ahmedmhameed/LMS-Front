@@ -90,13 +90,13 @@ export const RubricGradingView: React.FC<RubricGradingViewProps> = ({
     <div className="bg-surface rounded-xl border border-border p-5 shadow-sm space-y-4">
       <div className="flex justify-between items-center border-b border-border-subtle pb-3">
         <div className="flex items-center gap-2">
-          <Award className="w-5 h-5 text-indigo-600" />
+          <Award className="w-5 h-5 text-action-link" />
           <h3 className="font-bold text-text text-base">{rubric.name} Evaluation</h3>
         </div>
 
         <div className="text-end">
-          <span className="text-xs text-slate-500 block">Calculated Total</span>
-          <span className="text-xl font-extrabold font-mono text-indigo-600 dark:text-indigo-400">
+          <span className="text-xs text-text-muted block">Calculated Total</span>
+          <span className="text-xl font-extrabold font-mono text-action-link dark:text-action-link">
             {totalScorePreview.toFixed(1)} pts
           </span>
         </div>
@@ -106,10 +106,10 @@ export const RubricGradingView: React.FC<RubricGradingViewProps> = ({
         {rubric.criteria.map(crit => {
           const currentSel = selections[crit.id!];
           return (
-            <div key={crit.id} className="p-4 bg-slate-50/50 dark:bg-slate-800/40 rounded-xl border border-border space-y-2">
+            <div key={crit.id} className="p-4 bg-surface-muted/50 dark:bg-tone-800/40 rounded-xl border border-border space-y-2">
               <div className="flex justify-between items-center">
                 <h4 className="font-bold text-sm text-text">{crit.name}</h4>
-                <span className="text-xs text-slate-400 font-mono">Weight: {crit.weight}x</span>
+                <span className="text-xs text-text-muted font-mono">Weight: {crit.weight}x</span>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1">
@@ -121,15 +121,15 @@ export const RubricGradingView: React.FC<RubricGradingViewProps> = ({
                       onClick={() => handleSelectLevel(crit.id!, lvl.id!)}
                       className={`p-3 rounded-lg border text-xs cursor-pointer transition flex flex-col justify-between space-y-2 ${
                         isSelected
-                          ? 'border-indigo-600 bg-indigo-50 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 font-semibold ring-2 ring-indigo-500/20'
-                          : 'border-border bg-surface text-secondary hover:border-slate-300'
+                          ? 'border-brand-600 bg-brand-50 dark:bg-brand-950/40 text-brand-900 dark:text-brand-200 font-semibold ring-2 ring-focus/20'
+                          : 'border-border bg-surface text-secondary hover:border-tone-300'
                       }`}
                     >
                       <div className="flex justify-between items-center">
                         <span>{lvl.name}</span>
-                        {isSelected && <CheckCircle2 className="w-4 h-4 text-indigo-600" />}
+                        {isSelected && <CheckCircle2 className="w-4 h-4 text-action-link" />}
                       </div>
-                      <span className="font-mono text-indigo-600 font-bold">{lvl.points} pts</span>
+                      <span className="font-mono text-action-link font-bold">{lvl.points} pts</span>
                     </div>
                   );
                 })}
@@ -151,7 +151,7 @@ export const RubricGradingView: React.FC<RubricGradingViewProps> = ({
         <button
           onClick={handleSubmitGrade}
           disabled={submitting}
-          className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition disabled:opacity-50"
+          className="px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition disabled:opacity-50"
         >
           <Send className="w-4 h-4" /> {submitting ? 'Submitting Grade...' : 'Finalize Rubric Grade'}
         </button>

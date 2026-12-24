@@ -1,6 +1,7 @@
 import {
   createContext,
   useContext,
+  useCallback,
   useEffect,
   useState,
   type ReactNode,
@@ -20,58 +21,52 @@ interface AuthContextValue {
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
+  clearSession: () => void;
   refreshUser: () => Promise<void>;
   updateUser: (user: User) => void;
 }
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
-const DEBUG = true;
-const log = (...args: unknown[]) => DEBUG && console.log("[Auth]", ...args);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [token, setToken] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const bootstrap = async () => {
-    const stored = safeStorage.getItem("LMS_token");
-    log("bootstrap: stored token present?", !!stored);
-
-    if (!stored) {
-      setIsLoading(false);
-      return;
-    }
-
-    try {
-      const result = await callApi("GET", "/auth/me", { token: stored });
-      if (result.error || !result.data)
-        throw new Error(result.error || "No data");
-      log("bootstrap: token valid, user =", result.data);
-      setUser(result.data as User);
-      setToken(stored);
-    } catch (err) {
-      log("bootstrap: token invalid/expired, clearing", err);
-      safeStorage.removeItem("LMS_token");
-      setUser(null);
-      setToken(null);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    bootstrap();
+  const clearSession = useCallback(() => {
+    safeStorage.removeItem("LMS_token");
+    setUser(null);
+    setToken(null);
   }, []);
 
   useEffect(() => {
-    return onUnauthorized(() => {
-      log("onUnauthorized triggered, clearing session");
-      safeStorage.removeItem("LMS_token");
-      setUser(null);
-      setToken(null);
-    });
-  }, []);
+    const bootstrap = async () => {
+      const stored = safeStorage.getItem("LMS_token");
+
+      if (!stored) {
+        setIsLoading(false);
+        return;
+      }
+
+      try {
+        const result = await callApi("GET", "/auth/me", { token: stored });
+        if (result.error || !result.data)
+          throw new Error(result.error || "No data");
+        setUser(result.data as User);
+        setToken(stored);
+      } catch {
+        clearSession();
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    void bootstrap();
+  }, [clearSession]);
+
+  useEffect(() => {
+    return onUnauthorized(clearSession);
+  }, [clearSession]);
 
   const login = async (email: string, password: string) => {
     const result = await callApi("POST", "/auth/login", {
@@ -80,13 +75,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (result.error || !result.token || !result.data) {
       throw new Error(result.error || "Login failed");
     }
-    log("login success, token obtained, verifying via /auth/me");
     safeStorage.setItem("LMS_token", result.token);
     setToken(result.token);
     const me = await callApi("GET", "/auth/me", { token: result.token });
     if (me.error || !me.data)
       throw new Error(me.error || "Failed to fetch user profile");
-    log("login: /auth/me returned user =", me.data);
     setUser(me.data as User);
   };
 
@@ -97,13 +90,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (result.error || !result.token || !result.data) {
       throw new Error(result.error || "Registration failed");
     }
-    log("register success, token obtained, verifying via /auth/me");
     safeStorage.setItem("LMS_token", result.token);
     setToken(result.token);
     const me = await callApi("GET", "/auth/me", { token: result.token });
     if (me.error || !me.data)
       throw new Error(me.error || "Failed to fetch user profile");
-    log("register: /auth/me returned user =", me.data);
     setUser(me.data as User);
   };
 
@@ -113,10 +104,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         await callApi("POST", "/auth/logout", { token });
       }
     } finally {
-      log("logout");
-      safeStorage.removeItem("LMS_token");
-      setUser(null);
-      setToken(null);
+      clearSession();
     }
   };
 
@@ -127,8 +115,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (me.data) {
         setUser(me.data as User);
       }
-    } catch (err) {
-      log("refreshUser failed", err);
+    } catch {
+      // Keep the current user when a profile refresh fails.
     }
   };
 
@@ -144,16 +132,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     login,
     register,
     logout,
+    clearSession,
     refreshUser,
     updateUser,
   };
-
-  log(
-    "render: isLoading =",
-    isLoading,
-    "isAuthenticated =",
-    value.isAuthenticated,
-  );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React from 'react';
 import type { Conversation, User } from '../../types';
 
@@ -16,13 +17,14 @@ export const MessageSidebar: React.FC<MessageSidebarProps> = ({
   onSelectConversation,
   currentUser,
 }) => {
+  const { t } = useTranslation();
   return (
-    <div className="w-1/3 border-e border-slate-100 dark:border-border overflow-y-auto p-3 space-y-2 bg-slate-50/50 dark:bg-surface-active/20">
+    <div className="w-1/3 border-e border-tone-100 dark:border-border overflow-y-auto p-3 space-y-2 bg-surface-muted/50 dark:bg-surface-active/20">
       {loading ? (
-        <div className="p-4 text-center text-xs text-slate-400 dark:text-muted">Loading messages...</div>
+        <div className="p-4 text-center text-xs text-text-muted dark:text-muted">{t("ui.loadingMessages")}</div>
       ) : conversations.length === 0 ? (
         <div className="p-6 text-center text-xs text-muted">
-          No active messages yet. Start a conversation with a teacher or student.
+          {t("ui.noActiveMessagesYetStartAConversation")}
         </div>
       ) : (
         conversations.map(conv => {
@@ -36,20 +38,20 @@ export const MessageSidebar: React.FC<MessageSidebarProps> = ({
               onClick={() => onSelectConversation(conv)}
               className={`w-full text-start p-3 rounded-xl cursor-pointer transition flex items-center gap-3 border ${
                 isSelected
-                  ? 'bg-indigo-50 dark:bg-indigo-500/10 border-indigo-200 dark:border-indigo-500/30 text-indigo-900 dark:text-indigo-100 shadow-sm'
-                  : 'bg-surface border-border hover:border-border-strong text-slate-700 dark:text-slate-200'
+                  ? 'bg-brand-50 dark:bg-brand-500/10 border-brand-200 dark:border-brand-500/30 text-brand-900 dark:text-brand-100 shadow-sm'
+                  : 'bg-surface border-border hover:border-border-strong text-text-secondary dark:text-tone-200'
               }`}
             >
-              <div className="w-9 h-9 rounded-full bg-indigo-100 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 font-bold flex items-center justify-center text-xs flex-shrink-0">
+              <div className="w-9 h-9 rounded-full bg-brand-100 dark:bg-brand-500/20 text-action-link dark:text-brand-300 font-bold flex items-center justify-center text-xs flex-shrink-0">
                 {other?.name?.[0]?.toUpperCase() || 'U'}
               </div>
 
               <div className="flex-1 min-w-0">
                 <div className="font-semibold text-xs text-text truncate">
-                  {other?.name || conv.title || 'Academic Conversation'}
+                  {other?.name || conv.title || t("ui.academicConversation")}
                 </div>
                 <div className="text-[11px] text-muted truncate">
-                  {conv.messages?.[0]?.body || 'Click to view conversation'}
+                  {conv.messages?.[0]?.body || t("ui.clickToViewConversation")}
                 </div>
               </div>
             </button>

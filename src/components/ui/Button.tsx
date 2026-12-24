@@ -9,12 +9,12 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const variantClasses: Record<NonNullable<ButtonProps['variant']>, string> = {
-  primary: 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-sm focus:ring-indigo-500',
-  secondary: 'bg-slate-100 text-slate-800 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 focus:ring-slate-400',
-  danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
-  outline: 'border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 focus:ring-slate-400',
-  ghost: 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 focus:ring-slate-400',
-  signal: 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 hover:bg-indigo-500/20 focus:ring-indigo-500',
+  primary: 'bg-brand-600 text-white hover:bg-brand-700 shadow-sm focus:ring-focus',
+  secondary: 'bg-surface-muted text-tone-800 hover:bg-tone-200 dark:bg-tone-800 dark:text-tone-200 dark:hover:bg-tone-700 focus:ring-tone-400',
+  danger: 'bg-danger-600 text-white hover:bg-danger-700 focus:ring-danger-500',
+  outline: 'border border-tone-300 dark:border-tone-700 text-text-secondary dark:text-tone-200 hover:bg-surface-muted dark:hover:bg-tone-800 focus:ring-tone-400',
+  ghost: 'text-text-muted dark:text-text-secondary hover:bg-surface-muted dark:hover:bg-tone-800 focus:ring-tone-400',
+  signal: 'bg-brand-500/10 text-action-link border border-brand-500/20 hover:bg-brand-500/20 focus:ring-focus',
 };
 
 const sizeClasses: Record<NonNullable<ButtonProps['size']>, string> = {

@@ -7,6 +7,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { ConfirmDialogProvider } from './hooks/useConfirm';
 import App from './App';
 import { Toaster } from 'sonner';
+import './i18n';
 import './index.css';
 
 const queryClient = new QueryClient({

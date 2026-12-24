@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useParams, useNavigate } from 'react-router-dom';
@@ -12,6 +13,7 @@ import { QuestionCard } from '../../components/student/QuestionCard';
 import { QuizSubmissionDialog } from '../../components/student/QuizSubmissionDialog';
 
 export const TakeQuiz: React.FC = () => {
+  const { t } = useTranslation();
   const { quizId } = useParams<{ quizId: string }>();
   const { token } = useAuth();
   const navigate = useNavigate();
@@ -54,7 +56,7 @@ export const TakeQuiz: React.FC = () => {
 
   const submitMut = useMutation({
     mutationFn: async () => {
-      if (!attempt) throw new Error('No active attempt');
+      if (!attempt) throw new Error(t("student.noAttempt"));
       const res = await callApi('POST', `/quiz-attempts/${attempt.id}/submit`, { token: token! });
       if (res.error) throw new Error(res.error);
       return res.data as QuizAttempt;
@@ -69,10 +71,10 @@ export const TakeQuiz: React.FC = () => {
   const handleFinalSubmit = React.useCallback((isAutoExpired = false) => {
     submitMut.mutate(undefined, {
       onSuccess: () => {
-        if (isAutoExpired) toast.info('Time has expired! Your attempt was automatically submitted.');
+        if (isAutoExpired) toast.info(t("ui.timeHasExpiredYourAttemptWasAutomatically"));
       }
     });
-  }, [submitMut]);
+  }, [submitMut, t]);
 
   // Sync quiz & attempt into local state for UI driving
   useEffect(() => {
@@ -126,7 +128,7 @@ export const TakeQuiz: React.FC = () => {
 
   const saveAnswerMut = useMutation({
     mutationFn: async ({ questionId, option, text }: { questionId: number; option?: string; text?: string }) => {
-      if (!attempt || attempt.status !== 'in_progress') throw new Error('Cannot save');
+      if (!attempt || attempt.status !== 'in_progress') throw new Error(t("student.cannotSave"));
       const res = await callApi(
         'PUT',
         `/quiz-attempts/${attempt.id}/answers/${questionId}`,
@@ -181,26 +183,26 @@ export const TakeQuiz: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[60vh]">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-600"></div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="max-w-3xl mx-auto p-6 bg-red-50 border border-red-200 rounded-xl text-red-700 my-8">
+      <div className="max-w-3xl mx-auto p-6 bg-danger-50 border border-danger-200 rounded-xl text-danger-700 my-8">
         <div className="flex items-center gap-3">
           <AlertCircle className="w-6 h-6 shrink-0" />
           <div>
-            <h3 className="font-semibold text-lg">Unable to Access Quiz</h3>
+            <h3 className="font-semibold text-lg">{t("ui.unableToAccessQuiz")}</h3>
             <p className="text-sm mt-1">{error}</p>
           </div>
         </div>
         <button
           onClick={() => navigate(-1)}
-          className="mt-4 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 text-sm font-medium transition"
+          className="mt-4 px-4 py-2 bg-danger-600 text-white rounded-lg hover:bg-danger-700 text-sm font-medium transition"
         >
-          Return to Course
+          {t("ui.returnToCourse")}
         </button>
       </div>
     );
@@ -228,26 +230,25 @@ export const TakeQuiz: React.FC = () => {
 
       {/* Main Attempt Body */}
       {isCompleted ? (
-        <div className="bg-surface-elevated border dark:border-border rounded-2xl shadow-sm border border-slate-200 p-8 text-center space-y-4">
-          <div className="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
+        <div className="bg-surface-elevated border dark:border-border rounded-2xl shadow-sm border border-tone-200 p-8 text-center space-y-4">
+          <div className="w-16 h-16 bg-success-100 text-success-600 rounded-full flex items-center justify-center mx-auto">
             <Lock className="w-8 h-8" />
           </div>
-          <h2 className="text-2xl font-bold text-slate-900">Attempt Submitted & Locked</h2>
-          <p className="text-slate-600 max-w-md mx-auto">
-            Your answers have been securely recorded. 
-            Score: <span className="font-bold text-slate-900">{attempt.total_score} points</span>.
+          <h2 className="text-2xl font-bold text-text">{t("ui.attemptSubmittedLocked")}</h2>
+          <p className="text-text-muted max-w-md mx-auto">
+            {t("ui.yourAnswersHaveBeenSecurelyRecordedScore") + " "}<span className="font-bold text-text">{attempt.total_score} {" " + t("ui.points2")}</span>.
           </p>
           {attempt.answers_pending_ai > 0 && (
-            <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg text-blue-800 text-sm max-w-md mx-auto">
-              ℹ️ Open-ended answers are currently being evaluated by AI grading. Your grade will be updated shortly.
+            <div className="p-4 bg-brand-50 border border-brand-200 rounded-lg text-brand-800 text-sm max-w-md mx-auto">
+              {t("ui.openEndedAnswersAreCurrentlyBeingEvaluated")}
             </div>
           )}
           <div className="pt-4">
             <button
               onClick={() => navigate(`/courses/${quiz.course_id}`)}
-              className="px-6 py-2.5 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition"
+              className="px-6 py-2.5 bg-brand-600 text-white rounded-lg font-medium hover:bg-brand-700 transition"
             >
-              Return to Course
+              {t("ui.returnToCourse")}
             </button>
           </div>
         </div>

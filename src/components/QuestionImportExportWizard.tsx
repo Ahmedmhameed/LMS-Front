@@ -76,16 +76,16 @@ export const QuestionImportExportWizard: React.FC<QuestionImportExportWizardProp
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div className="fixed inset-0 z-50 bg-surface-muted/60 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-surface rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] flex flex-col">
         <div className="flex justify-between items-center border-b border-border-subtle pb-3">
           <div className="flex items-center gap-2">
-            <FileCode className="w-5 h-5 text-indigo-600" />
+            <FileCode className="w-5 h-5 text-action-link" />
             <h3 className="text-lg font-bold text-text">
               Question Bank Import / Export ({topicTitle})
             </h3>
           </div>
-          <button onClick={onClose} className="text-slate-400 hover:text-slate-600">
+          <button onClick={onClose} className="text-text-muted hover:text-text-muted">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -100,7 +100,7 @@ export const QuestionImportExportWizard: React.FC<QuestionImportExportWizardProp
                     type="button"
                     onClick={() => setFormat('gift')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                      format === 'gift' ? 'bg-indigo-600 text-white' : 'bg-surface-active text-slate-600'
+                      format === 'gift' ? 'bg-brand-600 text-white' : 'bg-surface-active text-text-muted'
                     }`}
                   >
                     GIFT Format
@@ -109,7 +109,7 @@ export const QuestionImportExportWizard: React.FC<QuestionImportExportWizardProp
                     type="button"
                     onClick={() => setFormat('json')}
                     className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                      format === 'json' ? 'bg-indigo-600 text-white' : 'bg-surface-active text-slate-600'
+                      format === 'json' ? 'bg-brand-600 text-white' : 'bg-surface-active text-text-muted'
                     }`}
                   >
                     JSON Format
@@ -120,14 +120,14 @@ export const QuestionImportExportWizard: React.FC<QuestionImportExportWizardProp
                   <button
                     type="button"
                     onClick={() => handleExport('gift')}
-                    className="px-3 py-1.5 border border-border-strong rounded-lg text-xs font-semibold text-secondary hover:bg-slate-50 flex items-center gap-1 inline-flex"
+                    className="px-3 py-1.5 border border-border-strong rounded-lg text-xs font-semibold text-secondary hover:bg-surface-muted flex items-center gap-1 inline-flex"
                   >
                     <Download className="w-3.5 h-3.5" /> Export GIFT
                   </button>
                   <button
                     type="button"
                     onClick={() => handleExport('json')}
-                    className="px-3 py-1.5 border border-border-strong rounded-lg text-xs font-semibold text-secondary hover:bg-slate-50 flex items-center gap-1 inline-flex"
+                    className="px-3 py-1.5 border border-border-strong rounded-lg text-xs font-semibold text-secondary hover:bg-surface-muted flex items-center gap-1 inline-flex"
                   >
                     <Download className="w-3.5 h-3.5" /> Export JSON
                   </button>
@@ -156,7 +156,7 @@ export const QuestionImportExportWizard: React.FC<QuestionImportExportWizardProp
                   type="button"
                   onClick={handlePreview}
                   disabled={loading || !content.trim()}
-                  className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold disabled:opacity-50 transition"
+                  className="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold disabled:opacity-50 transition"
                 >
                   {loading ? 'Parsing...' : 'Parse & Preview Questions'}
                 </button>
@@ -167,16 +167,16 @@ export const QuestionImportExportWizard: React.FC<QuestionImportExportWizardProp
             <div className="space-y-4">
               <div className="grid grid-cols-3 gap-3 text-center">
                 <div className="p-3 bg-surface-active rounded-xl">
-                  <span className="text-xs text-slate-500 block font-semibold">Total Parsed</span>
+                  <span className="text-xs text-text-muted block font-semibold">Total Parsed</span>
                   <span className="text-lg font-bold text-text">{preview.total_questions}</span>
                 </div>
-                <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200">
-                  <span className="text-xs text-emerald-800 dark:text-emerald-300 block font-semibold">Valid Questions</span>
-                  <span className="text-lg font-bold text-emerald-700 dark:text-emerald-400">{preview.valid_questions}</span>
+                <div className="p-3 bg-success-50 dark:bg-success-950/40 rounded-xl border border-success-200">
+                  <span className="text-xs text-success-800 dark:text-success-300 block font-semibold">Valid Questions</span>
+                  <span className="text-lg font-bold text-success-700 dark:text-success-400">{preview.valid_questions}</span>
                 </div>
-                <div className="p-3 bg-red-50 dark:bg-red-950/40 rounded-xl border border-red-200">
-                  <span className="text-xs text-red-800 dark:text-red-300 block font-semibold">Invalid Questions</span>
-                  <span className="text-lg font-bold text-red-700 dark:text-red-400">{preview.invalid_questions}</span>
+                <div className="p-3 bg-danger-50 dark:bg-danger-950/40 rounded-xl border border-danger-200">
+                  <span className="text-xs text-danger-800 dark:text-danger-300 block font-semibold">Invalid Questions</span>
+                  <span className="text-lg font-bold text-danger-700 dark:text-danger-400">{preview.invalid_questions}</span>
                 </div>
               </div>
 
@@ -186,8 +186,8 @@ export const QuestionImportExportWizard: React.FC<QuestionImportExportWizardProp
                     key={q.index}
                     className={`p-3 rounded-lg border text-xs space-y-1 ${
                       q.status === 'valid'
-                        ? 'border-slate-200 bg-slate-50/50 dark:bg-slate-800/40'
-                        : 'border-red-300 bg-red-50/20'
+                        ? 'border-tone-200 bg-surface-muted/50 dark:bg-tone-800/40'
+                        : 'border-danger-300 bg-danger-50/20'
                     }`}
                   >
                     <div className="flex justify-between items-center">
@@ -195,18 +195,18 @@ export const QuestionImportExportWizard: React.FC<QuestionImportExportWizardProp
                         #{q.index} {q.prompt}
                       </span>
                       {q.status === 'valid' ? (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-emerald-600 font-bold">
+                        <span className="inline-flex items-center gap-1 text-[10px] text-success-600 font-bold">
                           <CheckCircle2 className="w-3 h-3" /> Valid
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-[10px] text-red-600 font-bold">
+                        <span className="inline-flex items-center gap-1 text-[10px] text-danger-600 font-bold">
                           <AlertCircle className="w-3 h-3" /> Invalid
                         </span>
                       )}
                     </div>
 
                     {q.errors && q.errors.length > 0 && (
-                      <div className="text-[11px] text-red-600 space-y-0.5">
+                      <div className="text-[11px] text-danger-600 space-y-0.5">
                         {q.errors.map((err, i) => <p key={i}>• {err}</p>)}
                       </div>
                     )}
@@ -218,7 +218,7 @@ export const QuestionImportExportWizard: React.FC<QuestionImportExportWizardProp
                 <button
                   type="button"
                   onClick={() => setPreview(null)}
-                  className="px-4 py-2 border border-slate-300 text-slate-600 rounded-lg text-xs font-medium hover:bg-slate-50"
+                  className="px-4 py-2 border border-tone-300 text-text-muted rounded-lg text-xs font-medium hover:bg-surface-muted"
                 >
                   ← Edit Source
                 </button>
@@ -226,7 +226,7 @@ export const QuestionImportExportWizard: React.FC<QuestionImportExportWizardProp
                   type="button"
                   onClick={handleConfirmImport}
                   disabled={submitting || preview.valid_questions === 0}
-                  className="px-5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold disabled:opacity-50"
+                  className="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold disabled:opacity-50"
                 >
                   {submitting ? 'Importing...' : `Confirm & Import (${preview.valid_questions} Questions)`}
                 </button>

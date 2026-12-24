@@ -1,3 +1,6 @@
+import { assessmentLabel } from "../../i18n/assessmentLabels";
+import { formatDateTime } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useParams, Link } from 'react-router-dom';
@@ -27,6 +30,7 @@ interface Assignment {
 }
 
 export function TeacherAssignmentDetail() {
+  const { t } = useTranslation();
   const { assignmentId } = useParams<{ assignmentId: string }>();
   const assignmentIdNum = Number(assignmentId);
   const { token } = useAuth();
@@ -43,7 +47,7 @@ export function TeacherAssignmentDetail() {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-brand-500" />
       </div>
     );
   }
@@ -51,7 +55,7 @@ export function TeacherAssignmentDetail() {
   if (error || !data?.data) {
     return (
       <div className="bg-surface-elevated border border-border rounded-xl p-8 text-center">
-        <p className="text-red-400">Assignment not found or you don't have access.</p>
+        <p className="text-danger-400">{t("ui.assignmentNotFoundOrYouDonT")}</p>
       </div>
     );
   }
@@ -67,24 +71,24 @@ export function TeacherAssignmentDetail() {
             <p className="text-muted mt-1">{assignment.description}</p>
           </div>
           <span
-            className={`text-xs font-medium px-2 py-1 rounded border shrink-0 ${ assignment.status === 'published' ? 'bg-green-500/10 text-green-400 border-green-500/20' : assignment.status === 'draft' ? 'bg-amber-500/10 text-amber-400 border-amber-500/20' : 'bg-surface-active text-muted border-border-alt' }`}
+            className={`text-xs font-medium px-2 py-1 rounded border shrink-0 ${ assignment.status === 'published' ? 'bg-success-500/10 text-success-400 border-success-500/20' : assignment.status === 'draft' ? 'bg-warning-500/10 text-warning-400 border-warning-500/20' : 'bg-surface-active text-muted border-border-alt' }`}
           >
-            {assignment.status}
+            {assessmentLabel(t, assignment.status)}
           </span>
         </div>
 
         <div className="flex flex-wrap items-center gap-6 mt-4 text-sm text-muted">
           <span className="flex items-center gap-2">
             <BookOpen className="w-4 h-4" />
-            {assignment.questions_count} questions
+            {assignment.questions_count} {t("ui.questions")}
           </span>
           <span className="flex items-center gap-2">
             <Users className="w-4 h-4" />
-            {assignment.submissions_count} submissions
+            {assignment.submissions_count} {t("ui.submissions2")}
           </span>
           {assignment.due_at && (
             <span className="flex items-center gap-2">
-              Due: {new Date(assignment.due_at).toLocaleString()}
+              {t("ui.due") + " "}{formatDateTime(new Date(assignment.due_at))}
             </span>
           )}
         </div>
@@ -92,32 +96,32 @@ export function TeacherAssignmentDetail() {
         <div className="flex items-center gap-3 mt-6">
           <Link
             to={`/courses/${assignment.course_id}`}
-            className="text-sm text-blue-400 hover:text-blue-300"
+            className="text-sm text-action-link hover:text-brand-300"
           >
-            ← Back to course
+            {t("ui.backToCourse2")}
           </Link>
           <span className="text-secondary">|</span>
           <span className="text-xs text-muted">
-            Grading mode: {assignment.ai_grading_mode}
+            {t("ui.gradingMode") + " "}{assessmentLabel(t, assignment.ai_grading_mode)}
           </span>
         </div>
       </div>
 
       <div className="bg-surface-elevated border border-border rounded-xl p-6 space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h3 className="text-lg font-semibold text-text">Manage Assignment</h3>
+          <h3 className="text-lg font-semibold text-text">{t("ui.manageAssignment")}</h3>
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => setShowExtensionModal(true)}
               className="px-3 py-1.5 bg-surface-active hover:bg-surface-hover text-text rounded-lg text-xs font-semibold flex items-center gap-1.5 transition border border-border-alt"
             >
-              <Clock className="w-4 h-4 text-indigo-400" /> Grant Extensions
+              <Clock className="w-4 h-4 text-action-link" /> {t("ui.grantExtensions")}
             </button>
             <button
               onClick={() => setShowRubricModal(true)}
               className="px-3 py-1.5 bg-surface-active hover:bg-surface-hover text-text rounded-lg text-xs font-semibold flex items-center gap-1.5 transition border border-border-alt"
             >
-              <Award className="w-4 h-4 text-indigo-400" /> Rubric Composer
+              <Award className="w-4 h-4 text-action-link" /> {t("ui.rubricComposer")}
             </button>
             <QuestionAttachPicker assignmentId={assignment.id} courseId={assignment.course_id} />
             <PublishButton assignmentId={assignment.id} courseId={assignment.course_id} currentStatus={assignment.status} />

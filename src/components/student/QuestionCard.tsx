@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React from 'react';
 import { Save, ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Question } from '../../types';
@@ -28,26 +29,27 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
   onPrev,
   onNext,
 }) => {
+  const { t } = useTranslation();
   return (
-    <div className="lg:col-span-3 bg-surface rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col justify-between space-y-6">
+    <div className="lg:col-span-3 bg-surface rounded-xl shadow-sm border border-tone-200 p-6 flex flex-col justify-between space-y-6">
       <div className="space-y-4">
-        <div className="flex justify-between items-center pb-4 border-b border-slate-100">
-          <span className="text-sm font-semibold text-slate-500">
-            Question {currentIndex + 1} of {totalQuestions}
+        <div className="flex justify-between items-center pb-4 border-b border-tone-100">
+          <span className="text-sm font-semibold text-text-muted">
+            {t("ui.question") + " "}{currentIndex + 1} {" " + t("ui.of") + " "}{totalQuestions}
           </span>
-          <div className="flex items-center gap-2 text-xs text-slate-400">
+          <div className="flex items-center gap-2 text-xs text-text-muted">
             {saveStatus && (
-              <span className="flex items-center gap-1 text-emerald-600">
+              <span className="flex items-center gap-1 text-success-600">
                 <Save className="w-3.5 h-3.5 animate-bounce" /> {saveStatus}
               </span>
             )}
-            <span className="font-semibold text-slate-700">{currentQ?.points || 1} points</span>
+            <span className="font-semibold text-text-secondary">{currentQ?.points || 1} {" " + t("ui.points2")}</span>
           </div>
         </div>
 
         {currentQ && (
           <div className="space-y-6">
-            <h2 className="text-lg font-medium text-slate-900 leading-relaxed">
+            <h2 className="text-lg font-medium text-text leading-relaxed">
               {currentQ.prompt}
             </h2>
 
@@ -61,8 +63,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                       onClick={() => onOptionSelect(currentQ.id, key)}
                       className={`flex items-center gap-3 p-4 rounded-xl border cursor-pointer transition ${
                         isSelected
-                          ? 'bg-indigo-50/70 border-indigo-500 text-indigo-950 font-medium shadow-sm'
-                          : 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-slate-100'
+                          ? 'bg-brand-50/70 border-brand-500 text-brand-950 font-medium shadow-sm'
+                          : 'bg-surface-muted border-tone-200 text-text-secondary hover:bg-surface-muted'
                       }`}
                     >
                       <input
@@ -70,9 +72,9 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                         name={`question-${currentQ.id}`}
                         checked={isSelected}
                         onChange={() => {}}
-                        className="w-4 h-4 text-indigo-600 focus:ring-indigo-500"
+                        className="w-4 h-4 text-action-link focus:ring-focus"
                       />
-                      <span className="text-sm font-bold text-slate-400 w-6">{key}.</span>
+                      <span className="text-sm font-bold text-text-muted w-6">{key}.</span>
                       <span className="text-sm">{String(label)}</span>
                     </label>
                   );
@@ -87,8 +89,8 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
                   value={answers[currentQ.id]?.text || ''}
                   onChange={e => onTextChange(currentQ.id, e.target.value)}
                   onBlur={() => onTextBlur(currentQ.id)}
-                  placeholder="Type your response here... (autosaves when clicking away)"
-                  className="w-full p-4 border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-sm text-slate-800"
+                  placeholder={t("ui.typeYourResponseHereAutosavesWhenClicking")}
+                  className="w-full p-4 border border-tone-300 rounded-xl focus:ring-2 focus:ring-focus focus:border-brand-500 text-sm text-tone-800"
                 />
               </div>
             )}
@@ -96,14 +98,14 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
         )}
       </div>
 
-      <div className="flex justify-between items-center pt-6 border-t border-slate-100">
+      <div className="flex justify-between items-center pt-6 border-t border-tone-100">
         <Button
           variant="outline"
           disabled={currentIndex === 0}
           onClick={onPrev}
           className="flex items-center gap-1.5"
         >
-          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> Previous
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {" " + t("ui.previous")}
         </Button>
 
         <Button
@@ -112,7 +114,7 @@ export const QuestionCard: React.FC<QuestionCardProps> = ({
           onClick={onNext}
           className="flex items-center gap-1.5"
         >
-          Next <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+          {t("ui.next") + " "}<ArrowRight className="w-4 h-4 rtl:rotate-180" />
         </Button>
       </div>
     </div>

@@ -25,7 +25,7 @@ export const StudentProgressTable: React.FC<StudentProgressTableProps> = ({ cour
   if (loading) {
     return (
       <div className="flex items-center justify-center p-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600"></div>
       </div>
     );
   }
@@ -37,28 +37,28 @@ export const StudentProgressTable: React.FC<StudentProgressTableProps> = ({ cour
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-surface p-5 rounded-xl border border-slate-200 shadow-sm">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-surface p-5 rounded-xl border border-tone-200 shadow-sm">
         <div>
-          <h3 className="font-bold text-slate-900 text-lg">Student Progress Monitoring</h3>
-          <p className="text-xs text-slate-500">Track required module resources, assignment submissions, and quiz attempts.</p>
+          <h3 className="font-bold text-text text-lg">Student Progress Monitoring</h3>
+          <p className="text-xs text-text-muted">Track required module resources, assignment submissions, and quiz attempts.</p>
         </div>
 
         <div className="relative max-w-xs w-full">
-          <Search className="w-4 h-4 absolute start-3 top-2.5 text-slate-400" />
+          <Search className="w-4 h-4 absolute start-3 top-2.5 text-text-muted" />
           <input
             type="text"
             placeholder="Search student..."
             value={searchTerm}
             onChange={e => setSearchTerm(e.target.value)}
-            className="w-full ps-9 pe-4 py-1.5 border border-slate-300 rounded-lg text-xs text-slate-800 focus:ring-indigo-500"
+            className="w-full ps-9 pe-4 py-1.5 border border-tone-300 rounded-lg text-xs text-tone-800 focus:ring-focus"
           />
         </div>
       </div>
 
-      <div className="bg-surface-elevated border dark:border-border rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+      <div className="bg-surface-elevated border dark:border-border rounded-2xl border border-tone-200 overflow-hidden shadow-sm">
         <div className="overflow-x-auto">
           <table className="w-full text-start text-xs">
-            <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 font-bold uppercase tracking-wider">
+            <thead className="bg-surface-muted border-b border-tone-200 text-text-muted font-bold uppercase tracking-wider">
               <tr>
                 <th className="p-4">Student</th>
                 <th className="p-4 text-center">Progress %</th>
@@ -67,26 +67,26 @@ export const StudentProgressTable: React.FC<StudentProgressTableProps> = ({ cour
                 <th className="p-4">Last Activity</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-slate-700">
+            <tbody className="divide-y divide-tone-100 text-text-secondary">
               {filtered.map(student => {
                 const isAtRisk = student.progress_percent < 30.0;
                 return (
-                  <tr key={student.student_id} className="hover:bg-slate-50 transition">
-                    <td className="p-4 font-semibold text-slate-900">
+                  <tr key={student.student_id} className="hover:bg-surface-muted transition">
+                    <td className="p-4 font-semibold text-text">
                       <div>{student.name}</div>
-                      <div className="text-[10px] text-slate-400">{student.email}</div>
+                      <div className="text-[10px] text-text-muted">{student.email}</div>
                     </td>
 
                     <td className="p-4 min-w-[160px]">
                       <div className="flex items-center gap-2">
-                        <div className="flex-1 bg-slate-100 rounded-full h-2 overflow-hidden">
+                        <div className="flex-1 bg-surface-muted rounded-full h-2 overflow-hidden">
                           <div
                             className={`h-full rounded-full transition-all duration-300 ${
                               student.is_completed
-                                ? 'bg-emerald-500'
+                                ? 'bg-success-500'
                                 : isAtRisk
-                                ? 'bg-amber-500'
-                                : 'bg-indigo-600'
+                                ? 'bg-warning-500'
+                                : 'bg-brand-600'
                             }`}
                             style={{ width: `${student.progress_percent}%` }}
                           />
@@ -101,21 +101,21 @@ export const StudentProgressTable: React.FC<StudentProgressTableProps> = ({ cour
 
                     <td className="p-4">
                       {student.is_completed ? (
-                        <span className="inline-flex items-center gap-1 text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-bold text-[10px]">
+                        <span className="inline-flex items-center gap-1 text-success-700 bg-success-50 border border-success-200 px-2 py-0.5 rounded font-bold text-[10px]">
                           <CheckCircle2 className="w-3 h-3" /> Completed
                         </span>
                       ) : isAtRisk ? (
-                        <span className="inline-flex items-center gap-1 text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded font-bold text-[10px]">
+                        <span className="inline-flex items-center gap-1 text-warning-800 bg-warning-50 border border-warning-200 px-2 py-0.5 rounded font-bold text-[10px]">
                           <AlertTriangle className="w-3 h-3" /> At Risk
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded font-bold text-[10px]">
+                        <span className="inline-flex items-center gap-1 text-action-link bg-brand-50 border border-brand-200 px-2 py-0.5 rounded font-bold text-[10px]">
                           In Progress
                         </span>
                       )}
                     </td>
 
-                    <td className="p-4 text-slate-500">
+                    <td className="p-4 text-text-muted">
                       {student.last_activity_at ? new Date(student.last_activity_at).toLocaleDateString() : 'No activity yet'}
                     </td>
                   </tr>

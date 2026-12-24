@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useAuth } from '../../context/AuthContext';
@@ -19,6 +20,7 @@ interface ForumListProps {
 }
 
 export const ForumList: React.FC<ForumListProps> = ({ courseId, isTeacher }) => {
+  const { t } = useTranslation();
   const { token, user: currentUser } = useAuth();
 
   const [selectedForum, setSelectedForum] = useState<Forum | null>(null);
@@ -84,7 +86,7 @@ export const ForumList: React.FC<ForumListProps> = ({ courseId, isTeacher }) => 
   if (loadingForums) {
     return (
       <div className="flex items-center justify-center p-8">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-brand-600"></div>
       </div>
     );
   }
@@ -114,9 +116,9 @@ export const ForumList: React.FC<ForumListProps> = ({ courseId, isTeacher }) => 
             setSelectedForum(null);
             clearSearch();
           }}
-          className="text-xs font-semibold text-muted hover:text-indigo-600 dark:hover:text-indigo-400 flex items-center gap-1 transition"
+          className="text-xs font-semibold text-muted hover:text-action-link dark:hover:text-action-link flex items-center gap-1 transition"
         >
-          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> Back to Forums List
+          <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t("ui.backToForumsList")}
         </button>
 
         <div className="flex justify-between items-center bg-surface-elevated p-5 rounded-xl border border-border shadow-sm">
@@ -127,16 +129,16 @@ export const ForumList: React.FC<ForumListProps> = ({ courseId, isTeacher }) => 
             <p className="text-xs text-muted">
               {activeSearch
                 ? `Found ${threadList.length} matching discussion threads.`
-                : selectedForum?.description || 'Discuss course topics and ask questions.'}
+                : selectedForum?.description || t("ui.discussCourseTopicsAndAskQuestions")}
             </p>
           </div>
 
           {selectedForum && !activeSearch && (
             <button
               onClick={() => setShowThreadModal(true)}
-              className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition"
+              className="px-4 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-lg text-xs font-semibold flex items-center gap-1.5 transition"
             >
-              <Plus className="w-4 h-4" /> Start Discussion Thread
+              <Plus className="w-4 h-4" /> {t("ui.startDiscussionThread")}
             </button>
           )}
         </div>
@@ -163,12 +165,12 @@ export const ForumList: React.FC<ForumListProps> = ({ courseId, isTeacher }) => 
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-surface-elevated p-5 rounded-xl border border-border shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="p-2 bg-indigo-50 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-lg">
+          <div className="p-2 bg-brand-50 dark:bg-brand-500/20 text-action-link dark:text-action-link rounded-lg">
             <MessageSquare className="w-5 h-5" />
           </div>
           <div>
-            <h3 className="font-bold text-text text-lg">Course Discussion Forums</h3>
-            <p className="text-xs text-muted">Participate in course topic discussions and peer Q&A.</p>
+            <h3 className="font-bold text-text text-lg">{t("ui.courseDiscussionForums")}</h3>
+            <p className="text-xs text-muted">{t("ui.participateInCourseTopicDiscussionsAndPeer")}</p>
           </div>
         </div>
 
@@ -184,9 +186,9 @@ export const ForumList: React.FC<ForumListProps> = ({ courseId, isTeacher }) => 
       </div>
 
       {forums.length === 0 ? (
-        <div className="text-center p-12 bg-surface rounded-xl border border-dashed border-slate-300 dark:border-border">
-          <MessageSquare className="w-10 h-10 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
-          <p className="text-muted font-medium text-sm">No discussion forums set up for this course yet.</p>
+        <div className="text-center p-12 bg-surface rounded-xl border border-dashed border-tone-300 dark:border-border">
+          <MessageSquare className="w-10 h-10 text-text-secondary dark:text-text-muted mx-auto mb-2" />
+          <p className="text-muted font-medium text-sm">{t("ui.noDiscussionForumsSetUpForThis")}</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

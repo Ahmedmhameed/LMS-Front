@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
@@ -31,6 +32,7 @@ interface AiDraft {
 }
 
 export function AiDraftQueue({ topicId }: { topicId: number }) {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [rejectId, setRejectId] = useState<number | null>(null);
@@ -105,7 +107,7 @@ export function AiDraftQueue({ topicId }: { topicId: number }) {
         <PanelHeader className="flex items-center gap-2">
           <SignalDot status="unconfirmed" size="md" />
           <h4 className="font-display font-semibold text-base text-text">
-            Dispatch AI Question Generation
+            {t("ui.dispatchAiQuestionGeneration")}
           </h4>
         </PanelHeader>
         <PanelContent>
@@ -113,7 +115,7 @@ export function AiDraftQueue({ topicId }: { topicId: number }) {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Question Count
+                  {t("ui.questionCount")}
                 </label>
                 <input
                   type="number"
@@ -126,21 +128,21 @@ export function AiDraftQueue({ topicId }: { topicId: number }) {
               </div>
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Target Difficulty
+                  {t("ui.targetDifficulty")}
                 </label>
                 <select
                   value={genDifficulty}
                   onChange={e => setGenDifficulty(e.target.value)}
                   className="w-full bg-surface border border-border-subtle rounded px-3 py-1.5 text-sm font-sans text-text"
                 >
-                  <option value="easy">Easy</option>
-                  <option value="medium">Medium</option>
-                  <option value="hard">Hard</option>
+                  <option value="easy">{t("ui.easy")}</option>
+                  <option value="medium">{t("ui.medium")}</option>
+                  <option value="hard">{t("ui.hard")}</option>
                 </select>
               </div>
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Types
+                  {t("ui.types")}
                 </label>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {['mcq', 'true_false', 'short_answer', 'essay'].map(t => (
@@ -173,7 +175,7 @@ export function AiDraftQueue({ topicId }: { topicId: number }) {
               size="sm"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              Generate Draft Batch
+              {t("ui.generateDraftBatch")}
             </Button>
           </form>
         </PanelContent>
@@ -183,9 +185,9 @@ export function AiDraftQueue({ topicId }: { topicId: number }) {
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <h4 className="font-display font-semibold text-base text-text flex items-center gap-2">
-            <span>Draft Signal Queue</span>
-            <span className="text-xs font-mono font-medium text-amber-600 dark:text-amber-400 bg-amber-500/10 dark:bg-amber-500/20 px-2 py-0.5 rounded border border-amber-500/20 dark:border-amber-500/30">
-              {pendingCount} uncalibrated
+            <span>{t("ui.draftSignalQueue")}</span>
+            <span className="text-xs font-mono font-medium text-warning-600 dark:text-warning-400 bg-warning-500/10 dark:bg-warning-500/20 px-2 py-0.5 rounded border border-warning-500/20 dark:border-warning-500/30">
+              {pendingCount} {t("ui.uncalibrated")}
             </span>
           </h4>
         </div>
@@ -196,7 +198,7 @@ export function AiDraftQueue({ topicId }: { topicId: number }) {
           </div>
         ) : drafts.length === 0 ? (
           <Panel variant="subtle" className="p-8 text-center text-muted text-sm">
-            <p>No draft signals currently pending. Dispatch a batch above.</p>
+            <p>{t("ui.noDraftSignalsCurrentlyPendingDispatchA")}</p>
           </Panel>
         ) : (
           drafts.map(draft => {
@@ -221,7 +223,7 @@ export function AiDraftQueue({ topicId }: { topicId: number }) {
                       <SignalDot status={dotStatus} size="md" pulse={isPending} />
                       <StatusBadge status={status} />
                       <span className="text-xs font-mono text-muted">{questionType}</span>
-                      <span className="text-xs font-mono font-bold text-secondary">{pointsVal} pts</span>
+                      <span className="text-xs font-mono font-bold text-secondary">{pointsVal} {t("ui.pts")}</span>
                       {difficultyVal && (
                         <span className="text-xs font-mono text-muted capitalize">
                           {difficultyVal}
@@ -233,7 +235,7 @@ export function AiDraftQueue({ topicId }: { topicId: number }) {
                     </p>
                     {draft.rejection_reason && (
                       <p className="text-xs font-mono text-danger">
-                        Rejection reason: {draft.rejection_reason}
+                        {t("ui.rejectionReason") + " "}{draft.rejection_reason}
                       </p>
                     )}
                   </div>
@@ -245,20 +247,20 @@ export function AiDraftQueue({ topicId }: { topicId: number }) {
                       <button
                         onClick={() => approveMutation.mutate(draft.id)}
                         disabled={approveMutation.isPending || rejectMutation.isPending}
-                        className="px-3 py-1.5 rounded text-xs font-sans font-semibold bg-green-500/10 dark:bg-green-500/20 text-green-600 dark:text-green-400 hover:bg-green-500/20 dark:hover:bg-green-500/30 border border-green-500/30 dark:border-green-500/40 transition-all flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
-                        title="Confirm & Approve to Question Bank"
+                        className="px-3 py-1.5 rounded text-xs font-sans font-semibold bg-success-500/10 dark:bg-success-500/20 text-success-600 dark:text-success-400 hover:bg-success-500/20 dark:hover:bg-success-500/30 border border-success-500/30 dark:border-success-500/40 transition-all flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                        title={t("ui.confirmApproveToQuestionBank")}
                       >
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        Confirm
+                        {t("ui.confirm")}
                       </button>
                       <button
                         onClick={() => setRejectId(draft.id)}
                         disabled={approveMutation.isPending || rejectMutation.isPending}
                         className="px-3 py-1.5 rounded text-xs font-sans font-semibold bg-danger/10 text-danger hover:bg-danger/20 border border-danger/30 transition-all flex items-center gap-1.5 disabled:opacity-50 disabled:cursor-not-allowed"
-                        title="Reject Draft Signal"
+                        title={t("ui.rejectDraftSignal")}
                       >
                         <XCircle className="w-3.5 h-3.5" />
-                        Reject
+                        {t("ui.reject")}
                       </button>
                     </div>
                   )}
@@ -278,15 +280,15 @@ export function AiDraftQueue({ topicId }: { topicId: number }) {
                       type="text"
                       value={rejectReason}
                       onChange={e => setRejectReason(e.target.value)}
-                      placeholder="Provide rejection feedback..."
+                      placeholder={t("ui.provideRejectionFeedback")}
                       required
                       className="flex-1 bg-surface border border-border-subtle rounded px-3 py-1 text-xs font-sans text-text"
                     />
                     <Button type="submit" variant="danger" size="sm" isLoading={rejectMutation.isPending}>
-                      Confirm Reject
+                      {t("ui.confirmReject")}
                     </Button>
                     <Button type="button" variant="ghost" size="sm" onClick={() => { setRejectId(null); setRejectReason(''); }}>
-                      Cancel
+                      {t("ui.cancel")}
                     </Button>
                   </form>
                 )}

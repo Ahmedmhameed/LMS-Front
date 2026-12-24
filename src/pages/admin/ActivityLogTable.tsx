@@ -1,3 +1,6 @@
+import { AdminCsvExportButton } from "../../components/admin/AdminCsvExportButton";
+import { formatDateTime } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 
 import { useQuery } from '@tanstack/react-query';
@@ -24,15 +27,17 @@ const CATEGORIES = ['AI', 'USER', 'SECURITY', 'CONTENT'];
 import { LoadingState, ErrorState } from '../../components/ui/StateViews';
 
 export function ActivityLogTable() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const [page, setPage] = useState(1);
   const [category, setCategory] = useState('');
+  const filters = new URLSearchParams(category ? { category } : undefined);
 
   const { data, isLoading, error, refetch } = useQuery({
     queryKey: adminActivityLogKey(page, category),
     queryFn: () => {
-      const params = new URLSearchParams({ page: String(page) });
-      if (category) params.set('category', category);
+      const params = new URLSearchParams(filters);
+      params.set('page', String(page));
       return callApi('GET', `/admin/activity-log?${params.toString()}`, { token });
     },
   });
@@ -49,14 +54,14 @@ export function ActivityLogTable() {
     | undefined;
 
   if (isLoading && page === 1) {
-    return <LoadingState message="Fetching system audit log stream..." />;
+    return <LoadingState message={t("ui.fetchingSystemAuditLogStream")} />;
   }
 
   if (error || data?.error) {
     return (
       <ErrorState
-        title="Failed to load audit logs"
-        message={data?.error || 'Unable to retrieve audit activity logs.'}
+        title={t("ui.failedToLoadAuditLogs")}
+        message={data?.error || t("ui.unableToRetrieveAuditActivityLogs")}
         onRetry={refetch}
       />
     );
@@ -64,14 +69,15 @@ export function ActivityLogTable() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-base font-semibold text-text">System Audit Log</h3>
-          <p className="text-xs text-muted mt-0.5">Telemetry tracking administrative and AI pipeline operations</p>
+          <h3 className="text-base font-semibold text-text">{t("ui.systemAuditLog")}</h3>
+          <p className="text-xs text-muted mt-0.5">{t("ui.telemetryTrackingAdministrativeAndAiPipelineOperations")}</p>
         </div>
         <div className="flex items-center gap-2">
           <Filter className="w-3.5 h-3.5 text-muted" />
           <select
+            aria-label={t("ui.category")}
             value={category}
             onChange={e => {
               setCategory(e.target.value);
@@ -79,13 +85,14 @@ export function ActivityLogTable() {
             }}
             className="bg-surface border border-border text-text rounded-md px-3 py-1.5 text-xs font-mono focus:outline-none focus:border-primary transition-colors"
           >
-            <option value="">All Categories</option>
+            <option value="">{t("ui.allCategories")}</option>
             {CATEGORIES.map(cat => (
               <option key={cat} value={cat}>
                 {cat}
               </option>
             ))}
           </select>
+          <AdminCsvExportButton resource="activity-log" filters={filters} />
         </div>
       </div>
 
@@ -93,12 +100,12 @@ export function ActivityLogTable() {
         <div className="overflow-x-auto"><Table>
           <TableHeader>
             <TableRow className="border-border">
-              <TableHead className="w-16 font-mono text-xs uppercase tracking-wider text-muted">ID</TableHead>
-              <TableHead className="font-mono text-xs uppercase tracking-wider text-muted">Description</TableHead>
-              <TableHead className="w-28 font-mono text-xs uppercase tracking-wider text-muted">Category</TableHead>
-              <TableHead className="w-36 font-mono text-xs uppercase tracking-wider text-muted">Actor</TableHead>
-              <TableHead className="w-40 font-mono text-xs uppercase tracking-wider text-muted">Subject</TableHead>
-              <TableHead className="w-44 font-mono text-xs uppercase tracking-wider text-muted">Timestamp</TableHead>
+              <TableHead className="w-16 font-mono text-xs uppercase tracking-wider text-muted">{t("ui.id")}</TableHead>
+              <TableHead className="font-mono text-xs uppercase tracking-wider text-muted">{t("ui.description")}</TableHead>
+              <TableHead className="w-28 font-mono text-xs uppercase tracking-wider text-muted">{t("ui.category")}</TableHead>
+              <TableHead className="w-36 font-mono text-xs uppercase tracking-wider text-muted">{t("ui.actor")}</TableHead>
+              <TableHead className="w-40 font-mono text-xs uppercase tracking-wider text-muted">{t("ui.subject")}</TableHead>
+              <TableHead className="w-44 font-mono text-xs uppercase tracking-wider text-muted">{t("ui.timestamp")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
@@ -111,25 +118,25 @@ export function ActivityLogTable() {
                     log.category === 'AI'
                       ? 'bg-accent-teal/10 text-accent-teal border-accent-teal/20'
                       : log.category === 'SECURITY'
-                      ? 'bg-rose-500/10 text-rose-400 border-rose-500/20'
+                      ? 'bg-danger-500/10 text-danger-400 border-danger-500/20'
                       : 'bg-primary/10 text-primary border-primary/20'
                   }`}>
                     {log.category}
                   </span>
                 </TableCell>
-                <TableCell className="font-mono text-xs text-muted">{log.actor || 'System'}</TableCell>
+                <TableCell className="font-mono text-xs text-muted">{log.actor || t("ui.system")}</TableCell>
                 <TableCell className="font-mono text-xs text-muted">
                   {log.subject_type}#{log.subject_id}
                 </TableCell>
                 <TableCell className="font-mono text-xs text-muted">
-                  {new Date(log.created_at).toLocaleString()}
+                  {formatDateTime(new Date(log.created_at))}
                 </TableCell>
               </TableRow>
             ))}
             {logs.length === 0 && (
               <TableRow>
                 <TableCell colSpan={6} className="py-8 text-center text-xs font-mono text-muted">
-                  No audit log telemetry events recorded.
+                  {t("ui.noAuditLogTelemetryEventsRecorded")}
                 </TableCell>
               </TableRow>
             )}
@@ -141,8 +148,8 @@ export function ActivityLogTable() {
       {meta && meta.last_page > 1 && (
         <div className="flex items-center justify-between text-xs font-mono text-muted pt-2">
           <p>
-            Showing {(meta.current_page - 1) * meta.per_page + 1} to{' '}
-            {Math.min(meta.current_page * meta.per_page, meta.total)} of {meta.total} events
+            {t("ui.showing") + " "}{(meta.current_page - 1) * meta.per_page + 1} {t("ui.to")}{' '}
+            {Math.min(meta.current_page * meta.per_page, meta.total)} {t("ui.of") + " "}{meta.total} {t("ui.events")}
           </p>
           <div className="flex items-center gap-2">
             <button
@@ -153,7 +160,7 @@ export function ActivityLogTable() {
               <ChevronLeft className="w-4 h-4 rtl:rotate-180" />
             </button>
             <span>
-              Page {meta.current_page} of {meta.last_page}
+              {t("ui.page") + " "}{meta.current_page} {t("ui.of") + " "}{meta.last_page}
             </span>
             <button
               onClick={() => setPage(p => Math.min(meta.last_page, p + 1))}

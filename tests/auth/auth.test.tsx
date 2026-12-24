@@ -56,6 +56,7 @@ describe("Auth & ProtectedRoute", () => {
 
   afterEach(() => {
     safeStorage.removeItem("LMS_token");
+    vi.restoreAllMocks();
   });
 
   it("redirects unauthenticated users to /login", async () => {
@@ -68,6 +69,7 @@ describe("Auth & ProtectedRoute", () => {
   });
 
   it("renders protected content for authenticated users", async () => {
+    const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
     safeStorage.setItem("LMS_token", "valid-token");
 
     server.use(
@@ -87,6 +89,7 @@ describe("Auth & ProtectedRoute", () => {
       expect(screen.getByText("Protected Content")).toBeInTheDocument();
     });
     expect(screen.queryByText("Login Page")).not.toBeInTheDocument();
+    expect(consoleLog).not.toHaveBeenCalled();
   });
 
   it("redirects to / when user lacks required role", async () => {

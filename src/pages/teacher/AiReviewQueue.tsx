@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
@@ -20,7 +21,15 @@ interface Topic {
   course_name?: string;
 }
 
+const extractionStatusLabels: Readonly<Partial<Record<string, string>>> = {
+  pending: "ui.pending",
+  processing: "ui.processing",
+  completed: "ui.completed",
+  failed: "shared.extractionFailed",
+};
+
 export function AiReviewQueue() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const [selectedTopicId, setSelectedTopicId] = useState<number | null>(null);
 
@@ -64,7 +73,7 @@ export function AiReviewQueue() {
   if (courses.length === 0) {
     return (
       <Panel variant="subtle" className="p-8 text-center font-sans">
-        <p className="text-xs font-mono text-muted">No courses found. Create a course first to generate AI draft items.</p>
+        <p className="text-xs font-mono text-muted">{t("ui.noCoursesFoundCreateACourseFirst")}</p>
       </Panel>
     );
   }
@@ -77,7 +86,7 @@ export function AiReviewQueue() {
           className="text-xs font-mono text-muted hover:text-text flex items-center gap-1.5 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5 rtl:rotate-180" />
-          Back to all topics
+          {t("ui.backToAllTopics")}
         </button>
         <AiDraftQueue topicId={selectedTopicId} />
       </div>
@@ -88,12 +97,12 @@ export function AiReviewQueue() {
     <div className="space-y-6 font-sans">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-display font-bold text-text">Review Queue & AI Calibration</h2>
-          <p className="text-sm text-muted mt-1">Select a course module topic to validate and refine AI-generated assessment drafts.</p>
+          <h2 className="text-2xl font-display font-bold text-text">{t("ui.reviewQueueAiCalibration")}</h2>
+          <p className="text-sm text-muted mt-1">{t("ui.selectACourseModuleTopicToValidate")}</p>
         </div>
         <div className="flex items-center gap-2 bg-accent-teal/10 border border-accent-teal/20 px-3 py-1 rounded-[9999px] text-xs font-mono text-accent-teal">
           <SignalDot status="unconfirmed" size="sm" pulse />
-          <span>{topics.length} Topic Modules Active</span>
+          <span>{topics.length} {t("ui.topicModulesActive")}</span>
         </div>
       </div>
 
@@ -103,7 +112,7 @@ export function AiReviewQueue() {
         </div>
       ) : topics.length === 0 ? (
         <Panel variant="subtle" className="p-8 text-center font-sans">
-          <p className="text-xs font-mono text-muted">No topics configured yet. Add topics to your courses to begin generation.</p>
+          <p className="text-xs font-mono text-muted">{t("ui.noTopicsConfiguredYetAddTopicsTo")}</p>
         </Panel>
       ) : (
         <div className="space-y-3">
@@ -119,7 +128,9 @@ export function AiReviewQueue() {
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono text-primary-light font-semibold">{topic.course_name}</span>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded-[4px] bg-surface-tint text-text-secondary border border-border-strong capitalize">
-                      {topic.extraction_status ?? 'ready'}
+                      {topic.extraction_status
+                        ? t(extractionStatusLabels[topic.extraction_status] ?? "shared.notAvailable", { defaultValue: topic.extraction_status })
+                        : t("ui.ready")}
                     </span>
                   </div>
                   <h3 className="font-display font-semibold text-base text-text group-hover:text-primary-light transition-colors">

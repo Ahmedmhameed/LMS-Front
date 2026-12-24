@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
@@ -13,6 +14,7 @@ import { BookMarked, Compass } from 'lucide-react';
 import { toast } from 'sonner';
 
 export function StudentCourses() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [showSelfEnroll, setShowSelfEnroll] = useState(false);
@@ -29,20 +31,20 @@ export function StudentCourses() {
   const handleEnrollSuccess = (courseName: string) => {
     queryClient.invalidateQueries({ queryKey: studentCoursesKey() });
     queryClient.invalidateQueries({ queryKey: studentCourseCatalogKey() });
-    toast.success(`Successfully enrolled in ${courseName}!`);
+    toast.success(t("student.enrolledIn", { courseName }));
   };
 
   return (
     <div className="space-y-6 font-sans max-w-7xl mx-auto px-4">
       <PageHeader
-        title="Course Enrollment"
-        description="Manage your academic journey"
+        title={t("ui.courseEnrollment")}
+        description={t("ui.manageYourAcademicJourney")}
         action={
           <Button
             variant="primary"
             onClick={() => setShowSelfEnroll(true)}
           >
-            🔑 Join Course with Code
+            {t("ui.joinCourseWithCode")}
           </Button>
         }
       />
@@ -57,7 +59,7 @@ export function StudentCourses() {
           }`}
         >
           <BookMarked className="w-4 h-4" />
-          My Courses
+          {t("ui.myCourses")}
         </button>
         <button
           onClick={() => setActiveTab('discover')}
@@ -68,27 +70,27 @@ export function StudentCourses() {
           }`}
         >
           <Compass className="w-4 h-4" />
-          Discover Courses
+          {t("ui.discoverCourses")}
         </button>
       </div>
 
       {activeTab === 'my_courses' ? (
         <div className="space-y-4">
           {isLoading ? (
-            <LoadingState message="Loading your courses..." />
+            <LoadingState message={t("ui.loadingYourCourses")} />
           ) : error ? (
             <ErrorState
-              title="Course Load Error"
-              message="Failed to load your courses database."
+              title={t("ui.courseLoadError")}
+              message={t("ui.failedToLoadYourCoursesDatabase")}
               onRetry={refetch}
             />
           ) : courses.length === 0 ? (
             <EmptyState
-              title="No courses yet"
-              message="You are not enrolled in any courses yet."
+              title={t("ui.noCoursesYet")}
+              message={t("ui.youAreNotEnrolledInAnyCourses")}
               action={
                 <Button variant="outline" size="sm" onClick={() => setShowSelfEnroll(true)}>
-                  Join with Code
+                  {t("ui.joinWithCode")}
                 </Button>
               }
             />

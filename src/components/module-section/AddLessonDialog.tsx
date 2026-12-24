@@ -83,7 +83,7 @@ export const AddLessonDialog: React.FC<AddLessonDialogProps> = ({
       showCloseButton={false}
     >
       <form onSubmit={handleCreateLesson} className="space-y-4 max-h-[75vh] overflow-y-auto">
-        {error && <div className="text-xs text-red-400 bg-red-500/10 p-2 rounded">{error}</div>}
+        {error && <div className="text-xs text-danger-400 bg-danger-500/10 p-2 rounded">{error}</div>}
 
         <FormField label="Lesson Title" htmlFor="lesson-title" required>
           <input
@@ -93,7 +93,7 @@ export const AddLessonDialog: React.FC<AddLessonDialogProps> = ({
             value={lessonTitle}
             onChange={(e) => setLessonTitle(e.target.value)}
             placeholder="e.g. Lesson 1.1: HTTP Protocol Fundamentals"
-            className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+            className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
           />
         </FormField>
 
@@ -103,7 +103,7 @@ export const AddLessonDialog: React.FC<AddLessonDialogProps> = ({
               id="lesson-type"
               value={lessonType}
               onChange={(e) => setLessonType(e.target.value as 'text' | 'video' | 'audio' | 'document' | 'link' | 'embed' | 'mixed')}
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
             >
               <option value="text">Rich Text / Article</option>
               <option value="video">Video Lecture</option>
@@ -123,7 +123,7 @@ export const AddLessonDialog: React.FC<AddLessonDialogProps> = ({
               value={durationMins}
               onChange={(e) => setDurationMins(e.target.value === '' ? '' : Number(e.target.value))}
               placeholder="e.g. 15"
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
             />
           </FormField>
         </div>
@@ -136,7 +136,7 @@ export const AddLessonDialog: React.FC<AddLessonDialogProps> = ({
               value={videoUrl}
               onChange={(e) => setVideoUrl(e.target.value)}
               placeholder="https://www.youtube.com/watch?v=... or https://example.com/audio.mp3"
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
             />
           </FormField>
         )}
@@ -149,7 +149,7 @@ export const AddLessonDialog: React.FC<AddLessonDialogProps> = ({
               value={embedCode}
               onChange={(e) => setEmbedCode(e.target.value)}
               placeholder='<iframe src="https://player.vimeo.com/video/..." width="640" height="360"></iframe>'
-              className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+              className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
             />
           </FormField>
         )}
@@ -161,7 +161,7 @@ export const AddLessonDialog: React.FC<AddLessonDialogProps> = ({
             value={lessonContent}
             onChange={(e) => setLessonContent(e.target.value)}
             placeholder="<p>Detailed educational content and notes...</p>"
-            className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+            className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
           />
         </FormField>
 
@@ -170,14 +170,14 @@ export const AddLessonDialog: React.FC<AddLessonDialogProps> = ({
             id="lesson-status"
             value={lessonStatus}
             onChange={(e) => setLessonStatus(e.target.value as 'draft' | 'published')}
-            className="w-full bg-slate-950 border border-slate-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+            className="w-full bg-surface-muted border border-tone-800 rounded-lg p-2.5 text-sm text-white focus:outline-none focus:border-brand-500"
           >
             <option value="published">Published (Visible to Enrolled Students)</option>
             <option value="draft">Draft (Hidden from Students)</option>
           </select>
         </FormField>
 
-        <div className="flex justify-end gap-2 pt-2 border-t border-slate-800">
+        <div className="flex justify-end gap-2 pt-2 border-t border-tone-800">
           <Button
             type="button"
             variant="secondary"

@@ -1,0 +1,15 @@
+{
+  "name": "LMS AI",
+  "shortName": "LMS",
+  "tagline": {
+    "en": "Learning management made simple.",
+    "ar": "إدارة التعلّم بسهولة."
+  },
+  "logo": "/brand/logo.svg",
+  "logoAlt": {
+    "en": "Platform logo",
+    "ar": "شعار المنصة"
+  },
+  "favicon": "/brand/favicon.svg",
+  "supportEmail": "support@example.test"
+}

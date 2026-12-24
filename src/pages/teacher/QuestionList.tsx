@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
@@ -28,6 +29,7 @@ interface QuestionListProps {
 }
 
 export function QuestionList({ topicId }: QuestionListProps) {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const confirm = useConfirm();
   const [editingQuestion, setEditingQuestion] = useState<Question | null>(null);
@@ -127,64 +129,64 @@ export function QuestionList({ topicId }: QuestionListProps) {
   const questions = (data?.data ?? []) as Question[];
 
   if (isLoading) {
-    return <LoadingState message="Loading question bank..." />;
+    return <LoadingState message={t("ui.loadingQuestionBank")} />;
   }
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-text">Questions</h3>
+        <h3 className="text-lg font-semibold text-text">{t("ui.questions2")}</h3>
         {!editingQuestion && (
           <button
             onClick={() => setEditingQuestion({} as Question)}
             className="flex items-center gap-2 bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors shadow-sm"
           >
             <Plus className="w-4 h-4" />
-            New Question
+            {t("ui.newQuestion")}
           </button>
         )}
       </div>
 
       {editingQuestion && (
         <form onSubmit={handleSubmit} className="bg-surface-elevated border border-border rounded-xl p-5 space-y-4 shadow-sm">
-          <h4 className="font-medium text-text">{editingQuestion.id ? 'Edit Question' : 'New Question'}</h4>
+          <h4 className="font-medium text-text">{editingQuestion.id ? t("ui.editQuestion") : t("ui.newQuestion")}</h4>
           {error && (
-            <div className="bg-red-500/10 border border-red-500/20 text-red-600 px-4 py-3 rounded-lg text-sm">
+            <div className="bg-danger-500/10 border border-danger-500/20 text-danger-600 px-4 py-3 rounded-lg text-sm">
               {error}
             </div>
           )}
           <div>
-            <label className="block text-sm font-medium text-secondary mb-1.5">Prompt</label>
+            <label className="block text-sm font-medium text-secondary mb-1.5">{t("ui.prompt")}</label>
             <textarea
               value={prompt}
               onChange={e => setPrompt(e.target.value)}
               required
               rows={3}
-              className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+              className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1.5">Type</label>
+              <label className="block text-sm font-medium text-secondary mb-1.5">{t("ui.type")}</label>
               <select
                 value={type}
                 onChange={e => setType(e.target.value)}
-                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
               >
-                <option value="mcq">Multiple Choice</option>
-                <option value="true_false">True / False</option>
-                <option value="short_answer">Short Answer</option>
-                <option value="essay">Essay</option>
+                <option value="mcq">{t("ui.multipleChoice")}</option>
+                <option value="true_false">{t("ui.trueFalse")}</option>
+                <option value="short_answer">{t("ui.shortAnswer")}</option>
+                <option value="essay">{t("ui.essay")}</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1.5">Points</label>
+              <label className="block text-sm font-medium text-secondary mb-1.5">{t("ui.points")}</label>
               <input
                 type="number"
                 min={1}
                 value={points}
                 onChange={e => setPoints(Number(e.target.value))}
-                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
               />
             </div>
           </div>
@@ -192,24 +194,24 @@ export function QuestionList({ topicId }: QuestionListProps) {
           {(type === 'mcq' || type === 'true_false') && (
             <div>
               <label className="block text-sm font-medium text-secondary mb-1.5">
-                {type === 'mcq' ? 'Options (one per line, prefix with A. B. C.)' : 'Correct Option (True or False)'}
+                {type === 'mcq' ? t("ui.optionsOnePerLinePrefixWithA") : t("ui.correctOptionTrueOrFalse")}
               </label>
               {type === 'mcq' ? (
                 <textarea
                   value={options}
                   onChange={e => setOptions(e.target.value)}
                   rows={4}
-                  className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 font-mono"
+                  className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500 font-mono"
                 />
               ) : (
                 <select
                   value={correctOption}
                   onChange={e => setCorrectOption(e.target.value)}
-                  className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                  className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
                 >
-                  <option value="">Select...</option>
-                  <option value="True">True</option>
-                  <option value="False">False</option>
+                  <option value="">{t("ui.select")}</option>
+                  <option value="True">{t("ui.true")}</option>
+                  <option value="False">{t("ui.false")}</option>
                 </select>
               )}
             </div>
@@ -217,38 +219,38 @@ export function QuestionList({ topicId }: QuestionListProps) {
 
           {(type === 'mcq' || type === 'true_false') && (
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1.5">Correct Option</label>
+              <label className="block text-sm font-medium text-secondary mb-1.5">{t("ui.correctOption")}</label>
               <input
                 type="text"
                 value={correctOption}
                 onChange={e => setCorrectOption(e.target.value)}
                 required
-                placeholder={type === 'true_false' ? 'True or False' : 'e.g. A'}
-                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                placeholder={type === 'true_false' ? t("ui.trueOrFalse") : 'e.g. A'}
+                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
               />
             </div>
           )}
 
           {(type === 'short_answer' || type === 'essay') && (
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1.5">Model Answer</label>
+              <label className="block text-sm font-medium text-secondary mb-1.5">{t("ui.modelAnswer")}</label>
               <textarea
                 value={modelAnswer}
                 onChange={e => setModelAnswer(e.target.value)}
                 rows={3}
-                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
               />
             </div>
           )}
 
           {(type === 'short_answer' || type === 'essay') && (
             <div>
-              <label className="block text-sm font-medium text-secondary mb-1.5">Rubric (one criterion per line)</label>
+              <label className="block text-sm font-medium text-secondary mb-1.5">{t("ui.rubricOneCriterionPerLine")}</label>
               <textarea
                 value={rubric}
                 onChange={e => setRubric(e.target.value)}
                 rows={3}
-                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500"
+                className="w-full bg-surface border border-border-strong rounded-lg px-4 py-2.5 text-sm text-text focus:outline-none focus:ring-2 focus:ring-focus/50 focus:border-brand-500"
               />
             </div>
           )}
@@ -259,14 +261,14 @@ export function QuestionList({ topicId }: QuestionListProps) {
               onClick={resetForm}
               className="px-4 py-2 rounded-lg text-sm font-medium text-secondary hover:text-text transition-colors"
             >
-              Cancel
+              {t("ui.cancel")}
             </button>
             <button
               type="submit"
               disabled={saving}
               className="bg-primary hover:bg-primary-hover text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors disabled:opacity-50 shadow-sm"
             >
-              {saving ? 'Saving...' : editingQuestion.id ? 'Update' : 'Create'}
+              {saving ? t("ui.saving") : editingQuestion.id ? t("ui.update") : t("ui.create")}
             </button>
           </div>
         </form>
@@ -274,8 +276,8 @@ export function QuestionList({ topicId }: QuestionListProps) {
 
       {questions.length === 0 ? (
         <EmptyState
-          title="No questions yet"
-          message="No questions in this question bank topic."
+          title={t("ui.noQuestionsYet")}
+          message={t("ui.noQuestionsInThisQuestionBankTopic")}
         />
       ) : (
         <div className="space-y-3">
@@ -287,12 +289,12 @@ export function QuestionList({ topicId }: QuestionListProps) {
               <div className="flex-1">
                 <p className="font-medium text-text line-clamp-2">{q.prompt}</p>
                 <div className="flex items-center gap-3 mt-2 text-xs text-muted">
-                  <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-600 border border-blue-500/20 font-medium">
+                  <span className="px-2 py-0.5 rounded bg-brand-500/10 text-action-link border border-brand-500/20 font-medium">
                     {q.type}
                   </span>
-                  <span>{q.points} pts</span>
+                  <span>{q.points} {t("ui.pts")}</span>
                   {q.difficulty && <span className="capitalize">{q.difficulty}</span>}
-                  <span className="capitalize">{q.source || 'manual'}</span>
+                  <span className="capitalize">{q.source || t("ui.manual")}</span>
                 </div>
               </div>
               <div className="flex items-center gap-2">
@@ -305,16 +307,16 @@ export function QuestionList({ topicId }: QuestionListProps) {
                 <button
                   onClick={async () => {
                     const ok = await confirm({
-                      title: 'Delete Question',
-                      message: 'Are you sure you want to delete this question? This action cannot be undone.',
-                      confirmLabel: 'Delete Question',
+                      title: t("ui.deleteQuestion"),
+                      message: t("ui.areYouSureYouWantToDelete"),
+                      confirmLabel: t("ui.deleteQuestion"),
                       danger: true,
                     });
                     if (ok) {
                       deleteMutation.mutate(q.id);
                     }
                   }}
-                  className="p-2 text-red-600 hover:text-red-700 transition-colors"
+                  className="p-2 text-danger-600 hover:text-danger-700 transition-colors"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>

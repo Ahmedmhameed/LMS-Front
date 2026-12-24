@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
@@ -13,6 +14,7 @@ interface CurriculumUploaderProps {
 }
 
 export function CurriculumUploader({ topicId, courseId, onUploaded }: CurriculumUploaderProps) {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [file, setFile] = useState<File | null>(null);
@@ -45,7 +47,7 @@ export function CurriculumUploader({ topicId, courseId, onUploaded }: Curriculum
     try {
       await uploadMutation.mutateAsync();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Upload failed');
+      setError(err instanceof Error ? err.message : t("ui.uploadFailed"));
       setUploading(false);
     }
   };
@@ -55,7 +57,7 @@ export function CurriculumUploader({ topicId, courseId, onUploaded }: Curriculum
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">Curriculum File</label>
+        <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">{t("ui.curriculumFile")}</label>
         <input
           type="file"
           accept=".pdf,.docx,.doc,.txt"
@@ -64,22 +66,21 @@ export function CurriculumUploader({ topicId, courseId, onUploaded }: Curriculum
         />
         {file && (
           <p className="text-xs font-mono text-accent-teal mt-1.5">
-            Selected: {file.name} ({(file.size / 1024).toFixed(1)} KB)
+            {t("ui.selected") + " "}{file.name} ({(file.size / 1024).toFixed(1)} {t("ui.kb")}
           </p>
         )}
         {isPdf && (
-          <div className="mt-3 flex items-start gap-2 bg-amber-500/10 border border-amber-500/20 text-amber-300 px-3.5 py-2.5 rounded-md text-xs font-mono">
+          <div className="mt-3 flex items-start gap-2 bg-warning-500/10 border border-warning-500/20 text-warning-300 px-3.5 py-2.5 rounded-md text-xs font-mono">
             <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
             <span>
-              PDF extraction is currently mocked server-side.
-              Use DOCX or plain text for functional AI question generation.
+              {t("ui.pdfExtractionIsCurrentlyMockedServerSide")}
             </span>
           </div>
         )}
       </div>
 
       {error && (
-        <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-3.5 py-2.5 rounded-md text-xs font-mono">
+        <div className="bg-danger-500/10 border border-danger-500/20 text-danger-400 px-3.5 py-2.5 rounded-md text-xs font-mono">
           {error}
         </div>
       )}
@@ -93,12 +94,12 @@ export function CurriculumUploader({ topicId, courseId, onUploaded }: Curriculum
         {uploading ? (
           <>
             <Loader2 className="w-4 h-4 me-1.5 animate-spin" />
-            Uploading...
+            {t("ui.uploading")}
           </>
         ) : (
           <>
             <BookOpen className="w-4 h-4 me-1.5 inline-block" />
-            Upload Curriculum
+            {t("ui.uploadCurriculum")}
           </>
         )}
       </Button>

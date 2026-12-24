@@ -1,16 +1,18 @@
+import { useTranslation } from "react-i18next";
 import { useAuth } from '../../context/AuthContext';
 import { Mail, Shield } from 'lucide-react';
 import { Panel } from '../../components/ui/Panel';
 import { UserProfileEditor } from '../../components/profile/UserProfileEditor';
 
 export function TeacherProfile() {
+  const { t } = useTranslation();
   const { user: authUser } = useAuth();
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-xl font-bold text-text tracking-tight">Educator Profile</h2>
-        <p className="text-xs text-muted mt-0.5">Instructor identity and system authorization</p>
+        <h2 className="text-xl font-bold text-text tracking-tight">{t("ui.educatorProfile")}</h2>
+        <p className="text-xs text-muted mt-0.5">{t("ui.instructorIdentityAndSystemAuthorization")}</p>
       </div>
 
       <UserProfileEditor />
@@ -21,7 +23,7 @@ export function TeacherProfile() {
             <Mail className="w-5 h-5 text-accent-teal" />
           </div>
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider text-muted">Email Address</p>
+            <p className="text-xs font-mono uppercase tracking-wider text-muted">{t("ui.emailAddress2")}</p>
             <p className="text-sm font-mono text-text mt-0.5">{authUser?.email ?? '—'}</p>
           </div>
         </div>
@@ -31,14 +33,14 @@ export function TeacherProfile() {
             <Shield className="w-5 h-5 text-secondary" />
           </div>
           <div>
-            <p className="text-xs font-mono uppercase tracking-wider text-muted">Assigned Roles</p>
+            <p className="text-xs font-mono uppercase tracking-wider text-muted">{t("ui.assignedRoles")}</p>
             <div className="flex items-center gap-2 mt-1">
               {(authUser?.roles ?? []).map((r) => (
                 <span
-                  key={r}
+                  key={t(`roles.${r}`, { defaultValue: r })}
                   className="px-2 py-0.5 rounded bg-secondary/10 text-secondary border border-secondary/20 font-mono text-xs uppercase"
                 >
-                  {r}
+                  {t(`roles.${r}`, { defaultValue: r })}
                 </span>
               )) || <span className="text-xs text-muted">—</span>}
             </div>

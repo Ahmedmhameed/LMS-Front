@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useMutation } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
@@ -10,6 +11,7 @@ interface ReleaseGradesButtonProps {
 }
 
 export function ReleaseGradesButton({ submissionId, onReleased }: ReleaseGradesButtonProps) {
+  const { t } = useTranslation();
   const { token } = useAuth();
 
   const confirm = useConfirm();
@@ -25,9 +27,9 @@ export function ReleaseGradesButton({ submissionId, onReleased }: ReleaseGradesB
     <button
       onClick={async () => {
         const ok = await confirm({
-          title: 'Release Grades',
-          message: 'Release grades to the student? This will make the results visible.',
-          confirmLabel: 'Release'
+          title: t("ui.releaseGrades"),
+          message: t("ui.releaseGradesToTheStudentThisWill"),
+          confirmLabel: t("ui.release")
         });
         if (ok) {
           releaseMutation.mutate();
@@ -41,7 +43,7 @@ export function ReleaseGradesButton({ submissionId, onReleased }: ReleaseGradesB
       ) : (
         <Send className="w-4 h-4" />
       )}
-      Release Grades
+      {t("ui.releaseGrades")}
     </button>
   );
 }

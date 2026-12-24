@@ -11,10 +11,10 @@ export function Panel({ children, variant = 'default', className = '', ...props 
 
   const variantClasses = {
     default: "bg-surface border-border text-text shadow-xs",
-    signal: "bg-surface border-border border-t-2 border-t-teal-500 dark:border-t-teal-400 border-s-2 border-s-teal-500/40 dark:border-s-teal-400/40 text-text shadow-xs",
-    flat: "bg-slate-50 dark:bg-surface-elevated border-slate-200/60 dark:border-border/60 text-text",
+    signal: "bg-surface border-border border-t-2 border-t-accent-500 dark:border-t-accent-400 border-s-2 border-s-accent-500/40 dark:border-s-accent-400/40 text-text shadow-xs",
+    flat: "bg-surface-muted dark:bg-surface-elevated border-tone-200/60 dark:border-border/60 text-text",
     bordered: "bg-surface border border-border text-text shadow-xs",
-    subtle: "bg-slate-50/50 dark:bg-surface-elevated/50 border border-dashed border-border text-text",
+    subtle: "bg-surface-muted/50 dark:bg-surface-elevated/50 border border-dashed border-border text-text",
   };
 
   return (

@@ -1,3 +1,5 @@
+import { BrandLogo, BrandWordmark } from "../BrandMark";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "../ui/Button";
@@ -5,13 +7,14 @@ import { ThemeToggle } from "../ThemeToggle";
 import { Menu, X } from "lucide-react";
 
 export function HomeNavbar() {
+  const { t } = useTranslation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navLinks = [
-    { name: "Features", href: "#features" },
-    { name: "How it Works", href: "#how-it-works" },
-    { name: "Teachers", href: "#teachers" },
-    { name: "Students", href: "#students" },
+    { name: t("ui.features"), href: "#features" },
+    { name: t("ui.howItWorks"), href: "#how-it-works" },
+    { name: t("ui.teachers"), href: "#teachers" },
+    { name: t("ui.students"), href: "#students" },
   ];
 
   return (
@@ -20,15 +23,10 @@ export function HomeNavbar() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded bg-[var(--graphite-900)] dark:bg-[var(--graphite-100)] text-white dark:text-[var(--graphite-900)] font-sans font-bold text-lg flex items-center justify-center shadow-xs">
-              L
+            <div className="w-8 h-8 rounded bg-[var(--graphite-900)] dark:bg-surface text-white dark:text-[var(--graphite-900)] font-sans font-bold text-lg flex items-center justify-center shadow-xs">
+              <BrandLogo className="w-6 h-6 invert dark:invert-0" />
             </div>
-            <span className="text-xl font-display font-bold text-[var(--graphite-900)] tracking-tight">
-              LMS
-              <span className="text-[var(--signal-teal)] ms-1 font-mono text-xs">
-                AI
-              </span>
-            </span>
+            <BrandWordmark className="text-xl font-display font-bold text-[var(--graphite-900)] tracking-tight" badgeClassName="text-[var(--signal-teal)] ms-1 font-mono text-xs" />
           </div>
 
           {/* Desktop Nav */}
@@ -51,16 +49,14 @@ export function HomeNavbar() {
               to="/login"
               className="text-sm font-medium text-[var(--graphite-600)] hover:text-[var(--graphite-900)] transition-colors"
             >
-              Log in
-            </Link>
+              {t("ui.logIn")}</Link>
             <Link to="/register">
               <Button
                 variant="primary"
                 size="sm"
                 className="font-semibold px-5"
               >
-                Get Started
-              </Button>
+                {t("ui.getStarted2")}</Button>
             </Link>
           </div>
 
@@ -71,7 +67,7 @@ export function HomeNavbar() {
               type="button"
               className="p-2 text-[var(--graphite-600)] hover:bg-[var(--surface-1)] rounded-md"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle menu"
+              aria-label={t("ui.toggleMenu")}
             >
               {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -103,8 +99,7 @@ export function HomeNavbar() {
                 variant="outline"
                 className="w-full justify-center"
               >
-                Log in
-              </Button>
+                {t("ui.logIn")}</Button>
             </Link>
             <Link
               to="/register"
@@ -114,8 +109,7 @@ export function HomeNavbar() {
                 variant="primary"
                 className="w-full justify-center"
               >
-                Get Started
-              </Button>
+                {t("ui.getStarted2")}</Button>
             </Link>
           </div>
         </div>

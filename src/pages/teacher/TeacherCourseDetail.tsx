@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useParams, Link } from 'react-router-dom';
@@ -75,6 +76,7 @@ interface Assignment {
 type Tab = 'overview' | 'modules' | 'topics' | 'assignments' | 'quizzes' | 'gradebook' | 'enrollment' | 'groups' | 'analytics' | 'announcements' | 'forums' | 'progress';
 
 export function TeacherCourseDetail() {
+  const { t } = useTranslation();
   const { courseId } = useParams<{ courseId: string }>();
   const courseIdNum = Number(courseId);
   const { token } = useAuth();
@@ -123,7 +125,7 @@ export function TeacherCourseDetail() {
   if (courseLoading) {
     return (
       <div className="flex items-center justify-center py-12">
-        <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
@@ -131,24 +133,24 @@ export function TeacherCourseDetail() {
   if (!course) {
     return (
       <div className="bg-surface border border-border rounded-xl p-8 text-center shadow-sm">
-        <p className="text-red-600">Course not found or you don't have access.</p>
+        <p className="text-danger-600">{t("ui.courseNotFoundOrYouDonT")}</p>
       </div>
     );
   }
 
   const tabs: { key: Tab; label: string; icon: typeof BookOpen }[] = [
-    { key: 'overview', label: 'Overview', icon: BookOpen },
-    { key: 'modules', label: 'Modules', icon: FolderTree },
-    { key: 'announcements', label: 'Announcements', icon: Megaphone },
-    { key: 'forums', label: 'Forums', icon: MessageSquare },
-    { key: 'topics', label: 'Topics', icon: GraduationCap },
-    { key: 'assignments', label: 'Assignments', icon: ClipboardList },
-    { key: 'quizzes', label: 'Quizzes / Exams', icon: HelpCircle },
-    { key: 'gradebook', label: 'Gradebook', icon: Award },
-    { key: 'progress', label: 'Progress Matrix', icon: CheckCircle2 },
-    { key: 'enrollment', label: 'Enrollment', icon: Users },
-    { key: 'groups', label: 'Student Groups', icon: Users },
-    { key: 'analytics', label: 'Analytics', icon: BarChart3 },
+    { key: 'overview', label: t("ui.overview"), icon: BookOpen },
+    { key: 'modules', label: t("ui.modules"), icon: FolderTree },
+    { key: 'announcements', label: t("ui.announcements"), icon: Megaphone },
+    { key: 'forums', label: t("ui.forums"), icon: MessageSquare },
+    { key: 'topics', label: t("ui.topics2"), icon: GraduationCap },
+    { key: 'assignments', label: t("ui.assignments"), icon: ClipboardList },
+    { key: 'quizzes', label: t("ui.quizzesExams"), icon: HelpCircle },
+    { key: 'gradebook', label: t("ui.gradebook"), icon: Award },
+    { key: 'progress', label: t("ui.progressMatrix"), icon: CheckCircle2 },
+    { key: 'enrollment', label: t("ui.enrollment"), icon: Users },
+    { key: 'groups', label: t("ui.studentGroups"), icon: Users },
+    { key: 'analytics', label: t("ui.analytics"), icon: BarChart3 },
   ];
 
   return (
@@ -160,31 +162,31 @@ export function TeacherCourseDetail() {
             <p className="text-muted mt-1">{course.description}</p>
           </div>
           <span className="text-xs font-medium px-2.5 py-1 rounded bg-surface-active text-secondary border border-border shrink-0">
-            {course.ai_grading_mode === 'review_required' ? 'Review Required' : 'Auto Release'}
+            {course.ai_grading_mode === 'review_required' ? t("ui.reviewRequired") : t("ui.autoRelease")}
           </span>
         </div>
 
         <div className="flex items-center gap-6 mt-4 text-sm text-muted">
           <span className="flex items-center gap-2">
             <Users className="w-4 h-4" />
-            {course.students_count} students
+            {course.students_count} {t("ui.students2")}
           </span>
           <span className="flex items-center gap-2">
             <GraduationCap className="w-4 h-4" />
-            {course.topics_count} topics
+            {course.topics_count} {t("ui.topics")}
           </span>
           <span className="flex items-center gap-2">
             <ClipboardList className="w-4 h-4" />
-            {course.assignments_count} assignments
+            {course.assignments_count} {t("ui.assignments2")}
           </span>
         </div>
 
         <div className="flex items-center gap-3 mt-6">
           <Link
             to="/courses"
-            className="text-sm text-blue-600 hover:underline font-medium"
+            className="text-sm text-action-link hover:underline font-medium"
           >
-            ← Back to courses
+            {t("ui.backToCourses")}
           </Link>
         </div>
       </div>
@@ -195,7 +197,7 @@ export function TeacherCourseDetail() {
             <button
               key={t.key}
               onClick={() => setTab(t.key)}
-              className={`flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors whitespace-nowrap ${ tab === t.key ? 'text-blue-600 border-b-2 border-blue-600 bg-surface/50' : 'text-muted hover:text-text ' }`}
+              className={`flex items-center gap-2 px-4 py-3 text-sm font-medium transition-colors whitespace-nowrap ${ tab === t.key ? 'text-action-link border-b-2 border-action-link bg-surface/50' : 'text-muted hover:text-text ' }`}
             >
               <t.icon className="w-4 h-4" />
               {t.label}
@@ -206,9 +208,9 @@ export function TeacherCourseDetail() {
         <div className="p-6">
           {tab === 'overview' && (
             <div className="space-y-4">
-              <h3 className="text-lg font-semibold text-text">Course Overview</h3>
+              <h3 className="text-lg font-semibold text-text">{t("ui.courseOverview")}</h3>
               <p className="text-sm text-muted mb-4">
-                Manage this course's learning modules, topics, assignments, and enrollment.
+                {t("ui.manageThisCourseSLearningModulesTopics")}
               </p>
               <ModuleSectionTree
                 courseId={courseIdNum}
@@ -276,19 +278,19 @@ export function TeacherCourseDetail() {
         <button
           onClick={async () => {
             const ok = await confirm({
-              title: 'Delete Course',
-              message: 'Are you sure you want to delete this course? All associated topics, assignments, and student enrollments will be permanently removed.',
-              confirmLabel: 'Delete Course',
+              title: t("ui.deleteCourse"),
+              message: t("ui.areYouSureYouWantToDelete3"),
+              confirmLabel: t("ui.deleteCourse"),
               danger: true,
             });
             if (ok) {
               deleteMutation.mutate(courseIdNum);
             }
           }}
-          className="flex items-center gap-2 text-red-600 hover:text-red-700 text-sm font-medium px-4 py-2 rounded-lg border border-border hover:border-red-500/40 transition-colors shadow-sm"
+          className="flex items-center gap-2 text-danger-600 hover:text-danger-700 text-sm font-medium px-4 py-2 rounded-lg border border-border hover:border-danger-500/40 transition-colors shadow-sm"
         >
           <Trash2 className="w-4 h-4" />
-          Delete Course
+          {t("ui.deleteCourse")}
         </button>
       </div>
     </div>

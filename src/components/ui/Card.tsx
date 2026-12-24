@@ -12,7 +12,7 @@ export function Card({ children, variant = 'default', className = '', ...props }
   const variantClasses = {
     default: "bg-surface border-border text-text",
     elevated: "bg-surface-elevated border-border shadow-sm text-text",
-    interactive: "bg-surface border-border hover:border-indigo-500/50 dark:hover:border-indigo-500/50 hover:shadow-md cursor-pointer text-text",
+    interactive: "bg-surface border-border hover:border-brand-500/50 dark:hover:border-brand-500/50 hover:shadow-md cursor-pointer text-text",
   };
 
   return (
@@ -24,7 +24,7 @@ export function Card({ children, variant = 'default', className = '', ...props }
 
 export function CardHeader({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`p-5 pb-3 border-b border-slate-200/80 dark:border-border flex items-center justify-between ${className}`}>
+    <div className={`p-5 pb-3 border-b border-tone-200/80 dark:border-border flex items-center justify-between ${className}`}>
       {children}
     </div>
   );

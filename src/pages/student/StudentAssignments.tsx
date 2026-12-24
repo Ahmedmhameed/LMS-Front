@@ -1,3 +1,5 @@
+import { formatDate } from "../../i18n/format";
+import { useTranslation } from "react-i18next";
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { callApi } from '../../api/client';
@@ -20,6 +22,7 @@ interface Assignment {
 }
 
 export function StudentAssignments() {
+  const { t } = useTranslation();
   const { token } = useAuth();
 
   const { data, isLoading, error, refetch } = useQuery({
@@ -32,14 +35,14 @@ export function StudentAssignments() {
   const publishedAssignments = assignments.filter(a => a.status === 'published');
 
   if (isLoading) {
-    return <LoadingState message="Loading your assignments..." />;
+    return <LoadingState message={t("ui.loadingYourAssignments")} />;
   }
 
   if (error) {
     return (
       <ErrorState
-        title="Assignment Load Error"
-        message="Failed to load assignment records."
+        title={t("ui.assignmentLoadError")}
+        message={t("ui.failedToLoadAssignmentRecords")}
         onRetry={refetch}
       />
     );
@@ -49,12 +52,12 @@ export function StudentAssignments() {
     <div className="space-y-8 font-sans max-w-7xl mx-auto px-4">
       {/* Header Section */}
       <PageHeader
-        title="My Assignments"
-        description="Keep track of your academic milestones, quizzes, and deadlines."
+        title={t("ui.myAssignments")}
+        description={t("ui.keepTrackOfYourAcademicMilestonesQuizzes")}
         action={
           <div className="flex items-center gap-2 bg-accent-teal-hover/10 border border-accent-teal-hover/20 px-3 py-1.5 rounded-[8px] text-xs font-mono text-accent-teal">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>AI Study Assistant Active</span>
+            <span>{t("ui.aiStudyAssistantActive")}</span>
           </div>
         }
       />
@@ -64,10 +67,10 @@ export function StudentAssignments() {
         {/* Quick Filters Sidebar */}
         <aside className="hidden lg:block lg:col-span-3 space-y-4">
           <Panel variant="bordered" className="p-5">
-            <h3 className="text-xs font-mono font-medium uppercase tracking-wider text-muted mb-3">Quick Filters</h3>
+            <h3 className="text-xs font-mono font-medium uppercase tracking-wider text-muted mb-3">{t("ui.quickFilters")}</h3>
             <div className="space-y-1 font-mono text-xs">
               <button className="w-full flex items-center justify-between px-3 py-2 rounded-[8px] bg-primary/10 text-primary-light font-semibold">
-                <span>All Published</span>
+                <span>{t("ui.allPublished")}</span>
                 <span className="bg-primary/20 px-2 py-0.5 rounded-[4px]">{publishedAssignments.length}</span>
               </button>
             </div>
@@ -78,8 +81,8 @@ export function StudentAssignments() {
         <div className="lg:col-span-9 space-y-4">
           {publishedAssignments.length === 0 ? (
             <EmptyState
-              title="No published assignments"
-              message="No published assignments available right now."
+              title={t("ui.noPublishedAssignments")}
+              message={t("ui.noPublishedAssignmentsAvailableRightNow")}
             />
           ) : (
             publishedAssignments.map(assignment => (
@@ -88,7 +91,7 @@ export function StudentAssignments() {
                   <div className="flex-1 space-y-2">
                     <div className="flex items-center gap-2">
                       <StatusBadge status={assignment.status === 'published' ? 'published' : 'draft'} />
-                      <span className="text-xs font-mono text-muted">{assignment.questions_count} questions</span>
+                      <span className="text-xs font-mono text-muted">{assignment.questions_count} {" " + t("ui.questions")}</span>
                     </div>
 
                     <h4 className="text-lg font-display font-semibold text-text group-hover:text-primary-light transition-colors">
@@ -102,11 +105,11 @@ export function StudentAssignments() {
                     <div className="flex items-center gap-4 pt-1 text-xs font-mono text-muted">
                       <div className="flex items-center gap-1.5">
                         <Calendar className="w-3.5 h-3.5 text-subtle" />
-                        <span>{assignment.due_at ? `Due: ${new Date(assignment.due_at).toLocaleDateString()}` : 'No deadline'}</span>
+                        <span>{assignment.due_at ? t("student.due", { date: formatDate(new Date(assignment.due_at)) }) : t("ui.noDeadline")}</span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <Clock className="w-3.5 h-3.5 text-subtle" />
-                        <span>Single Session</span>
+                        <span>{t("ui.singleSession")}</span>
                       </div>
                     </div>
                   </div>
@@ -114,7 +117,7 @@ export function StudentAssignments() {
                   <div className="flex items-center shrink-0">
                     <Link to={`/assignments/${assignment.id}`}>
                       <Button variant="primary" size="md">
-                        Start Assignment
+                        {t("ui.startAssignment")}
                         <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                       </Button>
                     </Link>

@@ -1,16 +1,36 @@
+import { useTranslation } from "react-i18next";
 import { useEffect, useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
 import { Loader2, Save, AlertCircle } from 'lucide-react';
 import { AiHealthBadge } from './AiHealthBadge';
 import { adminAiSettingsKey } from '../../api/queryKeys';
 import { Panel, PanelHeader, PanelContent } from '../../components/ui/Panel';
+import { formatDateTime } from '../../i18n/format';
+import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { Button } from '../../components/ui/Button';
 
 import type { AiSettingsData } from '../../types';
 
+type CredentialStatus = {
+  configured: boolean;
+  stored: boolean;
+  masked: string | null;
+  updated_at: string | null;
+  updated_by: number | null;
+};
+
+type Credentials = {
+  api_key: CredentialStatus;
+  base_url: CredentialStatus & { value: string | null };
+};
+
+type CredentialPath = 'api-key' | 'base-url';
+type ConnectionResult = { ok: boolean; status: number; latency_ms: number };
+
 export function AiSettingsForm() {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [primaryModel, setPrimaryModel] = useState('');
@@ -22,6 +42,12 @@ export function AiSettingsForm() {
   const [gradingMode, setGradingMode] = useState('review_required');
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [apiKey, setApiKey] = useState('');
+  const [baseUrl, setBaseUrl] = useState<string | null>(null);
+  const [pendingDelete, setPendingDelete] = useState<CredentialPath | null>(null);
+  const [deleting, setDeleting] = useState(false);
+  const [testing, setTesting] = useState(false);
+  const [connection, setConnection] = useState<ConnectionResult | null>(null);
 
   const { data: res, isLoading, error: fetchError } = useQuery({
     queryKey: adminAiSettingsKey(),
@@ -43,36 +69,103 @@ export function AiSettingsForm() {
     }
   }, [res]);
 
-  const updateMutation = useMutation({
-    mutationFn: (body: Record<string, unknown>) =>
-      callApi('PUT', '/admin/ai-settings', { token, body }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: adminAiSettingsKey() });
-      setSaving(false);
-      setError('');
-    },
-    onError: (err: Error) => {
-      setError(err.message);
-      setSaving(false);
-    },
-  });
+  const settings = res?.data as (AiSettingsData & { credentials?: Credentials }) | undefined;
+  const credentials = settings?.credentials;
+  const currentUrl = credentials?.base_url.value ?? '';
+  const busy = saving || deleting || testing;
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const settingsChanged = settings !== undefined && (
+    primaryModel !== settings.primary_model || fallbackModel !== settings.fallback_model ||
+    timeoutMs !== String(settings.timeout_ms) || maxRetries !== String(settings.max_retries) ||
+    tokenLimit !== String(settings.token_limit) || temperature !== String(settings.temperature) ||
+    gradingMode !== settings.grading_mode
+  );
+  const urlChanged = baseUrl !== null && baseUrl.trim() !== '' && baseUrl.trim() !== currentUrl;
+  const changed = settingsChanged || apiKey !== '' || urlChanged;
+
+  const refreshSettings = () => queryClient.invalidateQueries({ queryKey: adminAiSettingsKey() });
+
+  const handleSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!settings || !changed || busy) return;
     setSaving(true);
     setError('');
-    const body = {
-      primary_model: primaryModel,
-      fallback_model: fallbackModel,
-      timeout_ms: Number(timeoutMs),
-      max_retries: Number(maxRetries),
-      token_limit: Number(tokenLimit),
-      temperature: Number(temperature),
-      auto_release: gradingMode === 'auto_release',
-      review_required: gradingMode === 'review_required',
-    };
-    await updateMutation.mutateAsync(body);
+    try {
+      const body: Record<string, string | number | boolean> = {};
+      if (primaryModel !== settings.primary_model) body.primary_model = primaryModel;
+      if (fallbackModel !== settings.fallback_model) body.fallback_model = fallbackModel;
+      if (timeoutMs !== String(settings.timeout_ms)) body.timeout_ms = Number(timeoutMs);
+      if (maxRetries !== String(settings.max_retries)) body.max_retries = Number(maxRetries);
+      if (tokenLimit !== String(settings.token_limit)) body.token_limit = Number(tokenLimit);
+      if (temperature !== String(settings.temperature)) body.temperature = Number(temperature);
+      if (gradingMode !== settings.grading_mode) body.auto_release = gradingMode === 'auto_release';
+      if (apiKey !== '') body.api_key = apiKey;
+      if (urlChanged) body.base_url = baseUrl.trim();
+
+      // Bypass the mutation cache so request variables never retain the credential.
+      const result = await callApi('PUT', '/admin/ai-settings', { token, body });
+      if (result.error) {
+        setError(t('ui.aiSettingsSaveFailed'));
+        return;
+      }
+      setApiKey('');
+      setBaseUrl(null);
+      setConnection(null);
+      await refreshSettings();
+    } finally {
+      setSaving(false);
+    }
   };
+
+  const deleteCredential = async () => {
+    if (!pendingDelete || busy) return;
+    setDeleting(true);
+    setError('');
+    try {
+      const result = await callApi('DELETE', `/admin/ai-settings/${pendingDelete}`, { token });
+      if (result.error) {
+        setError(t('ui.aiCredentialDeleteFailed'));
+        return;
+      }
+      if (pendingDelete === 'api-key') setApiKey('');
+      if (pendingDelete === 'base-url') setBaseUrl(null);
+      setPendingDelete(null);
+      setConnection(null);
+      await refreshSettings();
+    } finally {
+      setDeleting(false);
+    }
+  };
+
+  const testConnection = async () => {
+    if (busy) return;
+    setTesting(true);
+    setConnection(null);
+    try {
+      const result = await callApi('POST', '/admin/ai-settings/test', { token });
+      setConnection(result.error || !result.data
+        ? { ok: false, status: result.status ?? 0, latency_ms: result.durationMs }
+        : result.data as ConnectionResult);
+    } finally {
+      setTesting(false);
+    }
+  };
+
+  const credentialStatus = (credential?: CredentialStatus) => (
+    <div className="space-y-1 text-xs text-muted">
+      <p>{credential?.configured
+        ? credential.masked
+          ? t('ui.aiCredentialMasked', { mask: credential.masked })
+          : t('ui.aiCredentialConfigured')
+        : t('ui.aiCredentialNotConfigured')}</p>
+      {credential?.updated_at && (
+        <p>{t('ui.aiCredentialUpdated', {
+          date: formatDateTime(new Date(credential.updated_at)),
+          admin: credential.updated_by,
+        })}</p>
+      )}
+    </div>
+  );
 
   const rawRes = res as unknown as { models?: Record<string, { provider: string; id: string; label: string }> } | undefined;
   const models = rawRes?.models;
@@ -86,10 +179,10 @@ export function AiSettingsForm() {
     );
   }
 
-  if (fetchError) {
+  if (fetchError || res?.error) {
     return (
       <div className="bg-danger/10 border border-danger/30 text-danger px-4 py-3 rounded text-xs font-mono">
-        Failed to load AI settings.
+        {t("ui.failedToLoadAiSettings")}
       </div>
     );
   }
@@ -99,10 +192,10 @@ export function AiSettingsForm() {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-lg font-display font-bold text-text tracking-tight">
-            AI Gateway Settings & Parameters
+            {t("ui.aiGatewaySettingsParameters")}
           </h3>
           <p className="text-xs font-mono text-muted mt-0.5">
-            Model orchestration, fallback chains, and latency bounds
+            {t("ui.modelOrchestrationFallbackChainsAndLatencyBounds")}
           </p>
         </div>
         <AiHealthBadge />
@@ -111,7 +204,7 @@ export function AiSettingsForm() {
       <Panel variant="bordered">
         <PanelHeader>
           <span className="font-mono text-xs font-semibold uppercase tracking-wider text-subtle">
-            Gateway Control Panel
+            {t("ui.gatewayControlPanel")}
           </span>
         </PanelHeader>
         <PanelContent>
@@ -125,7 +218,7 @@ export function AiSettingsForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Primary Model
+                  {t("ui.primaryModel")}
                 </label>
                 <select
                   value={primaryModel}
@@ -141,7 +234,7 @@ export function AiSettingsForm() {
               </div>
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Fallback Model
+                  {t("ui.fallbackModel")}
                 </label>
                 <select
                   value={fallbackModel}
@@ -160,7 +253,7 @@ export function AiSettingsForm() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Timeout (ms)
+                  {t("ui.timeoutMs")}
                 </label>
                 <input
                   type="number"
@@ -171,11 +264,11 @@ export function AiSettingsForm() {
                   required
                   className="w-full bg-surface border border-border rounded px-3 py-2 text-xs font-mono text-text focus:ring-2 focus:ring-accent-teal/40"
                 />
-                <p className="text-[10px] font-mono text-muted mt-1">Min: 500ms, Max: 120,000ms</p>
+                <p className="text-[10px] font-mono text-muted mt-1">{t("ui.min500msMax120000ms")}</p>
               </div>
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Max Retries
+                  {t("ui.maxRetries")}
                 </label>
                 <input
                   type="number"
@@ -186,14 +279,14 @@ export function AiSettingsForm() {
                   required
                   className="w-full bg-surface border border-border rounded px-3 py-2 text-xs font-mono text-text focus:ring-2 focus:ring-accent-teal/40"
                 />
-                <p className="text-[10px] font-mono text-muted mt-1">Min: 1 retry, Max: 10 retries</p>
+                <p className="text-[10px] font-mono text-muted mt-1">{t("ui.min1RetryMax10Retries")}</p>
               </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Token Limit
+                  {t("ui.tokenLimit")}
                 </label>
                 <input
                   type="number"
@@ -204,11 +297,11 @@ export function AiSettingsForm() {
                   required
                   className="w-full bg-surface border border-border rounded px-3 py-2 text-xs font-mono text-text focus:ring-2 focus:ring-accent-teal/40"
                 />
-                <p className="text-[10px] font-mono text-muted mt-1">Min: 1, Max: 128,000</p>
+                <p className="text-[10px] font-mono text-muted mt-1">{t("ui.min1Max128000")}</p>
               </div>
               <div>
                 <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                  Temperature
+                  {t("ui.temperature")}
                 </label>
                 <input
                   type="number"
@@ -220,39 +313,94 @@ export function AiSettingsForm() {
                   required
                   className="w-full bg-surface border border-border rounded px-3 py-2 text-xs font-mono text-text focus:ring-2 focus:ring-accent-teal/40"
                 />
-                <p className="text-[10px] font-mono text-muted mt-1">Min: 0.0, Max: 2.0</p>
+                <p className="text-[10px] font-mono text-muted mt-1">{t("ui.min00Max20")}</p>
               </div>
             </div>
 
             <div>
               <label className="block text-[11px] font-mono font-medium uppercase tracking-wider text-muted mb-1.5">
-                Grading Mode
+                {t("ui.gradingMode2")}
               </label>
               <select
                 value={gradingMode}
                 onChange={e => setGradingMode(e.target.value)}
                 className="w-full bg-surface border border-border rounded px-3 py-2 text-xs font-sans text-text focus:ring-2 focus:ring-accent-teal/40"
               >
-                <option value="review_required">Review Required (Human Calibration mandatory)</option>
-                <option value="auto_release">Auto Release (Direct signal output)</option>
+                <option value="review_required">{t("ui.reviewRequiredHumanCalibrationMandatory")}</option>
+                <option value="auto_release">{t("ui.autoReleaseDirectSignalOutput")}</option>
               </select>
             </div>
 
+            <fieldset disabled={busy} className="grid gap-4 md:grid-cols-2">
+              <legend className="mb-2 text-sm font-semibold">{t('ui.aiCredentials')}</legend>
+              <div className="min-w-0 space-y-2">
+                <label htmlFor="ai-api-key" className="block text-xs">{t('ui.aiApiKey')}</label>
+                {credentialStatus(credentials?.api_key)}
+                <input
+                  id="ai-api-key"
+                  type="password"
+                  autoComplete="new-password"
+                  dir="ltr"
+                  minLength={20}
+                  maxLength={200}
+                  value={apiKey}
+                  onChange={event => setApiKey(event.target.value)}
+                  placeholder={t('ui.aiKeyPlaceholder')}
+                  className="w-full rounded border border-border bg-surface p-2 text-xs text-text"
+                />
+                <Button type="button" variant="danger" size="sm" disabled={!credentials?.api_key.stored}
+                  onClick={() => setPendingDelete('api-key')}>{t('ui.aiDeleteKey')}</Button>
+              </div>
+              <div className="min-w-0 space-y-2">
+                <label htmlFor="ai-base-url" className="block text-xs">{t('ui.aiBaseUrl')}</label>
+                {credentialStatus(credentials?.base_url)}
+                <input
+                  id="ai-base-url"
+                  type="url"
+                  dir="ltr"
+                  maxLength={255}
+                  value={baseUrl ?? currentUrl}
+                  onChange={event => setBaseUrl(event.target.value)}
+                  className="w-full rounded border border-border bg-surface p-2 text-xs text-text"
+                />
+                <Button type="button" variant="danger" size="sm" disabled={!credentials?.base_url.stored}
+                  onClick={() => setPendingDelete('base-url')}>{t('ui.aiDeleteUrl')}</Button>
+              </div>
+            </fieldset>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button type="button" variant="outline" onClick={testConnection} disabled={busy} isLoading={testing}>
+                {t('ui.aiTestConnection')}
+              </Button>
+              {connection && <p role="status" className="text-sm">
+                {t(connection.ok ? 'ui.aiConnectionOk' : 'ui.aiConnectionFailed', {
+                  status: connection.status, latency: connection.latency_ms,
+                })}
+              </p>}
+            </div>
             <div className="flex items-center justify-end pt-2">
               <Button
                 type="submit"
-                disabled={saving}
+                disabled={!changed || busy}
                 isLoading={saving}
                 variant="primary"
                 size="md"
               >
                 <Save className="w-4 h-4" />
-                Save Gateway Settings
+                {t("ui.saveGatewaySettings")}
               </Button>
             </div>
           </form>
         </PanelContent>
       </Panel>
+      <ConfirmDialog
+        isOpen={pendingDelete !== null}
+        title={t(pendingDelete === 'base-url' ? 'ui.aiDeleteUrl' : 'ui.aiDeleteKey')}
+        message={t('ui.aiDeleteCredentialConfirm')}
+        isDestructive
+        isLoading={deleting}
+        onCancel={() => { if (!deleting) setPendingDelete(null); }}
+        onConfirm={deleteCredential}
+      />
     </div>
   );
 }

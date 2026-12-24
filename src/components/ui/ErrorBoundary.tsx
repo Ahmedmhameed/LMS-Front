@@ -1,3 +1,4 @@
+import i18n from '../../i18n';
 import { Component, type ErrorInfo, type ReactNode } from 'react';
 import { AlertCircle, RefreshCw, Home } from 'lucide-react';
 import { Panel } from './Panel';
@@ -62,16 +63,16 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
 
     if (scope === 'widget') {
       return (
-        <div className="p-4 rounded-[8px] bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs font-mono flex items-center justify-between gap-3">
+        <div className="p-4 rounded-[8px] bg-danger-500/10 border border-danger-500/20 text-danger-300 text-xs font-mono flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
-            <span>{fallbackMessage || 'Failed to display widget.'}</span>
+            <AlertCircle className="w-4 h-4 text-danger-400 shrink-0" />
+            <span>{fallbackMessage || i18n.t("shared.widgetFailure")}</span>
           </div>
           <button
             onClick={this.handleReset}
-            className="px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 transition-colors"
+            className="px-2 py-1 rounded bg-danger-500/20 hover:bg-danger-500/30 text-danger-200 transition-colors"
           >
-            Retry
+            {i18n.t("shared.retry")}
           </button>
         </div>
       );
@@ -81,22 +82,22 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
       return (
         <Panel variant="bordered" className="p-6 bg-surface-elevated border-border space-y-4">
           <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-md bg-rose-500/10 border border-rose-500/20 flex items-center justify-center shrink-0">
-              <AlertCircle className="w-5 h-5 text-rose-400" />
+            <div className="w-9 h-9 rounded-md bg-danger-500/10 border border-danger-500/20 flex items-center justify-center shrink-0">
+              <AlertCircle className="w-5 h-5 text-danger-400" />
             </div>
             <div>
               <h4 className="text-sm font-semibold text-text">
-                {fallbackTitle || 'Component Error'}
+                {fallbackTitle || i18n.t("shared.featureFailureTitle")}
               </h4>
               <p className="text-xs font-mono text-muted mt-0.5">
-                {fallbackMessage || 'We couldn\'t load this feature section. You can retry without reloading the entire page.'}
+                {fallbackMessage || i18n.t("shared.featureFailure")}
               </p>
             </div>
           </div>
           <div className="flex items-center gap-2 pt-2 border-t border-border">
             <Button variant="outline" size="sm" onClick={this.handleReset}>
               <RefreshCw className="w-3.5 h-3.5 me-1" />
-              Try Again
+              {i18n.t("ui.tryAgain")}
             </Button>
           </div>
         </Panel>
@@ -107,26 +108,26 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
     return (
       <div className="min-h-screen bg-surface flex items-center justify-center p-6 font-sans">
         <Panel variant="bordered" className="max-w-md w-full p-8 bg-surface-elevated border-border space-y-6 text-center">
-          <div className="w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/20 flex items-center justify-center mx-auto">
-            <AlertCircle className="w-6 h-6 text-rose-400" />
+          <div className="w-12 h-12 rounded-full bg-danger-500/10 border border-danger-500/20 flex items-center justify-center mx-auto">
+            <AlertCircle className="w-6 h-6 text-danger-400" />
           </div>
           <div className="space-y-2">
             <h2 className="text-xl font-display font-bold text-text">
-              {fallbackTitle || 'Something went wrong'}
+              {fallbackTitle || i18n.t("shared.globalFailureTitle")}
             </h2>
             <p className="text-xs font-mono text-muted leading-relaxed">
-              {fallbackMessage || 'We couldn\'t load this part of the application. The system encountered an unexpected rendering failure.'}
+              {fallbackMessage || i18n.t("shared.globalFailure")}
             </p>
           </div>
 
           <div className="flex items-center justify-center gap-3 pt-4 border-t border-border">
             <Button variant="outline" size="sm" onClick={this.handleReset}>
               <RefreshCw className="w-3.5 h-3.5 me-1" />
-              Try Again
+              {i18n.t("ui.tryAgain")}
             </Button>
             <Button variant="primary" size="sm" onClick={this.handleReload}>
               <Home className="w-3.5 h-3.5 me-1" />
-              Reload Application
+              {i18n.t("shared.reload")}
             </Button>
           </div>
         </Panel>

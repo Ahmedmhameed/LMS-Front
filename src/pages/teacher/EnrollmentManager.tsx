@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useQuery, useMutation } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
 import { useAuth } from '../../context/AuthContext';
@@ -15,6 +16,7 @@ interface EnrollmentManagerProps {
 }
 
 export function EnrollmentManager({ courseId, courseName }: EnrollmentManagerProps) {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const confirm = useConfirm();
   const [userIdInput, setUserIdInput] = useState('');
@@ -50,7 +52,7 @@ export function EnrollmentManager({ courseId, courseName }: EnrollmentManagerPro
     e.preventDefault();
     const userId = Number(userIdInput);
     if (!userId) {
-      setError('Please enter a valid user ID.');
+      setError(t("ui.pleaseEnterAValidUserId"));
       return;
     }
     setAdding(true);
@@ -64,9 +66,9 @@ export function EnrollmentManager({ courseId, courseName }: EnrollmentManagerPro
 
   const handleRemove = async (userId: number) => {
     const ok = await confirm({
-      title: 'Remove Student',
-      message: `Are you sure you want to remove Student #${userId} from this course?`,
-      confirmLabel: 'Remove Student',
+      title: t("ui.removeStudent"),
+      message: t("shared.confirmStudentRemoval", { id: userId }),
+      confirmLabel: t("ui.removeStudent"),
       danger: true,
     });
     if (!ok) return;
@@ -80,9 +82,9 @@ export function EnrollmentManager({ courseId, courseName }: EnrollmentManagerPro
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h3 className="text-base font-semibold text-text">Course Enrollment</h3>
+          <h3 className="text-base font-semibold text-text">{t("ui.courseEnrollment")}</h3>
           <p className="text-xs text-muted mt-0.5">
-            Manage active student roster for <span className="text-text font-medium">{courseName}</span>
+            {t("ui.manageActiveStudentRosterFor") + " "}<span className="text-text font-medium">{courseName}</span>
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -94,14 +96,14 @@ export function EnrollmentManager({ courseId, courseName }: EnrollmentManagerPro
             className="border border-border hover:bg-surface-raised"
           >
             <FileSpreadsheet className="w-3.5 h-3.5 me-1.5 text-accent-teal" />
-            Bulk Enroll (CSV)
+            {t("ui.bulkEnrollCsv")}
           </Button>
           <form onSubmit={handleAdd} className="flex items-center gap-2">
             <input
               type="number"
               value={userIdInput}
               onChange={e => setUserIdInput(e.target.value)}
-              placeholder="Student User ID"
+              placeholder={t("ui.studentUserId")}
               className="w-36 bg-surface border border-border rounded-md px-3 py-1.5 text-xs text-text font-mono focus:outline-none focus:border-primary transition-colors"
             />
             <Button
@@ -111,7 +113,7 @@ export function EnrollmentManager({ courseId, courseName }: EnrollmentManagerPro
               disabled={adding}
             >
               {adding ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5 me-1" />}
-              Add Student
+              {t("ui.addStudent")}
             </Button>
           </form>
         </div>
@@ -126,15 +128,15 @@ export function EnrollmentManager({ courseId, courseName }: EnrollmentManagerPro
       )}
 
       {error && (
-        <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-4 py-3 rounded-md text-xs font-mono">
+        <div className="bg-danger-500/10 border border-danger-500/20 text-danger-400 px-4 py-3 rounded-md text-xs font-mono">
           {error}
         </div>
       )}
 
-      <div className="bg-amber-500/10 border border-amber-500/20 rounded-md p-3.5 text-xs text-amber-300 font-mono flex items-start gap-2.5">
-        <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+      <div className="bg-warning-500/10 border border-warning-500/20 rounded-md p-3.5 text-xs text-warning-300 font-mono flex items-start gap-2.5">
+        <AlertCircle className="w-4 h-4 text-warning-400 shrink-0 mt-0.5" />
         <div>
-          <strong>Note:</strong> Enrollment requires a specific student <code className="bg-surface px-1.5 py-0.5 rounded text-text">user_id</code>. Obtain the ID from the admin directory.
+          <strong>{t("ui.note")}</strong> {t("ui.enrollmentRequiresASpecificStudent") + " "}<code className="bg-surface px-1.5 py-0.5 rounded text-text">user_id</code>{t("ui.obtainTheIdFromTheAdminDirectory")}
         </div>
       </div>
 
@@ -145,7 +147,7 @@ export function EnrollmentManager({ courseId, courseName }: EnrollmentManagerPro
       ) : enrolledStudentIds.length === 0 ? (
         <Panel variant="bordered" className="p-8 text-center bg-surface-elevated">
           <Users className="w-8 h-8 text-disabled mx-auto mb-2" />
-          <p className="text-xs text-muted">No students enrolled in this course yet.</p>
+          <p className="text-xs text-muted">{t("ui.noStudentsEnrolledInThisCourseYet")}</p>
         </Panel>
       ) : (
         <div className="space-y-2">
@@ -160,14 +162,14 @@ export function EnrollmentManager({ courseId, courseName }: EnrollmentManagerPro
                   <Users className="w-4 h-4 text-primary" />
                 </div>
                 <div>
-                  <p className="text-xs font-mono font-medium text-text">Student ID #{studentId}</p>
-                  <p className="text-[10px] font-mono text-accent-teal">Enrolled Member</p>
+                  <p className="text-xs font-mono font-medium text-text">{t("ui.studentId")}{studentId}</p>
+                  <p className="text-[10px] font-mono text-accent-teal">{t("ui.enrolledMember")}</p>
                 </div>
               </div>
               <button
                 onClick={() => handleRemove(studentId)}
-                className="p-2 text-muted hover:text-rose-400 transition-colors rounded-md hover:bg-rose-500/10"
-                title="Remove student"
+                className="p-2 text-muted hover:text-danger-400 transition-colors rounded-md hover:bg-danger-500/10"
+                title={t("ui.removeStudent2")}
               >
                 <Trash2 className="w-4 h-4" />
               </button>

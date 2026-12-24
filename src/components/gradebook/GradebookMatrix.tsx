@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -13,6 +14,7 @@ import { GradeCategoryDialog } from './GradeCategoryDialog';
 import { GradebookOverrideDialog, type OverrideModalData } from './GradebookOverrideDialog';
 
 export const GradebookMatrix: React.FC = () => {
+  const { t } = useTranslation();
   const { courseId } = useParams<{ courseId: string }>();
   const { token } = useAuth();
 
@@ -61,15 +63,15 @@ export const GradebookMatrix: React.FC = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[50vh]">
-        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-indigo-600"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-brand-600"></div>
       </div>
     );
   }
 
   if (error || !data) {
     return (
-      <Panel variant="bordered" className="p-6 text-rose-600 dark:text-rose-400 font-sans">
-        <p className="font-semibold">Failed to load Teacher Gradebook Matrix.</p>
+      <Panel variant="bordered" className="p-6 text-danger-600 dark:text-danger-400 font-sans">
+        <p className="font-semibold">{t("ui.failedToLoadTeacherGradebookMatrix")}</p>
         <p className="text-xs font-mono mt-1">{error}</p>
       </Panel>
     );
@@ -86,12 +88,12 @@ export const GradebookMatrix: React.FC = () => {
       {data.categories && data.categories.length > 0 && (
         <Panel variant="bordered" className="p-4 flex flex-wrap gap-3 items-center">
           <span className="text-xs font-bold text-muted uppercase tracking-wider flex items-center gap-1.5">
-            <Layers className="w-4 h-4 text-indigo-600 dark:text-indigo-400" /> Categories:
+            <Layers className="w-4 h-4 text-action-link dark:text-action-link" /> {t("ui.categories")}
           </span>
           {data.categories.map(cat => (
-            <div key={cat.id} className="px-3 py-1.5 bg-slate-50 dark:bg-surface rounded-lg border border-border text-xs flex items-center gap-2">
+            <div key={cat.id} className="px-3 py-1.5 bg-surface-muted dark:bg-surface rounded-lg border border-border text-xs flex items-center gap-2">
               <span className="font-semibold text-text">{cat.title}</span>
-              <span className="bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 px-1.5 py-0.5 rounded font-mono font-bold text-[11px]">{cat.weight}%</span>
+              <span className="bg-brand-500/15 text-action-link dark:text-action-link px-1.5 py-0.5 rounded font-mono font-bold text-[11px]">{cat.weight}%</span>
             </div>
           ))}
         </Panel>

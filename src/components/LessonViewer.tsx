@@ -1,7 +1,8 @@
+import { useTranslation } from "react-i18next";
 import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useParams, Link } from 'react-router-dom';
-import { callApi } from '../api/client';
+import { callApi, fetchApiDownload } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import { toast } from 'sonner';
 import {
@@ -16,6 +17,7 @@ import {
   Tv,
   Check,
 } from 'lucide-react';
+import { parseEmbedUrl } from '../lib/embeds';
 import { SafeHtml } from './ui/SafeHtml';
 import type { LMSLesson, LMSResource } from '../types';
 
@@ -25,7 +27,39 @@ interface NavigationData {
   next_lesson: { id: number; title: string; module_id: number } | null;
 }
 
+function firstIframeSrc(html?: string | null): string | null {
+  if (!html) return null;
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const iframe = template.content.querySelector('iframe');
+  return iframe ? (iframe.getAttribute('src') ?? '') : null;
+}
+
+function LessonEmbed({ input, title }: { input: string; title: string }) {
+  const { t } = useTranslation();
+  const embed = parseEmbedUrl(input);
+
+  if (!embed) {
+    return <p className="p-8 text-center text-muted text-sm">{t("learningContent.unsupportedEmbed")}</p>;
+  }
+
+  return (
+    <div className="aspect-video w-full rounded-xl overflow-hidden bg-surface-deep border border-border">
+      <iframe
+        src={embed.src}
+        title={title}
+        className="w-full h-full border-0"
+        sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
+        referrerPolicy="strict-origin-when-cross-origin"
+        loading="lazy"
+        allow="accelerometer; encrypted-media; picture-in-picture"
+      />
+    </div>
+  );
+}
+
 export const LessonViewer: React.FC = () => {
+  const { t } = useTranslation();
   const { lessonId, courseId } = useParams<{ lessonId: string; courseId: string }>();
   const lessonIdNum = Number(lessonId);
   const { token, user } = useAuth();
@@ -63,11 +97,8 @@ export const LessonViewer: React.FC = () => {
   const handleDownloadFile = async (res: LMSResource) => {
     if (!res.download_url) return;
     try {
-      const baseUrl = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000/api/v1';
-      const response = await fetch(`${baseUrl}/resources/${res.id}/download`, {
-        headers: { Authorization: `Bearer ${token}` },
-      });
-      if (!response.ok) throw new Error('Download failed');
+      const response = await fetchApiDownload(`/resources/${res.id}/download`, token);
+      if (!response.ok) throw new Error(t("learningContent.downloadFailed"));
       const blob = await response.blob();
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -84,21 +115,21 @@ export const LessonViewer: React.FC = () => {
   if (isLoading) {
     return (
       <div className="flex items-center justify-center py-20">
-        <div className="w-8 h-8 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />
+        <div className="w-8 h-8 border-2 border-brand-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   if (error || !lesson) {
     return (
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-8 text-center my-6">
-        <p className="text-red-400">Lesson not found or you don't have access.</p>
+      <div className="bg-surface border border-border rounded-xl p-8 text-center my-6">
+        <p className="text-danger-400">{t("learningContent.lessonUnavailable")}</p>
         {courseId && (
           <Link
             to={`/courses/${courseId}`}
-            className="inline-block mt-4 text-xs text-indigo-400 hover:underline"
+            className="inline-block mt-4 text-xs text-action-link hover:underline"
           >
-            ← Back to Course Content
+            {t("learningContent.backToContent")}
           </Link>
         )}
       </div>
@@ -107,72 +138,55 @@ export const LessonViewer: React.FC = () => {
 
   const isCompleted = lesson.is_completed || completeSuccess;
   const isStudent = user?.roles.includes('student');
+  const legacyEmbed = firstIframeSrc(lesson.embed_code) ?? firstIframeSrc(lesson.content) ?? lesson.embed_code;
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 py-4">
       {/* Header */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-6">
+      <div className="bg-surface border border-border rounded-xl p-6">
         <div className="flex items-center justify-between gap-4 mb-3">
           <Link
             to={`/courses/${courseId || lesson.module_id}`}
-            className="text-xs text-slate-400 hover:text-white flex items-center gap-1 transition"
+            className="text-xs text-muted hover:text-text flex items-center gap-1 transition"
           >
-            ← Back to Course
+            {t("learningContent.backToCourse")}
           </Link>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 uppercase">
-              {lesson.type} Lesson
+            <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-brand-500/10 text-action-link border border-brand-500/20 uppercase">
+              {t("learningContent.lessonType", { type: t("learningContent.lessonType_" + lesson.type, { defaultValue: lesson.type }) })}
             </span>
             {lesson.estimated_duration_minutes && (
-              <span className="text-xs text-slate-400 flex items-center gap-1 bg-slate-800 px-2.5 py-1 rounded-full border border-slate-700">
+              <span className="text-xs text-muted flex items-center gap-1 bg-surface-elevated px-2.5 py-1 rounded-full border border-border-strong">
                 <Clock className="w-3 h-3" />
-                {lesson.estimated_duration_minutes} mins
+                {t("learningContent.minutes", { minutes: lesson.estimated_duration_minutes })}
               </span>
             )}
             {isCompleted && (
-              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-1">
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-success-500/10 text-success-400 border border-success-500/20 flex items-center gap-1">
                 <CheckCircle className="w-3 h-3" />
-                Completed
+                {t("ui.completed")}
               </span>
             )}
           </div>
         </div>
 
-        <h1 className="text-2xl font-bold text-slate-100">{lesson.title}</h1>
+        <h1 className="text-2xl font-bold text-text">{lesson.title}</h1>
         {lesson.description && (
-          <p className="text-sm text-slate-400 mt-2">{lesson.description}</p>
+          <p className="text-sm text-muted mt-2">{lesson.description}</p>
         )}
       </div>
 
       {/* Main Content Area */}
-      <div className="bg-slate-900 border border-slate-800 rounded-xl p-6 space-y-6">
+      <div className="bg-surface border border-border rounded-xl p-6 space-y-6">
         {/* Media Player / Video View */}
         {lesson.type === 'video' && (
           <div className="space-y-4">
-            {lesson.video_url && (lesson.video_url.includes('youtube') || lesson.video_url.includes('vimeo')) ? (
-              <div className="aspect-video w-full rounded-xl overflow-hidden bg-black border border-slate-800">
-                <iframe
-                  src={
-                    lesson.video_url.includes('youtube.com/watch?v=')
-                      ? lesson.video_url.replace('watch?v=', 'embed/')
-                      : lesson.video_url
-                  }
-                  title={lesson.title}
-                  className="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-            ) : lesson.video_url ? (
-              <div className="aspect-video w-full rounded-xl overflow-hidden bg-black border border-slate-800 flex items-center justify-center">
-                <video controls className="w-full h-full" src={lesson.video_url}>
-                  Your browser does not support HTML5 video.
-                </video>
-              </div>
-            ) : (
-              <div className="p-8 text-center bg-slate-950/60 rounded-xl border border-slate-800 text-slate-400 text-sm flex items-center justify-center gap-2">
-                <Tv className="w-5 h-5 text-indigo-400" />
-                No video stream URL configured for this lesson.
+            {lesson.video_url ? (
+              <LessonEmbed input={lesson.video_url} title={lesson.title} />
+            ) : !legacyEmbed && (
+              <div className="p-8 text-center bg-surface-deep/60 rounded-xl border border-border text-muted text-sm flex items-center justify-center gap-2">
+                <Tv className="w-5 h-5 text-action-link" />
+                {t("learningContent.videoMissing")}
               </div>
             )}
           </div>
@@ -180,54 +194,50 @@ export const LessonViewer: React.FC = () => {
 
         {/* Audio Player */}
         {lesson.type === 'audio' && lesson.video_url && (
-          <div className="p-6 bg-slate-950/80 rounded-xl border border-slate-800 space-y-3">
-            <div className="flex items-center gap-3 text-slate-200 text-sm font-medium">
-              <Volume2 className="w-5 h-5 text-indigo-400" />
-              <span>Audio Lecture Player</span>
+          <div className="p-6 bg-surface-deep/80 rounded-xl border border-border space-y-3">
+            <div className="flex items-center gap-3 text-text text-sm font-medium">
+              <Volume2 className="w-5 h-5 text-action-link" />
+              <span>{t("learningContent.audioPlayer")}</span>
             </div>
             <audio controls className="w-full" src={lesson.video_url}>
-              Your browser does not support HTML5 audio.
+              {t("learningContent.unsupportedAudio")}
             </audio>
           </div>
         )}
 
         {/* Embed Code */}
-        {lesson.embed_code && (
-          <SafeHtml
-            className="aspect-video w-full rounded-xl overflow-hidden bg-black border border-slate-800"
-            html={lesson.embed_code}
-            allowIframe={true}
-          />
+        {legacyEmbed != null && (lesson.type !== 'video' || !lesson.video_url) && (
+          <LessonEmbed input={legacyEmbed} title={lesson.title} />
         )}
 
         {/* Rich HTML / Text Content */}
         {lesson.content && (
-          <div className="prose prose-invert max-w-none text-slate-300 text-sm leading-relaxed border-t border-slate-800 pt-6">
+          <div className="prose dark:prose-invert max-w-none text-text-secondary text-sm leading-relaxed border-t border-border pt-6">
             <SafeHtml html={lesson.content} />
           </div>
         )}
 
         {/* Attached Resources */}
         {lesson.resources && lesson.resources.length > 0 && (
-          <div className="border-t border-slate-800 pt-6 space-y-3">
-            <h3 className="text-sm font-bold text-slate-200 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-indigo-400" />
-              Lesson Resources & Attachments ({lesson.resources.length})
+          <div className="border-t border-border pt-6 space-y-3">
+            <h3 className="text-sm font-bold text-text flex items-center gap-2">
+              <FileText className="w-4 h-4 text-action-link" />
+              {t("learningContent.lessonResources", { total: lesson.resources.length })}
             </h3>
             <div className="space-y-2">
               {lesson.resources.map((res) => (
                 <div
                   key={res.id}
-                  className="flex items-center justify-between p-3 rounded-lg bg-slate-950/60 border border-slate-800 hover:border-slate-700 transition"
+                  className="flex items-center justify-between p-3 rounded-lg bg-surface-deep/60 border border-border hover:border-border-strong transition"
                 >
                   <div className="flex items-center gap-3">
                     <span className="text-lg">
                       {res.type === 'file' ? '📄' : res.type === 'url' ? '🔗' : '📰'}
                     </span>
                     <div>
-                      <p className="text-sm font-medium text-slate-200">{res.title}</p>
+                      <p className="text-sm font-medium text-text">{res.title}</p>
                       {res.type === 'file' && (
-                        <p className="text-[11px] text-slate-400">
+                        <p className="text-[11px] text-muted">
                           {res.file_name} • {(res.file_size ? res.file_size / 1024 : 0).toFixed(1)} KB
                         </p>
                       )}
@@ -238,10 +248,10 @@ export const LessonViewer: React.FC = () => {
                     {res.type === 'file' && (
                       <button
                         onClick={() => handleDownloadFile(res)}
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 rounded text-xs border border-emerald-500/30 font-medium transition"
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-success-600/20 hover:bg-success-600/30 text-success-300 rounded text-xs border border-success-500/30 font-medium transition"
                       >
                         <Download className="w-3.5 h-3.5" />
-                        Download
+                        {t("learningContent.download")}
                       </button>
                     )}
                     {res.type === 'url' && res.external_url && (
@@ -249,10 +259,10 @@ export const LessonViewer: React.FC = () => {
                         href={res.external_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex items-center gap-1.5 px-3 py-1.5 bg-blue-600/20 hover:bg-blue-600/30 text-blue-300 rounded text-xs border border-blue-500/30 font-medium transition"
+                        className="flex items-center gap-1.5 px-3 py-1.5 bg-brand-600/20 hover:bg-brand-600/30 text-brand-300 rounded text-xs border border-brand-500/30 font-medium transition"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
-                        External Link ↗
+                        {t("learningContent.externalLink")}
                       </a>
                     )}
                   </div>
@@ -264,27 +274,27 @@ export const LessonViewer: React.FC = () => {
 
         {/* Completion Action Button */}
         {isStudent && (
-          <div className="border-t border-slate-800 pt-6 flex justify-end">
+          <div className="border-t border-border pt-6 flex justify-end">
             <button
               onClick={() => completeMutation.mutate()}
               disabled={isCompleted || completeMutation.isPending}
               className={`flex items-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold transition ${
                 isCompleted
-                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 cursor-default'
-                  : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-500/20'
+                  ? 'bg-success-500/20 text-success-300 border border-success-500/30 cursor-default'
+                  : 'bg-brand-600 hover:bg-brand-500 text-white shadow-lg shadow-brand-500/20'
               }`}
             >
               {isCompleted ? (
                 <>
                   <Check className="w-4 h-4" />
-                  Completed
+                  {t("ui.completed")}
                 </>
               ) : completeMutation.isPending ? (
-                'Saving...'
+                t("ui.saving")
               ) : (
                 <>
                   <CheckCircle className="w-4 h-4" />
-                  Mark Lesson as Complete
+                  {t("learningContent.markComplete")}
                 </>
               )}
             </button>
@@ -293,14 +303,14 @@ export const LessonViewer: React.FC = () => {
       </div>
 
       {/* Sequence Navigation Bar */}
-      <div className="flex items-center justify-between bg-slate-900 border border-slate-800 rounded-xl p-4">
+      <div className="flex items-center justify-between bg-surface border border-border rounded-xl p-4">
         {nav?.previous_lesson ? (
           <Link
             to={`/courses/${courseId || lesson.module_id}/lessons/${nav.previous_lesson.id}`}
-            className="flex items-center gap-2 text-sm text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-750 px-4 py-2 rounded-lg border border-slate-700 transition"
+            className="flex items-center gap-2 text-sm text-text-secondary hover:text-text bg-surface-elevated hover:bg-surface-hover px-4 py-2 rounded-lg border border-border-strong transition"
           >
-            <ArrowLeft className="w-4 h-4 text-indigo-400 rtl:rotate-180" />
-            <span>Prev: {nav.previous_lesson.title}</span>
+            <ArrowLeft className="w-4 h-4 text-action-link rtl:rotate-180" />
+            <span>{t("learningContent.previousLesson", { title: nav.previous_lesson.title })}</span>
           </Link>
         ) : (
           <div />
@@ -309,10 +319,10 @@ export const LessonViewer: React.FC = () => {
         {nav?.next_lesson ? (
           <Link
             to={`/courses/${courseId || lesson.module_id}/lessons/${nav.next_lesson.id}`}
-            className="flex items-center gap-2 text-sm text-slate-300 hover:text-white bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 px-4 py-2 rounded-lg border border-indigo-500/30 transition font-medium"
+            className="flex items-center gap-2 text-sm text-text-secondary hover:text-text bg-brand-600/20 hover:bg-brand-600/30 text-brand-300 px-4 py-2 rounded-lg border border-brand-500/30 transition font-medium"
           >
-            <span>Next: {nav.next_lesson.title}</span>
-            <ArrowRight className="w-4 h-4 text-indigo-400 rtl:rotate-180" />
+            <span>{t("learningContent.nextLesson", { title: nav.next_lesson.title })}</span>
+            <ArrowRight className="w-4 h-4 text-action-link rtl:rotate-180" />
           </Link>
         ) : (
           <div />

@@ -79,7 +79,7 @@ export const BulkEnrollmentModal: React.FC<BulkEnrollmentModalProps> = ({
       maxWidth="xl"
       title={
         <div className="flex items-center gap-2">
-          <UserCheck className="w-5 h-5 text-indigo-600" />
+          <UserCheck className="w-5 h-5 text-action-link" />
           <span>Bulk CSV Enrollment ({courseName})</span>
         </div>
       }
@@ -113,33 +113,33 @@ export const BulkEnrollmentModal: React.FC<BulkEnrollmentModalProps> = ({
           <div className="space-y-4">
             <div className="grid grid-cols-3 gap-3 text-center">
               <div className="p-3 bg-surface-active rounded-xl">
-                <span className="text-xs text-slate-500 block font-semibold">Total Rows</span>
+                <span className="text-xs text-text-muted block font-semibold">Total Rows</span>
                 <span className="text-lg font-bold text-text">{report.total_rows}</span>
               </div>
-              <div className="p-3 bg-emerald-50 dark:bg-emerald-950/40 rounded-xl border border-emerald-200">
-                <span className="text-xs text-emerald-800 dark:text-emerald-300 block font-semibold">Ready to Enroll</span>
-                <span className="text-lg font-bold text-emerald-700 dark:text-emerald-400">{report.ready_to_enroll}</span>
+              <div className="p-3 bg-success-50 dark:bg-success-950/40 rounded-xl border border-success-200">
+                <span className="text-xs text-success-800 dark:text-success-300 block font-semibold">Ready to Enroll</span>
+                <span className="text-lg font-bold text-success-700 dark:text-success-400">{report.ready_to_enroll}</span>
               </div>
-              <div className="p-3 bg-amber-50 dark:bg-amber-950/40 rounded-xl border border-amber-200">
-                <span className="text-xs text-amber-800 dark:text-amber-300 block font-semibold">Already Enrolled</span>
-                <span className="text-lg font-bold text-amber-700 dark:text-amber-400">{report.already_enrolled}</span>
+              <div className="p-3 bg-warning-50 dark:bg-warning-950/40 rounded-xl border border-warning-200">
+                <span className="text-xs text-warning-800 dark:text-warning-300 block font-semibold">Already Enrolled</span>
+                <span className="text-lg font-bold text-warning-700 dark:text-warning-400">{report.already_enrolled}</span>
               </div>
             </div>
 
             <div className="space-y-2">
               {report.rows?.map(r => (
-                <div key={r.row} className="p-3 rounded-lg border border-slate-200 text-xs flex justify-between items-center">
+                <div key={r.row} className="p-3 rounded-lg border border-tone-200 text-xs flex justify-between items-center">
                   <div>
                     <span className="font-bold text-text">{r.email}</span>
-                    <span className="text-slate-400 ms-2">({r.name})</span>
+                    <span className="text-text-muted ms-2">({r.name})</span>
                   </div>
 
                   {r.status === 'ready_to_enroll' || r.status === 'will_create_user' ? (
-                    <span className="inline-flex items-center gap-1 text-[10px] text-emerald-600 font-bold">
+                    <span className="inline-flex items-center gap-1 text-[10px] text-success-600 font-bold">
                       <CheckCircle2 className="w-3 h-3" /> Ready
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-[10px] text-amber-600 font-bold">
+                    <span className="inline-flex items-center gap-1 text-[10px] text-warning-600 font-bold">
                       <AlertTriangle className="w-3 h-3" /> {r.status}
                     </span>
                   )}

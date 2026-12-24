@@ -1,5 +1,8 @@
+import { BrandLogo, BrandWordmark } from "../BrandMark";
+import { LanguageToggle } from "../LanguageToggle";
+import { useTranslation } from "react-i18next";
 import { useState, useRef, useEffect } from 'react';
-import { useNavigate, useLocation } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { X, Eye, EyeOff, AlertCircle, Check } from 'lucide-react';
 
@@ -8,6 +11,7 @@ interface AuthDialogProps {
 }
 
 export function AuthDialog({ mode }: AuthDialogProps) {
+  const { t } = useTranslation();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const navigate = useNavigate();
   const location = useLocation();
@@ -76,9 +80,9 @@ export function AuthDialog({ mode }: AuthDialogProps) {
   const validate = (): boolean => {
     const errors: Record<string, string> = {};
     if (mode === 'register') {
-      if (!name.trim()) errors.name = 'Full name is required';
-      if (password.length < 8) errors.password = 'Password must be at least 8 characters';
-      if (password !== confirmPassword) errors.confirmPassword = 'Passwords do not match';
+      if (!name.trim()) errors.name = 'auth.nameRequired';
+      if (password.length < 8) errors.password = 'auth.passwordMin';
+      if (password !== confirmPassword) errors.confirmPassword = 'auth.passwordMismatch';
     }
     setFieldErrors(errors);
     return Object.keys(errors).length === 0;
@@ -100,7 +104,7 @@ export function AuthDialog({ mode }: AuthDialogProps) {
       const from = location.state?.from?.pathname || '/dashboard';
       navigate(from, { replace: true });
     } catch (err) {
-      const errorMsg = err instanceof Error ? err.message : 'An error occurred';
+      const errorMsg = err instanceof Error ? err.message : t("auth.unexpected");
       setApiError(errorMsg);
     } finally {
       setLoading(false);
@@ -143,29 +147,33 @@ export function AuthDialog({ mode }: AuthDialogProps) {
         
         <button
           onClick={handleClose}
-          aria-label="Close"
-          className="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-lp-muted hover:text-lp-text hover:bg-lp-surface-2 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary z-10 bg-lp-surface/50 backdrop-blur-sm"
+          aria-label={t("ui.close")}
+          className="absolute top-4 end-4 w-10 h-10 flex items-center justify-center text-lp-muted hover:text-lp-text hover:bg-lp-surface-2 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary z-10 bg-lp-surface/50 backdrop-blur-sm"
         >
           <X size={20} />
         </button>
 
         <div className="flex items-center gap-2 mb-6 [@media(max-height:720px)]:mb-4">
           <div className="w-8 h-8 rounded bg-lp-text text-lp-canvas font-bold flex items-center justify-center text-sm">
-            m
+            <BrandLogo className="w-6 h-6 invert dark:invert-0" />
           </div>
-          <span className="text-lg font-bold tracking-tight text-lp-text">
-            LMS<span className="text-lp-ai ms-1 text-[10px] px-1.5 py-0.5 rounded bg-lp-ai-soft font-medium">AI</span>
-          </span>
+          <BrandWordmark className="text-lg font-bold tracking-tight text-lp-text" badgeClassName="text-lp-ai ms-1 text-[10px] px-1.5 py-0.5 rounded bg-lp-ai-soft font-medium" />
         </div>
 
+        <LanguageToggle className="absolute end-16 top-4 min-h-10 rounded-lg px-2 text-sm font-semibold text-lp-muted hover:bg-lp-surface-2" />
+
         <h2 id={titleId} className="text-2xl [@media(max-height:720px)]:text-xl font-bold mb-2">
-          {isLogin ? 'Welcome back' : 'Create your account'}
+          {isLogin ? t("ui.welcomeBack") : t("ui.createYourAccount")}
         </h2>
         <p id={descId} className="text-lp-muted mb-6 [@media(max-height:720px)]:mb-4">
           {isLogin 
-            ? 'Sign in to continue to your courses.' 
-            : 'Join a course or start teaching in a few minutes.'}
+            ? t("ui.signInToContinueToYourCourses")
+            : t("ui.joinACourseOrStartTeachingIn")}
         </p>
+
+        {isLogin && location.state?.passwordReset === true && (
+          <p role="status" className="mb-4 rounded-lg bg-lp-surface-2 p-3 text-sm">{t("recovery.resetSuccess")}</p>
+        )}
 
         {apiError && (
           <div role="alert" className="mb-6 [@media(max-height:720px)]:mb-4 bg-lp-warn-soft border border-lp-warn/20 text-lp-warn px-4 py-3 rounded-lg text-sm flex items-start gap-3">
@@ -179,8 +187,7 @@ export function AuthDialog({ mode }: AuthDialogProps) {
             {!isLogin && (
               <div>
                 <label htmlFor="name-input" className="block text-sm font-medium text-lp-text mb-1.5">
-                  Full name
-                </label>
+                  {t("ui.fullName")}</label>
                 <input
                   id="name-input"
                   type="text"
@@ -189,14 +196,14 @@ export function AuthDialog({ mode }: AuthDialogProps) {
                   value={name}
                   onChange={e => setName(e.target.value)}
                   className={`w-full h-11 [@media(max-height:720px)]:h-10 bg-lp-canvas text-lp-text text-base border rounded-lg px-3.5 focus:outline-none focus:border-lp-primary focus:ring-2 focus:ring-lp-primary/50 transition-all placeholder:text-lp-muted ${fieldErrors.name ? 'border-lp-warn' : 'border-lp-border-strong'}`}
-                  placeholder="Your full name"
+                  placeholder={t("ui.yourFullName")}
                   aria-invalid={!!fieldErrors.name}
                   aria-describedby={fieldErrors.name ? "name-error" : undefined}
                   autoFocus={!isLogin}
                 />
                 {fieldErrors.name && (
                   <p id="name-error" className="mt-1.5 text-sm text-lp-warn flex items-center gap-1.5">
-                    <AlertCircle size={14} /> {fieldErrors.name}
+                    <AlertCircle size={14} /> {t(fieldErrors.name)}
                   </p>
                 )}
               </div>
@@ -204,8 +211,7 @@ export function AuthDialog({ mode }: AuthDialogProps) {
 
             <div>
               <label htmlFor="email-input" className="block text-sm font-medium text-lp-text mb-1.5">
-                Email address
-              </label>
+                {t("ui.emailAddress")}</label>
               <input
                 id="email-input"
                 type="email"
@@ -221,8 +227,7 @@ export function AuthDialog({ mode }: AuthDialogProps) {
 
             <div>
               <label htmlFor="password-input" className="block text-sm font-medium text-lp-text mb-1.5">
-                Password
-              </label>
+                {t("ui.password")}</label>
               <div className="relative">
                 <input
                   id="password-input"
@@ -232,24 +237,24 @@ export function AuthDialog({ mode }: AuthDialogProps) {
                   value={password}
                   onChange={e => setPassword(e.target.value)}
                   onBlur={() => setPasswordTouched(true)}
-                  className={`w-full h-11 [@media(max-height:720px)]:h-10 bg-lp-canvas text-lp-text text-base border rounded-lg pl-3.5 pr-10 focus:outline-none focus:border-lp-primary focus:ring-2 focus:ring-lp-primary/50 transition-all placeholder:text-lp-muted ${fieldErrors.password ? 'border-lp-warn' : 'border-lp-border-strong'}`}
-                  placeholder={isLogin ? "Your password" : "Create a password"}
+                  className={`w-full h-11 [@media(max-height:720px)]:h-10 bg-lp-canvas text-lp-text text-base border rounded-lg ps-3.5 pe-10 focus:outline-none focus:border-lp-primary focus:ring-2 focus:ring-lp-primary/50 transition-all placeholder:text-lp-muted ${fieldErrors.password ? 'border-lp-warn' : 'border-lp-border-strong'}`}
+                  placeholder={isLogin ? t("ui.yourPassword") : t("ui.createAPassword")}
                   aria-invalid={!!fieldErrors.password}
                   aria-describedby={fieldErrors.password ? "password-error" : (!isLogin ? "password-hint" : undefined)}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={showPassword ? t("ui.hidePassword") : t("ui.showPassword")}
                   aria-pressed={showPassword}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-lp-muted hover:text-lp-text rounded-md focus-visible:outline-2 focus-visible:outline-lp-primary"
+                  className="absolute end-2 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center text-lp-muted hover:text-lp-text rounded-md focus-visible:outline-2 focus-visible:outline-lp-primary"
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
               {fieldErrors.password && (
                 <p id="password-error" className="mt-1.5 text-sm text-lp-warn flex items-center gap-1.5">
-                  <AlertCircle size={14} /> {fieldErrors.password}
+                  <AlertCircle size={14} /> {t(fieldErrors.password)}
                 </p>
               )}
               {!isLogin && !fieldErrors.password && (
@@ -257,16 +262,20 @@ export function AuthDialog({ mode }: AuthDialogProps) {
                   password.length >= 8 ? 'text-lp-success' : (passwordTouched && password.length > 0 ? 'text-lp-warn' : 'text-lp-muted')
                 }`}>
                   {password.length >= 8 && <Check size={14} />}
-                  At least 8 characters
-                </p>
+                  {t("ui.atLeast8Characters")}</p>
               )}
             </div>
+
+            {isLogin && (
+              <Link to="/forgot-password" className="inline-block text-sm font-medium text-lp-primary hover:underline">
+                {t("recovery.forgotTitle")}
+              </Link>
+            )}
 
             {!isLogin && (
               <div>
                 <label htmlFor="confirm-password-input" className="block text-sm font-medium text-lp-text mb-1.5">
-                  Confirm password
-                </label>
+                  {t("ui.confirmPassword")}</label>
                 <div className="relative">
                   <input
                     id="confirm-password-input"
@@ -275,21 +284,20 @@ export function AuthDialog({ mode }: AuthDialogProps) {
                     required
                     value={confirmPassword}
                     onChange={e => setConfirmPassword(e.target.value)}
-                    className={`w-full h-11 [@media(max-height:720px)]:h-10 bg-lp-canvas text-lp-text text-base border rounded-lg pl-3.5 pr-10 focus:outline-none focus:border-lp-primary focus:ring-2 focus:ring-lp-primary/50 transition-all placeholder:text-lp-muted ${fieldErrors.confirmPassword ? 'border-lp-warn' : 'border-lp-border-strong'}`}
-                    placeholder="Repeat your password"
+                    className={`w-full h-11 [@media(max-height:720px)]:h-10 bg-lp-canvas text-lp-text text-base border rounded-lg ps-3.5 pe-10 focus:outline-none focus:border-lp-primary focus:ring-2 focus:ring-lp-primary/50 transition-all placeholder:text-lp-muted ${fieldErrors.confirmPassword ? 'border-lp-warn' : 'border-lp-border-strong'}`}
+                    placeholder={t("ui.repeatYourPassword")}
                     aria-invalid={!!fieldErrors.confirmPassword}
                     aria-describedby={fieldErrors.confirmPassword ? "confirm-password-error" : undefined}
                   />
                 </div>
                 {fieldErrors.confirmPassword && (
                   <p id="confirm-password-error" className="mt-1.5 text-sm text-lp-warn flex items-center gap-1.5">
-                    <AlertCircle size={14} /> {fieldErrors.confirmPassword}
+                    <AlertCircle size={14} /> {t(fieldErrors.confirmPassword)}
                   </p>
                 )}
                 {!fieldErrors.confirmPassword && confirmPassword.length > 0 && confirmPassword === password && (
                   <p className="mt-1.5 text-sm text-lp-success flex items-center gap-1.5" aria-live="polite">
-                    <Check size={14} /> Passwords match
-                  </p>
+                    <Check size={14} /> {" " + t("ui.passwordsMatch")}</p>
                 )}
               </div>
             )}
@@ -302,20 +310,20 @@ export function AuthDialog({ mode }: AuthDialogProps) {
               className="w-full h-11 bg-lp-primary text-lp-on-primary hover:bg-lp-primary-hover font-semibold rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-lp-primary focus-visible:outline-offset-2 disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {loading 
-                ? (isLogin ? 'Signing in...' : 'Creating account...') 
-                : (isLogin ? 'Sign in' : 'Create account')}
+                ? (isLogin ? t("ui.signingIn") : t("ui.creatingAccount"))
+                : (isLogin ? t("ui.signIn") : t("ui.createAccount"))}
             </button>
 
             <div className="mt-6 text-center text-sm">
               <span className="text-lp-muted">
-                {isLogin ? "New here? " : "Already have an account? "}
+                {isLogin ? t("ui.newHere") : t("ui.alreadyHaveAnAccount")}
               </span>
               <a
                 href={isLogin ? "/register" : "/login"}
                 onClick={toggleMode}
                 className="text-lp-primary font-medium hover:underline focus-visible:outline-2 focus-visible:outline-lp-primary rounded px-1"
               >
-                {isLogin ? "Create an account" : "Sign in"}
+                {isLogin ? t("ui.createAnAccount") : t("ui.signIn")}
               </a>
             </div>
           </div>

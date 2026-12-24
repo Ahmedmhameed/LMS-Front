@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { callApi } from '../../api/client';
@@ -23,6 +24,7 @@ interface DeleteUserConfirmProps {
 }
 
 export function DeleteUserConfirm({ user, currentPage, onClose, onDeleted }: DeleteUserConfirmProps) {
+  const { t } = useTranslation();
   const { token } = useAuth();
   const queryClient = useQueryClient();
   const [confirmText, setConfirmText] = useState('');
@@ -43,7 +45,7 @@ export function DeleteUserConfirm({ user, currentPage, onClose, onDeleted }: Del
 
   const handleDelete = async () => {
     if (confirmText !== user.email) {
-      setError('Please type the user email to confirm.');
+      setError(t("ui.pleaseTypeTheUserEmailToConfirm"));
       return;
     }
     setDeleting(true);
@@ -54,36 +56,35 @@ export function DeleteUserConfirm({ user, currentPage, onClose, onDeleted }: Del
   return (
     <ConfirmDialog
       isOpen={true}
-      title="Delete User Account"
-      confirmLabel="Delete User"
-      cancelLabel="Cancel"
+      title={t("ui.deleteUserAccount")}
+      confirmLabel={t("ui.deleteUser")}
+      cancelLabel={t("ui.cancel")}
       isDestructive
       isLoading={deleting}
       onConfirm={handleDelete}
       onCancel={onClose}
     >
       <p className="text-xs text-muted leading-relaxed">
-        Are you sure you want to permanently delete <span className="text-text font-medium">{user.name}</span> ({user.email})?
-        This action will revoke all permissions immediately.
+        {t("ui.areYouSureYouWantToPermanently") + " "}<span className="text-text font-medium">{user.name}</span> ({user.email}{t("ui.thisActionWillRevokeAllPermissionsImmediately")}
       </p>
-      <div className="bg-amber-500/10 border border-amber-500/20 rounded-md p-3 text-xs font-mono text-amber-300">
-        <strong>Warning:</strong> Deleting accounts may cause orphaned course enrollments or historical grading records.
+      <div className="bg-warning-500/10 border border-warning-500/20 rounded-md p-3 text-xs font-mono text-warning-300">
+        <strong>{t("ui.warning")}</strong> {t("ui.deletingAccountsMayCauseOrphanedCourseEnrollments")}
       </div>
       {error && (
-        <div className="bg-rose-500/10 border border-rose-500/20 text-rose-400 px-4 py-3 rounded-md text-xs font-mono">
+        <div className="bg-danger-500/10 border border-danger-500/20 text-danger-400 px-4 py-3 rounded-md text-xs font-mono">
           {error}
         </div>
       )}
       <div>
         <label className="block text-xs font-mono uppercase tracking-wider text-muted mb-1.5">
-          Type <span className="text-text bg-surface px-1.5 py-0.5 rounded border border-border font-mono">{user.email}</span> to confirm:
+          {t("ui.type") + " "}<span className="text-text bg-surface px-1.5 py-0.5 rounded border border-border font-mono">{user.email}</span> {t("ui.toConfirm")}
         </label>
         <input
           type="text"
           value={confirmText}
           onChange={e => setConfirmText(e.target.value)}
           placeholder={user.email}
-          className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-xs text-text font-mono focus:outline-none focus:border-rose-400 transition-colors"
+          className="w-full bg-surface border border-border rounded-md px-3.5 py-2 text-xs text-text font-mono focus:outline-none focus:border-danger-400 transition-colors"
         />
       </div>
     </ConfirmDialog>

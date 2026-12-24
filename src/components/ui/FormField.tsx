@@ -24,21 +24,21 @@ export const FormField: React.FC<FormFieldProps> = ({
       {label && (
         <label
           htmlFor={htmlFor}
-          className="block text-sm font-medium text-slate-700 dark:text-slate-300"
+          className="block text-sm font-medium text-text-secondary dark:text-text-secondary"
         >
           {label}
-          {required && <span className="text-red-500 ml-1" aria-hidden="true">*</span>}
+          {required && <span className="text-danger-500 ml-1" aria-hidden="true">*</span>}
         </label>
       )}
 
       {children}
 
       {helpText && !error && (
-        <p className="text-xs text-slate-500 dark:text-slate-400">{helpText}</p>
+        <p className="text-xs text-text-muted dark:text-text-muted">{helpText}</p>
       )}
 
       {error && (
-        <p className="text-xs font-medium text-red-600 dark:text-red-400" role="alert">
+        <p className="text-xs font-medium text-danger-600 dark:text-danger-400" role="alert">
           {error}
         </p>
       )}
